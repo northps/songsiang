@@ -1,0 +1,485 @@
+# A1|ทักทายและแนะนำตัว|Hello
+w hello|həˈloʊ|สวัสดี
+w name|neɪm|ชื่อ
+w friend|frend|เพื่อน
+w meet|miːt|พบ, เจอ
+w nice|naɪs|ดี, น่ายินดี
+w from|frʌm|จาก
+w please|pliːz|กรุณา, ได้โปรด
+w thanks|θæŋks|ขอบคุณ
+w sorry|ˈsɑːri|ขอโทษ
+w goodbye|ˌɡʊdˈbaɪ|ลาก่อน
+s Hello, my name is Nida.|สวัสดี ฉันชื่อนิดา
+s Nice to meet you.|ยินดีที่ได้รู้จัก
+s I'm from Thailand.|ฉันมาจากประเทศไทย
+s Where are you from?|คุณมาจากไหน
+s This is my friend, Tom.|นี่เพื่อนของฉัน ชื่อทอม
+s Sorry, can you say that again, please?|ขอโทษนะ ช่วยพูดอีกครั้งได้ไหม
+d Hi! I'm Emma. What's your name?|สวัสดี ฉันเอ็มม่า คุณชื่ออะไร
+d Hi, Emma. My name is Ton.|สวัสดีเอ็มม่า ผมชื่อต้น
+d Nice to meet you, Ton. Where are you from?|ยินดีที่ได้รู้จัก ต้น คุณมาจากไหน
+d I'm from Thailand. And you?|ผมมาจากไทย แล้วคุณล่ะ
+d I'm from Canada. Is this your first day here?|ฉันมาจากแคนาดา วันนี้วันแรกของคุณที่นี่ใช่ไหม
+d Yes, it is. Nice to meet you too.|ใช่ครับ ยินดีที่ได้รู้จักเช่นกัน
+g กริยา be เปลี่ยนตามประธาน: I am, you/we/they are, he/she/it is เวลาพูดจริงมักย่อเป็น I'm, you're, she's ภาษาไทยพูดว่า "ฉันหิว" ได้เลย แต่อังกฤษต้องมี be: I'm hungry.
+a คำว่า nice ต้องมีเสียง s ท้ายคำเบา ๆ อย่าหยุดที่ "ไน" ส่วน meet you เจ้าของภาษามักเชื่อมเป็น "มีชู่"
+p เขียนแนะนำตัว 3 ประโยค: ชื่อ มาจากไหน และสิ่งที่ชอบ
+
+# A1|ตัวเลข เวลา และกิจวัตร|Daily routine
+w morning|ˈmɔːrnɪŋ|ตอนเช้า
+w work|wɜːrk|ทำงาน, งาน
+w breakfast|ˈbrekfəst|อาหารเช้า
+w usually|ˈjuːʒuəli|โดยปกติ
+w always|ˈɔːlweɪz|เสมอ
+w early|ˈɜːrli|เช้า, แต่เนิ่น ๆ
+w late|leɪt|สาย, ดึก
+w home|hoʊm|บ้าน
+w sleep|sliːp|นอนหลับ
+w weekend|ˈwiːkend|สุดสัปดาห์
+s I usually wake up at six thirty.|ปกติฉันตื่นหกโมงครึ่ง
+s She always eats breakfast at home.|เธอกินอาหารเช้าที่บ้านเสมอ
+s He works from nine to five.|เขาทำงานตั้งแต่เก้าโมงถึงห้าโมงเย็น
+s What time do you go to sleep?|คุณเข้านอนกี่โมง
+s I don't work on the weekend.|ฉันไม่ทำงานวันหยุดสุดสัปดาห์
+s Sorry I'm late.|ขอโทษที่มาสาย
+d What time do you get up?|คุณตื่นกี่โมง
+d I usually get up at six in the morning.|ปกติฉันตื่นหกโมงเช้า
+d Wow, that's early! Do you eat breakfast?|โห เช้าจัง คุณกินอาหารเช้าไหม
+d Yes, I always have rice and eggs.|กิน ฉันกินข้าวกับไข่เสมอ
+d And what do you do on the weekend?|แล้ววันหยุดสุดสัปดาห์ทำอะไร
+d I sleep late and stay home.|ฉันตื่นสายและอยู่บ้าน
+g Present simple ใช้กับสิ่งที่ทำเป็นประจำ ประธาน he/she/it กริยาต้องเติม s: he works, she eats ประโยคคำถามใช้ do/does: Does he work here?
+a คำว่า work ปากห่อเล็กน้อย ลิ้นม้วนขึ้นโดยไม่แตะเพดาน (สำเนียงอเมริกัน) ส่วนอังกฤษไม่ออก r เลย ตัว s ใน works และ eats ต้องได้ยินเสมอ
+p เล่ากิจวัตรวันธรรมดาของคุณ 4 ประโยค ใส่เวลาอย่างน้อย 2 จุด
+
+# A1|สั่งอาหารและซื้อของ|Food and shopping
+w water|ˈwɔːtər|น้ำ
+w chicken|ˈtʃɪkɪn|ไก่
+w rice|raɪs|ข้าว
+w spicy|ˈspaɪsi|เผ็ด
+w hungry|ˈhʌŋɡri|หิว
+w cheap|tʃiːp|ถูก (ราคา)
+w expensive|ɪkˈspensɪv|แพง
+w buy|baɪ|ซื้อ
+w pay|peɪ|จ่ายเงิน
+w bill|bɪl|ใบเสร็จ, บิล
+s I'd like some water, please.|ขอน้ำหน่อยครับ/ค่ะ
+s How much is this shirt?|เสื้อตัวนี้ราคาเท่าไหร่
+s Is the chicken spicy?|ไก่เผ็ดไหม
+s That's too expensive for me.|แพงเกินไปสำหรับฉัน
+s Can I pay by card?|จ่ายด้วยบัตรได้ไหม
+s Could we have the bill, please?|ขอเช็กบิลด้วยครับ/ค่ะ
+d Hi there! Are you ready to order?|สวัสดี พร้อมสั่งหรือยัง
+d Yes, I'd like the chicken with rice, please.|ครับ ขอไก่กับข้าว
+d Sure. Do you want it spicy?|ได้เลย เอาเผ็ดไหม
+d Just a little, please. And some water.|นิดเดียวพอ แล้วก็ขอน้ำด้วย
+d No problem. Anything else?|ได้เลย รับอะไรเพิ่มไหม
+d No, that's all. Thank you.|ไม่แล้ว เท่านี้แหละ ขอบคุณ
+g I'd like สุภาพกว่า I want ใช้ a/an กับของที่นับได้หนึ่งชิ้น (a chicken = ไก่ทั้งตัว) และ some กับของที่นับไม่ได้ (some water, some rice)
+a rice กับ lice ต่างกันที่ r: ลิ้นงอไปข้างหลังไม่แตะเพดาน ส่วน l ปลายลิ้นแตะหลังฟันบน คำว่า water แบบอเมริกัน t นุ่มเหมือน d เร็ว ๆ
+p เขียนบทสั่งอาหารของคุณเอง 4 ประโยค ให้สุภาพ
+
+# A2|เล่าเรื่องที่ผ่านมา|Past events
+w yesterday|ˈjestərdeɪ|เมื่อวาน
+w visit|ˈvɪzɪt|ไปเยี่ยม, ไปเที่ยว
+w decide|dɪˈsaɪd|ตัดสินใจ
+w enjoy|ɪnˈdʒɔɪ|สนุกกับ
+w weather|ˈweðər|อากาศ
+w forget|fərˈɡet|ลืม
+w bring|brɪŋ|นำมา
+w together|təˈɡeðər|ด้วยกัน
+w suddenly|ˈsʌdənli|ทันใดนั้น
+w tired|ˈtaɪərd|เหนื่อย
+s We visited my grandparents yesterday.|เมื่อวานเราไปเยี่ยมปู่ย่า
+s I forgot to bring my umbrella.|ฉันลืมเอาร่มมา
+s Suddenly, it started to rain.|ทันใดนั้นฝนก็เริ่มตก
+s Did you enjoy the movie?|คุณสนุกกับหนังไหม
+s I was so tired that I fell asleep.|ฉันเหนื่อยจนหลับไปเลย
+s We decided to go home together.|เราตัดสินใจกลับบ้านด้วยกัน
+d How was your weekend?|สุดสัปดาห์เป็นไงบ้าง
+d It was great! I went to the beach with my friends.|ดีมาก ฉันไปทะเลกับเพื่อน
+d Nice! How was the weather?|ดีจัง อากาศเป็นไง
+d It was sunny at first, but then it rained.|ตอนแรกแดดออก แต่แล้วฝนก็ตก
+d Oh no! What did you do?|แย่เลย แล้วทำยังไง
+d We found a small cafe and stayed there together.|เราเจอคาเฟ่เล็ก ๆ แล้วก็นั่งอยู่ที่นั่นด้วยกัน
+g Past simple: กริยาปกติเติม -ed (visited) กริยาไม่ปกติต้องจำ (go-went, forget-forgot) คำถามและปฏิเสธใช้ did แล้วกริยากลับเป็นรูปเดิม: Did you go? ไม่ใช่ Did you went?
+a -ed มี 3 เสียง: /t/ หลังเสียงไม่ก้อง (worked), /d/ หลังเสียงก้อง (enjoyed), /ɪd/ หลัง t หรือ d (visited, decided)
+p เล่าเรื่องสุดสัปดาห์ที่ผ่านมา 5 ประโยค ใช้ past simple
+
+# A2|เดินทางและถามทาง|Getting around
+w station|ˈsteɪʃən|สถานี
+w ticket|ˈtɪkɪt|ตั๋ว
+w straight|streɪt|ตรงไป
+w corner|ˈkɔːrnər|หัวมุม
+w across|əˈkrɔːs|ฝั่งตรงข้าม
+w airport|ˈerpɔːrt|สนามบิน
+w luggage|ˈlʌɡɪdʒ|กระเป๋าเดินทาง
+w platform|ˈplætfɔːrm|ชานชาลา
+w miss|mɪs|พลาด, คิดถึง
+w lost|lɔːst|หลงทาง, หาย
+s Excuse me, how do I get to the station?|ขอโทษครับ ไปสถานียังไง
+s Go straight and turn left at the corner.|ตรงไปแล้วเลี้ยวซ้ายที่หัวมุม
+s The bank is across from the hotel.|ธนาคารอยู่ตรงข้ามโรงแรม
+s Which platform does the train leave from?|รถไฟออกจากชานชาลาไหน
+s I think we're lost.|ฉันว่าเราหลงทางแล้ว
+s Hurry up or we'll miss the bus.|เร็วเข้า ไม่งั้นเราจะตกรถ
+d Excuse me, I'm lost. Is there a train station near here?|ขอโทษนะ ฉันหลงทาง แถวนี้มีสถานีรถไฟไหม
+d Yes, go straight for two blocks, then turn right.|มี ตรงไปสองช่วงตึก แล้วเลี้ยวขวา
+d Is it far? I have a lot of luggage.|ไกลไหม ฉันมีกระเป๋าเยอะ
+d Not really. It's about a five-minute walk.|ไม่ค่อยไกล เดินประมาณห้านาที
+d Great. Can I buy a ticket to the airport there?|ดีเลย ซื้อตั๋วไปสนามบินที่นั่นได้ไหม
+d Yes, there's a machine across from the entrance.|ได้ มีตู้อยู่ตรงข้ามทางเข้า
+g คำสั่งบอกทางใช้กริยาเปล่า: Go straight. Turn left. ใช้ at กับจุด (at the corner), on กับถนนหรือพื้นผิว (on Main Street), in กับพื้นที่ (in the city)
+a คำที่ขึ้นต้นด้วยพยัญชนะซ้อนอย่าง st, str อย่าเติมสระ "สะ": straight ไม่ใช่ "สะเตรท" ให้ลาก sss แล้วต่อ t ทันที
+p เขียนบอกทางจากบ้านคุณไปร้านสะดวกซื้อที่ใกล้ที่สุด
+
+# A2|แผนและคำชวน|Plans and invitations
+w plan|plæn|แผน, วางแผน
+w invite|ɪnˈvaɪt|เชิญ, ชวน
+w busy|ˈbɪzi|ยุ่ง
+w maybe|ˈmeɪbi|บางที
+w probably|ˈprɑːbəbli|น่าจะ
+w instead|ɪnˈsted|แทน
+w free|friː|ว่าง, ฟรี
+w join|dʒɔɪn|เข้าร่วม
+w promise|ˈprɑːmɪs|สัญญา
+w excited|ɪkˈsaɪtɪd|ตื่นเต้น
+s What are you doing this Friday?|วันศุกร์นี้คุณทำอะไร
+s I'm going to visit Japan next month.|เดือนหน้าฉันจะไปญี่ปุ่น
+s Would you like to join us for dinner?|อยากมากินข้าวเย็นกับเราไหม
+s I'm busy tonight. How about tomorrow instead?|คืนนี้ฉันยุ่ง เปลี่ยนเป็นพรุ่งนี้แทนไหม
+s It will probably rain, so bring a jacket.|ฝนน่าจะตก เอาเสื้อแจ็กเก็ตไปด้วยนะ
+s I promise I'll call you.|สัญญาว่าจะโทรหา
+d Hey, are you free on Saturday?|นี่ วันเสาร์ว่างไหม
+d Maybe. What's the plan?|อาจจะว่าง มีแผนอะไรล่ะ
+d We're going to try that new Thai place. Want to join?|เราจะไปลองร้านอาหารไทยเปิดใหม่ ไปด้วยกันไหม
+d I'd love to, but I'm busy until seven.|อยากไปนะ แต่ยุ่งถึงหนึ่งทุ่ม
+d That's fine. Let's meet at seven thirty instead.|ไม่เป็นไร งั้นเจอกันทุ่มครึ่งแทน
+d Perfect. I'm excited already!|เยี่ยมเลย ตื่นเต้นแล้วเนี่ย
+g อนาคต 3 แบบ: will = ตัดสินใจตอนพูดหรือคาดเดา, be going to = ตั้งใจไว้แล้ว, present continuous = นัดไว้แล้ว (I'm meeting Tom at 7)
+a going to เวลาพูดเร็วกลายเป็น gonna, want to เป็น wanna ฟังให้ออกและใช้ในบทสนทนากันเองได้ แต่อย่าเขียนในงานทางการ
+p เขียนข้อความชวนเพื่อนไปทำอะไรสักอย่าง บอกวัน เวลา และสถานที่
+
+# B1|ประสบการณ์ชีวิต|Life experiences
+w experience|ɪkˈspɪriəns|ประสบการณ์
+w already|ɔːlˈredi|แล้ว
+w abroad|əˈbrɔːd|ต่างประเทศ
+w challenge|ˈtʃælɪndʒ|ความท้าทาย
+w improve|ɪmˈpruːv|พัฒนา, ดีขึ้น
+w nervous|ˈnɜːrvəs|ประหม่า
+w confident|ˈkɑːnfɪdənt|มั่นใจ
+w manage|ˈmænɪdʒ|จัดการ, ทำได้สำเร็จ
+w recently|ˈriːsntli|เมื่อเร็ว ๆ นี้
+w opportunity|ˌɑːpərˈtuːnəti|โอกาส
+s Have you ever lived abroad?|คุณเคยอยู่ต่างประเทศไหม
+s I've been learning English for two years.|ฉันเรียนภาษาอังกฤษมาสองปีแล้ว
+s She has already finished the report.|เธอทำรายงานเสร็จแล้ว
+s I was nervous, but I managed to do it.|ฉันประหม่า แต่ก็ทำได้สำเร็จ
+s My pronunciation has improved a lot recently.|ช่วงนี้การออกเสียงของฉันดีขึ้นมาก
+s It was a great opportunity to gain experience.|มันเป็นโอกาสดีที่จะได้ประสบการณ์
+d So, have you ever worked abroad?|แล้วคุณเคยทำงานต่างประเทศไหม
+d Yes, I have. I spent a year in Australia.|เคยครับ ผมอยู่ออสเตรเลียหนึ่งปี
+d Really? What was the biggest challenge?|จริงเหรอ อะไรท้าทายที่สุด
+d Understanding the accent! I was so nervous at first.|ฟังสำเนียงให้ออก ตอนแรกประหม่ามาก
+d How did you get more confident?|แล้วมั่นใจขึ้นได้ยังไง
+d I just kept talking to people, even when I made mistakes.|ผมก็แค่คุยกับคนไปเรื่อย ๆ ถึงจะพูดผิดก็ตาม
+g Present perfect (have + V3) เชื่อมอดีตกับปัจจุบัน ไม่ระบุเวลาที่จบไปแล้ว: I've been to Japan. แต่ถ้าระบุเวลาใช้ past simple: I went to Japan in 2020. ใช้ for กับช่วงเวลา since กับจุดเริ่ม
+a I've, she's, they've ต้องได้ยินเสียงท้ายเบา ๆ เน้นคำเนื้อหา (lived, abroad) และพูดคำไวยากรณ์ (have, you, a) ให้เบาและสั้น นี่คือจังหวะของอังกฤษ
+p เล่าประสบการณ์ที่ทำให้คุณเปลี่ยนไป ประมาณ 80 คำ
+
+# B1|แสดงความเห็น|Opinions
+w opinion|əˈpɪnjən|ความเห็น
+w agree|əˈɡriː|เห็นด้วย
+w although|ɔːlˈðoʊ|แม้ว่า
+w however|haʊˈevər|อย่างไรก็ตาม
+w reason|ˈriːzn|เหตุผล
+w depend|dɪˈpend|ขึ้นอยู่กับ
+w convenient|kənˈviːniənt|สะดวก
+w environment|ɪnˈvaɪrənmənt|สิ่งแวดล้อม
+w suggest|səˈdʒest|แนะนำ, เสนอ
+w worth|wɜːrθ|คุ้มค่า
+s In my opinion, public transport should be cheaper.|ในความเห็นของฉัน ขนส่งสาธารณะควรถูกกว่านี้
+s I agree with you up to a point.|ฉันเห็นด้วยในระดับหนึ่ง
+s Although it's expensive, it's worth the money.|แม้จะแพง แต่คุ้มเงิน
+s It depends on the situation.|ขึ้นอยู่กับสถานการณ์
+s The main reason is that it's more convenient.|เหตุผลหลักคือมันสะดวกกว่า
+s I suggest taking the train instead.|ฉันแนะนำให้นั่งรถไฟแทน
+d Do you think people should work from home?|คุณคิดว่าคนควรทำงานจากบ้านไหม
+d I think it depends on the job, to be honest.|พูดตรง ๆ ฉันว่าขึ้นอยู่กับงาน
+d Fair enough. But isn't it more convenient for everyone?|ก็จริง แต่มันไม่สะดวกกว่าสำหรับทุกคนเหรอ
+d Not necessarily. Although it saves time, some people feel lonely.|ไม่เสมอไป ถึงจะประหยัดเวลา แต่บางคนก็เหงา
+d That's a good point. So what do you suggest?|มีเหตุผล แล้วคุณเสนอว่าไง
+d A mix of both. Three days at home would be ideal.|ผสมกันทั้งสองแบบ อยู่บ้านสามวันน่าจะลงตัว
+g although + ประโยค และไม่ต้องใส่ but ซ้ำ: Although it rained, we went out. (ไม่ใช่ Although..., but...) ส่วน however ขึ้นประโยคใหม่และตามด้วยจุลภาค
+a เสียง th ใน worth, although: แลบปลายลิ้นแตะใต้ฟันบน worth ปล่อยลมเปล่า (ไม่ก้อง) ส่วน although ลำคอสั่น (ก้อง)
+p แสดงความเห็นว่าควรห้ามใช้มือถือในห้องเรียนไหม พร้อมเหตุผล 2 ข้อ
+
+# B1|แก้ปัญหาและงานบริการ|Solving problems
+w complain|kəmˈpleɪn|ร้องเรียน, บ่น
+w refund|ˈriːfʌnd|เงินคืน
+w receipt|rɪˈsiːt|ใบเสร็จ (p ไม่ออกเสียง)
+w delay|dɪˈleɪ|ความล่าช้า
+w replace|rɪˈpleɪs|เปลี่ยนให้ใหม่
+w available|əˈveɪləbl|ว่าง, มีให้ใช้
+w appointment|əˈpɔɪntmənt|นัดหมาย
+w broken|ˈbroʊkən|เสีย, แตก
+w unfortunately|ʌnˈfɔːrtʃənətli|น่าเสียดายที่
+w solve|sɑːlv|แก้ปัญหา
+s I'm calling about a problem with my order.|ฉันโทรมาเรื่องปัญหาคำสั่งซื้อ
+s The screen was broken when it arrived.|หน้าจอแตกตั้งแต่ตอนมาถึง
+s If you have the receipt, we can replace it.|ถ้ามีใบเสร็จ เราเปลี่ยนให้ได้
+s Unfortunately, there will be a short delay.|ขออภัย จะล่าช้าเล็กน้อย
+s I'd like to make an appointment for Monday.|ฉันอยากนัดวันจันทร์
+s Could I get a refund, please?|ขอเงินคืนได้ไหม
+d Good morning, how can I help you?|สวัสดีค่ะ ให้ช่วยอะไรคะ
+d Hi, I bought these headphones last week, and they're already broken.|สวัสดีครับ ผมซื้อหูฟังนี้เมื่ออาทิตย์ที่แล้ว มันเสียแล้ว
+d I'm sorry to hear that. Do you have the receipt?|เสียใจด้วยค่ะ มีใบเสร็จไหมคะ
+d Yes, here it is. Could I get a refund?|มีครับ นี่ครับ ขอเงินคืนได้ไหม
+d We can replace them today, or refund you within five days.|เราเปลี่ยนให้วันนี้ได้ หรือคืนเงินภายในห้าวัน
+d I'd rather have a refund, if that's all right.|ผมขอเป็นเงินคืนดีกว่า ถ้าไม่เป็นปัญหา
+g First conditional: If + present, will/can + กริยา พูดถึงเรื่องที่เป็นไปได้จริง ห้ามใส่ will หลัง if: If it rains, I'll stay home.
+a receipt อ่านว่า ริซีท ไม่ออกเสียง p คำว่า refund เป็นนามเน้นพยางค์หน้า RE-fund เป็นกริยาเน้นหลัง re-FUND หลักนี้ใช้กับ record, present, increase ด้วย
+p เขียนอีเมลร้องเรียนสินค้าชำรุดอย่างสุภาพ ประมาณ 80 คำ
+
+# B2|งานและอาชีพ|Work and career
+w deadline|ˈdedlaɪn|กำหนดส่ง
+w responsible|rɪˈspɑːnsəbl|รับผิดชอบ
+w achieve|əˈtʃiːv|บรรลุ
+w negotiate|nɪˈɡoʊʃieɪt|เจรจาต่อรอง
+w colleague|ˈkɑːliːɡ|เพื่อนร่วมงาน
+w promote|prəˈmoʊt|เลื่อนตำแหน่ง, ส่งเสริม
+w strength|streŋθ|จุดแข็ง
+w efficient|ɪˈfɪʃnt|มีประสิทธิภาพ
+w priority|praɪˈɔːrəti|สิ่งสำคัญลำดับแรก
+w feedback|ˈfiːdbæk|ความเห็นตอบกลับ
+s I'm responsible for a team of eight people.|ฉันรับผิดชอบทีมแปดคน
+s We need to meet the deadline by Thursday.|เราต้องส่งให้ทันภายในวันพฤหัส
+s She was promoted after only six months.|เธอได้เลื่อนตำแหน่งหลังทำแค่หกเดือน
+s Could you give me some feedback on my proposal?|ช่วยให้ความเห็นเรื่องข้อเสนอของฉันหน่อยได้ไหม
+s If I had more time, I would redesign the process.|ถ้ามีเวลามากกว่านี้ ฉันจะออกแบบขั้นตอนใหม่
+s Our first priority is to be more efficient.|สิ่งแรกที่เราต้องทำคือให้มีประสิทธิภาพขึ้น
+d Could you tell me about your greatest strength?|เล่าจุดแข็งที่สุดของคุณให้ฟังหน่อย
+d I'd say I stay calm under pressure and never miss a deadline.|ผมว่าผมใจเย็นเวลากดดัน และไม่เคยส่งงานช้า
+d Can you give me an example?|ยกตัวอย่างได้ไหม
+d Sure. Last year a colleague left suddenly, and I took over the project.|ได้ครับ ปีที่แล้วเพื่อนร่วมงานลาออกกะทันหัน ผมเลยรับช่วงโครงการต่อ
+d Impressive. Where do you see yourself in five years?|น่าประทับใจ อีกห้าปีคุณมองตัวเองอยู่ตรงไหน
+d Ideally, I'd be leading a team and still learning.|ถ้าเป็นไปได้ ผมอยากนำทีมและยังเรียนรู้ต่อไป
+g Second conditional: If + past, would + กริยา ใช้กับเรื่องสมมติในปัจจุบัน และใช้พูดให้นุ่มนวล: I'd say..., It would be great if you could...
+a strength จบด้วย ŋθ ลิ้นแตะฟันตอนท้าย อย่าตัดเป็น "สะเตร็ง" ประโยคยาวให้แบ่งวรรคและเน้นคำสุดท้ายที่สำคัญของแต่ละวรรค
+p ตอบคำถามสัมภาษณ์: Why should we hire you? ประมาณ 120 คำ
+
+# B2|ข่าวและสังคม|News and society
+w affect|əˈfekt|ส่งผลต่อ
+w increase|ɪnˈkriːs|เพิ่มขึ้น
+w evidence|ˈevɪdəns|หลักฐาน
+w policy|ˈpɑːləsi|นโยบาย
+w research|ˈriːsɜːrtʃ|งานวิจัย
+w claim|kleɪm|อ้าง
+w widespread|ˈwaɪdspred|แพร่หลาย
+w consequence|ˈkɑːnsəkwens|ผลที่ตามมา
+w reliable|rɪˈlaɪəbl|เชื่อถือได้
+w inequality|ˌɪnɪˈkwɑːləti|ความเหลื่อมล้ำ
+s The new policy will affect millions of people.|นโยบายใหม่จะส่งผลต่อคนนับล้าน
+s There is little evidence to support that claim.|แทบไม่มีหลักฐานสนับสนุนคำอ้างนั้น
+s Prices have increased by ten percent since January.|ราคาเพิ่มขึ้นสิบเปอร์เซ็นต์ตั้งแต่มกราคม
+s It is believed that the fire was started by accident.|เชื่อกันว่าไฟไหม้เกิดจากอุบัติเหตุ
+s You should check whether the source is reliable.|คุณควรตรวจว่าแหล่งข่าวเชื่อถือได้ไหม
+s The consequences could be far more serious.|ผลที่ตามมาอาจร้ายแรงกว่านี้มาก
+d Did you see the news about the new tax policy?|เห็นข่าวนโยบายภาษีใหม่ไหม
+d I did. They claim it'll reduce inequality.|เห็นแล้ว เขาอ้างว่าจะลดความเหลื่อมล้ำ
+d You don't sound convinced.|ฟังดูคุณไม่ค่อยเชื่อ
+d Well, I haven't seen much evidence so far.|ก็ยังไม่เห็นหลักฐานเท่าไหร่
+d Some research suggests it worked in other countries.|มีงานวิจัยบอกว่าได้ผลในประเทศอื่นนะ
+d True, but the consequences may be different here.|ก็จริง แต่ผลที่นี่อาจต่างออกไป
+g Passive voice (be + V3) เน้นสิ่งที่ถูกกระทำ พบบ่อยในข่าว: The law was passed. รูป It is believed/said/reported that... ใช้รายงานโดยไม่ระบุคนพูด
+a คำยาวต้องเน้นถูกพยางค์: POLicy, EVidence, CONsequence, ineQUALity พยางค์ที่ไม่เน้นให้สระกลายเป็นเสียง "เออะ" สั้น (schwa) /ə/
+p สรุปข่าวที่คุณอ่านสัปดาห์นี้และแสดงความเห็น ประมาณ 120 คำ
+
+# B2|สำนวนที่ได้ยินทุกวัน|Everyday idioms
+w figure out|ˈfɪɡjər aʊt|คิดออก, หาคำตอบ
+w put off|pʊt ɔːf|เลื่อนออกไป, ผัดผ่อน
+w run into|rʌn ˈɪntuː|เจอโดยบังเอิญ
+w give up|ɡɪv ʌp|ยอมแพ้, เลิก
+w look forward to|lʊk ˈfɔːrwərd tuː|ตั้งตารอ
+w end up|end ʌp|ลงเอยด้วย
+w hang out|hæŋ aʊt|ไปเที่ยวเล่น, อยู่ด้วยกัน
+w get along|ɡet əˈlɔːŋ|เข้ากันได้ดี
+w on the fence|ɑːn ðə fens|ยังตัดสินใจไม่ได้
+w under the weather|ˈʌndər ðə ˈweðər|ไม่ค่อยสบาย
+s I can't figure out how this works.|ฉันคิดไม่ออกว่ามันทำงานยังไง
+s Stop putting it off and just do it.|เลิกผัดแล้วทำเลยเถอะ
+s I ran into an old friend at the market.|ฉันบังเอิญเจอเพื่อนเก่าที่ตลาด
+s We missed the train and ended up walking.|เราตกรถไฟ สุดท้ายเลยต้องเดิน
+s I'm really looking forward to seeing you.|ฉันตั้งตารอที่จะได้เจอคุณจริง ๆ
+s I'm feeling a bit under the weather today.|วันนี้ฉันรู้สึกไม่ค่อยสบาย
+d Hey, are you coming to hang out tonight?|นี่ คืนนี้จะมาเที่ยวด้วยกันไหม
+d I'm on the fence. I'm feeling a bit under the weather.|ยังลังเลอยู่ รู้สึกไม่ค่อยสบาย
+d Oh no. Don't push yourself, then.|แย่จัง งั้นอย่าฝืนเลย
+d I don't want to put it off again, though.|แต่ก็ไม่อยากเลื่อนอีกแล้ว
+d Seriously, get some rest. We can figure out another day.|จริงนะ พักเถอะ ค่อยหาวันอื่นกันก็ได้
+d Thanks. I'll look forward to it.|ขอบใจนะ จะตั้งตารอเลย
+g Phrasal verb ที่แยกได้ ถ้ากรรมเป็นสรรพนามต้องอยู่ตรงกลาง: put it off, figure it out (ไม่ใช่ put off it) หลัง look forward to ใช้ V-ing เสมอ
+a phrasal verb เน้นที่คำหลัง: figure OUT, give UP เชื่อมเสียงด้วย: put it off ฟังเป็น "พุดิดอฟ" แบบอเมริกัน
+p เล่าเรื่องสั้น ๆ โดยใช้สำนวนในบทนี้อย่างน้อย 4 สำนวน
+
+# C1|โต้แย้งอย่างมีชั้นเชิง|Nuanced argument
+w nuance|ˈnuːɑːns|ความแตกต่างละเอียดอ่อน
+w compelling|kəmˈpelɪŋ|น่าเชื่อจนคล้อยตาม
+w undermine|ˌʌndərˈmaɪn|บั่นทอน
+w assumption|əˈsʌmpʃn|ข้อสันนิษฐาน
+w inevitable|ɪnˈevɪtəbl|หลีกเลี่ยงไม่ได้
+w overlook|ˌoʊvərˈlʊk|มองข้าม
+w acknowledge|əkˈnɑːlɪdʒ|ยอมรับ
+w plausible|ˈplɔːzəbl|ฟังดูเป็นไปได้
+w bias|ˈbaɪəs|อคติ
+w thereby|ˌðerˈbaɪ|ด้วยเหตุนั้น
+s That argument rests on a questionable assumption.|ข้อโต้แย้งนั้นตั้งอยู่บนข้อสันนิษฐานที่น่าสงสัย
+s I see where you're coming from, but I'd push back on that.|ฉันเข้าใจมุมของคุณ แต่ขอแย้งตรงนั้น
+s Not only is it costly, but it also undermines trust.|นอกจากจะแพงแล้ว ยังบั่นทอนความเชื่อใจด้วย
+s We tend to overlook our own bias.|เรามักมองข้ามอคติของตัวเอง
+s Had we known earlier, we would have acted differently.|ถ้าเรารู้ก่อนหน้านี้ เราคงทำต่างออกไป
+s It's a plausible explanation, though hardly compelling.|เป็นคำอธิบายที่เป็นไปได้ แต่แทบไม่น่าคล้อยตาม
+d I'd argue that automation is inevitable.|ผมว่าระบบอัตโนมัติเป็นเรื่องที่หลีกเลี่ยงไม่ได้
+d Perhaps, but that assumption overlooks the human cost.|อาจใช่ แต่ข้อสันนิษฐานนั้นมองข้ามต้นทุนด้านคน
+d I acknowledge that. Still, history suggests new jobs emerge.|ผมยอมรับ แต่ประวัติศาสตร์ก็บอกว่างานใหม่เกิดขึ้น
+d Granted, though not necessarily for the same people.|ก็จริง แต่ไม่ใช่สำหรับคนกลุ่มเดิมเสมอไป
+d That's a compelling point. How would you address it?|เป็นประเด็นที่น่าคิด คุณจะแก้ยังไง
+d By investing in retraining before the jobs disappear, not after.|ลงทุนฝึกทักษะใหม่ก่อนที่งานจะหายไป ไม่ใช่หลังจากนั้น
+g Inversion เพื่อเน้น: Not only is it..., Rarely do we..., Had I known... (= If I had known) ใช้ในงานเขียนทางการและการพูดเชิงโน้มน้าว
+a น้ำเสียงบอกท่าที: I see your point เสียงตก = จบ แต่เสียงขึ้นหรือค้างตรง point = กำลังจะแย้ง ฝึกฟังและเลียนแบบทำนอง
+p เขียนโต้แย้งประเด็น "ปัญญาประดิษฐ์จะแย่งงานคน" โดยยอมรับฝ่ายตรงข้ามอย่างน้อยหนึ่งข้อ ประมาณ 200 คำ
+
+# C1|ภาษาทางการและในองค์กร|Professional register
+w regarding|rɪˈɡɑːrdɪŋ|เกี่ยวกับ
+w facilitate|fəˈsɪlɪteɪt|อำนวยความสะดวก
+w comprehensive|ˌkɑːmprɪˈhensɪv|ครอบคลุม
+w tentative|ˈtentətɪv|ยังไม่แน่นอน
+w clarify|ˈklærəfaɪ|ทำให้ชัดเจน
+w reluctant|rɪˈlʌktənt|ลังเล, ไม่เต็มใจ
+w accommodate|əˈkɑːmədeɪt|รองรับ, ปรับให้ตาม
+w outcome|ˈaʊtkʌm|ผลลัพธ์
+w prior|ˈpraɪər|ก่อนหน้า
+w stakeholder|ˈsteɪkhoʊldər|ผู้มีส่วนได้เสีย
+s I'm writing regarding our meeting next week.|ฉันเขียนมาเกี่ยวกับการประชุมสัปดาห์หน้า
+s Could you clarify what you mean by flexible?|ช่วยอธิบายให้ชัดว่ายืดหยุ่นหมายถึงอะไร
+s We'll do our best to accommodate your request.|เราจะพยายามปรับตามคำขอของคุณให้ดีที่สุด
+s The schedule is tentative and may change.|กำหนดการยังไม่แน่นอนและอาจเปลี่ยน
+s I'm somewhat reluctant to commit at this stage.|ตอนนี้ฉันยังลังเลที่จะรับปาก
+s Please notify us prior to your arrival.|โปรดแจ้งเราก่อนเดินทางมาถึง
+d Thanks for making time. I wanted to clarify the scope.|ขอบคุณที่สละเวลา ฉันอยากคุยขอบเขตงานให้ชัด
+d Of course. Is there anything in particular that concerns you?|ได้เลย มีจุดไหนที่กังวลเป็นพิเศษไหม
+d Frankly, the timeline seems a little ambitious.|พูดตรง ๆ กำหนดเวลาดูจะตึงไปหน่อย
+d I hear you. It's tentative, so we can accommodate some changes.|เข้าใจครับ มันยังไม่ตายตัว เราปรับได้บ้าง
+d That's reassuring. Could we bring the stakeholders in early?|ค่อยโล่งใจ ดึงผู้มีส่วนได้เสียมาร่วมตั้งแต่ต้นได้ไหม
+d Absolutely. I'll send a comprehensive plan by Friday.|ได้แน่นอน ผมจะส่งแผนฉบับครบถ้วนภายในวันศุกร์
+g ลดความแรงของคำพูด (hedging): seems a little, somewhat, I was wondering if..., It might be worth -ing ภาษาธุรกิจอังกฤษใช้วิธีนี้แทนการพูดตรงเกินไป
+a คำทางการหลายคำมาจากละติน เน้นพยางค์ก่อนท้าย เช่น compreHENsive และเมื่อพูดเร็ว could you เชื่อมเป็น "คูดจู"
+p เขียนอีเมลขอเลื่อนกำหนดส่งงานกับลูกค้าต่างชาติ ให้สุภาพและมีทางออก
+
+# C1|เล่าเรื่องให้มีชีวิต|Vivid storytelling
+w stumble|ˈstʌmbl|สะดุด
+w glance|ɡlæns|เหลือบมอง
+w whisper|ˈwɪspər|กระซิบ
+w vivid|ˈvɪvɪd|แจ่มชัด
+w reluctantly|rɪˈlʌktəntli|อย่างไม่เต็มใจ
+w overwhelmed|ˌoʊvərˈwelmd|ท่วมท้น, รับไม่ไหว
+w hilarious|hɪˈleriəs|ตลกมาก
+w awkward|ˈɔːkwərd|กระอักกระอ่วน
+w realize|ˈriːəlaɪz|ตระหนัก, รู้ตัว
+w eventually|ɪˈventʃuəli|ในที่สุด
+s I had barely sat down when the lights went out.|ฉันเพิ่งนั่งลงไฟก็ดับพอดี
+s She glanced at me and whispered something.|เธอเหลือบมองฉันแล้วกระซิบอะไรบางอย่าง
+s There was this awkward silence, and then everyone laughed.|มันเงียบกระอักกระอ่วน แล้วทุกคนก็หัวเราะ
+s Eventually, I realized I was in the wrong room.|ในที่สุดฉันก็รู้ตัวว่าอยู่ผิดห้อง
+s I was completely overwhelmed by their kindness.|ฉันซาบซึ้งในน้ำใจของพวกเขาอย่างท่วมท้น
+s It sounds hilarious now, but I was mortified.|ตอนนี้ฟังดูตลกมาก แต่ตอนนั้นฉันอายสุด ๆ
+d You'll never guess what happened to me this morning.|ทายไม่ถูกแน่ว่าเช้านี้เกิดอะไรขึ้นกับฉัน
+d Go on, I'm all ears.|เล่ามา ตั้งใจฟังอยู่
+d So I'm rushing into this meeting, right, and I stumble on the carpet.|คือฉันกำลังรีบเข้าประชุมใช่ไหม แล้วก็สะดุดพรม
+d Oh no. Please tell me nobody saw.|ตายแล้ว บอกทีว่าไม่มีใครเห็น
+d Everyone saw. And then I realized it wasn't even my meeting.|เห็นกันหมด แล้วฉันก็เพิ่งรู้ว่านั่นไม่ใช่ประชุมของฉันด้วยซ้ำ
+d That's hilarious! What did you do?|ฮามาก แล้วทำยังไงต่อ
+g Narrative tenses: past continuous ปูฉาก (it was raining), past simple เหตุการณ์หลัก, past perfect ย้อนก่อนหน้า (had left) เวลาเล่าสด ๆ เจ้าของภาษามักสลับเป็น present เพื่อให้ตื่นเต้น
+a หยุดก่อนจุดหักมุมและลดเสียงลง คำอย่าง right, so, like ใช้คั่นจังหวะอย่างเป็นธรรมชาติ แต่อย่าถี่เกินไป
+p เล่าเหตุการณ์น่าอายหรือตลกของคุณ ประมาณ 200 คำ ใช้ past perfect อย่างน้อย 1 ครั้ง
+
+# C2|ประชด ถ่อมตัว และนัยแฝง|Irony and understatement
+w understatement|ˌʌndərˈsteɪtmənt|การพูดให้น้อยกว่าจริง
+w sarcastic|sɑːrˈkæstɪk|ประชด
+w subtle|ˈsʌtl|แนบเนียน (b ไม่ออกเสียง)
+w tongue-in-cheek|ˌtʌŋ ɪn ˈtʃiːk|พูดทีเล่นทีจริง
+w deadpan|ˈdedpæn|ตลกหน้าตาย
+w imply|ɪmˈplaɪ|บอกเป็นนัย
+w infer|ɪnˈfɜːr|อนุมาน
+w blunt|blʌnt|พูดขวานผ่าซาก
+w quite|kwaɪt|ค่อนข้าง, ทีเดียว
+w allegedly|əˈledʒɪdli|ตามที่กล่าวอ้าง
+s To say it went badly would be an understatement.|จะบอกว่ามันแย่ก็ยังน้อยไป
+s He's not exactly the life of the party.|เขาไม่ใช่คนสนุกสนานเท่าไหร่หรอก
+s Well, that went swimmingly.|แหม ราบรื่นดีจังเลยนะ (ประชด)
+s I didn't mean to imply that it was your fault.|ฉันไม่ได้ตั้งใจจะบอกเป็นนัยว่าเป็นความผิดคุณ
+s You could infer from his tone that he was annoyed.|จากน้ำเสียงก็อนุมานได้ว่าเขารำคาญ
+s With all due respect, that's not quite what I said.|ด้วยความเคารพ นั่นไม่ใช่สิ่งที่ฉันพูดเสียทีเดียว
+d So, how was dinner with the in-laws?|แล้วมื้อเย็นกับครอบครัวแฟนเป็นไงบ้าง
+d Oh, delightful. Only two arguments before dessert.|โอ้ วิเศษมาก ทะเลาะกันแค่สองรอบก่อนของหวาน
+d Only two? That's practically a record.|แค่สองเหรอ แทบจะเป็นสถิติเลยนะ
+d I know. I was almost disappointed.|นั่นสิ ฉันเกือบผิดหวังแน่ะ
+d Did your father-in-law mention the car again?|พ่อตาพูดเรื่องรถอีกไหม
+d Subtly, as always. Just the four times.|พูดแบบแนบเนียนเหมือนเคย แค่สี่ครั้งเอง
+g not exactly, not quite, a bit, rather คือเครื่องมือพูดให้เบากว่าจริง โดยเฉพาะแบบบริติช: It's a bit tricky อาจแปลว่ายากมาก และ quite good แบบบริติชอาจแปลว่าแค่พอใช้ แต่แบบอเมริกันแปลว่าดีมาก
+a ประชดด้วยน้ำเสียงราบและลากคำสำคัญ: Oh, GREAT เสียงตกต่ำ ต่างจากดีใจจริงที่เสียงพุ่งสูง
+p เขียนรีวิวร้านอาหารแย่ ๆ แบบประชดเนียน ๆ โดยไม่ใช้คำด่าตรง ๆ
+
+# C2|สำนวนวรรณศิลป์และคำเป็นคู่|Collocation and style
+w ubiquitous|juːˈbɪkwɪtəs|มีอยู่ทุกหนแห่ง
+w ephemeral|ɪˈfemərəl|ชั่วครู่ชั่วยาม
+w poignant|ˈpɔɪnjənt|สะเทือนใจ
+w meticulous|məˈtɪkjələs|พิถีพิถัน
+w resilient|rɪˈzɪliənt|ฟื้นตัวเก่ง
+w candid|ˈkændɪd|ตรงไปตรงมา
+w evoke|ɪˈvoʊk|ปลุก, ทำให้นึกถึง
+w exacerbate|ɪɡˈzæsərbeɪt|ทำให้แย่ลง
+w quintessential|ˌkwɪntɪˈsenʃl|เป็นตัวแทนที่สมบูรณ์แบบ
+w succinct|səkˈsɪŋkt|กระชับ
+s The song evokes a poignant sense of loss.|เพลงนี้ปลุกความรู้สึกสูญเสียที่สะเทือนใจ
+s Smartphones have become so ubiquitous that we barely notice them.|สมาร์ตโฟนมีอยู่ทุกที่จนเราแทบไม่สังเกต
+s Her notes were meticulous yet remarkably succinct.|บันทึกของเธอพิถีพิถันแต่กระชับอย่างน่าทึ่ง
+s Rushing the decision would only exacerbate the problem.|การรีบตัดสินใจมีแต่จะทำให้ปัญหาแย่ลง
+s What struck me was how candid he was about failure.|สิ่งที่สะดุดใจฉันคือเขาพูดถึงความล้มเหลวอย่างตรงไปตรงมา
+s Fame is ephemeral, but good work endures.|ชื่อเสียงอยู่แค่ชั่วครู่ แต่ผลงานดีอยู่ยืนยาว
+d What did you make of the novel?|คุณคิดยังไงกับนิยายเรื่องนี้
+d I found it poignant, if a little self-indulgent in places.|ผมว่าสะเทือนใจนะ แม้บางช่วงจะตามใจตัวเองไปหน่อย
+d Really? I thought the prose was meticulous.|จริงเหรอ ฉันว่าสำนวนพิถีพิถันมาก
+d Oh, beautifully written. It just could have been more succinct.|เขียนสวยมากครับ เพียงแต่น่าจะกระชับกว่านี้
+d Isn't that the point, though? Memory isn't succinct.|แต่นั่นคือประเด็นไม่ใช่เหรอ ความทรงจำไม่เคยกระชับ
+d Touché. I may have to read it again.|ยอมเลย ผมคงต้องกลับไปอ่านใหม่
+g Cleft sentence เน้นใจความ: What struck me was..., It was her honesty that won them over. และ if = "แม้จะ": poignant, if a little slow
+a พูดระดับ native คือจังหวะ ไม่ใช่ความเร็ว ลองเงาเสียง (shadowing) ทีละประโยค เลียนแบบจุดหยุด การเน้น และทำนองให้เหมือนก่อนเพิ่มความเร็ว
+p เขียนวิจารณ์หนังหรือหนังสือที่เปลี่ยนมุมมองคุณ ประมาณ 250 คำ ใช้ cleft sentence 2 ครั้ง
+
+# C2|พูดเหมือนเจ้าของภาษา|Sounding native
+w kind of|kaɪnd əv|ประมาณว่า, นิด ๆ
+w I mean|aɪ miːn|คือว่า
+w no worries|noʊ ˈwɜːriz|ไม่เป็นไร
+w fair enough|fer ɪˈnʌf|ก็มีเหตุผล, ยอมรับได้
+w touch base|tʌtʃ beɪs|ติดต่อคุยกันสั้น ๆ
+w long story short|lɔːŋ ˈstɔːri ʃɔːrt|สรุปสั้น ๆ คือ
+w spot on|ˌspɑːt ˈɑːn|ถูกเผง (นิยมในอังกฤษ)
+w my bad|maɪ bæd|ผิดเอง ขอโทษที
+w hit the nail on the head|hɪt ðə neɪl ɑːn ðə hed|พูดตรงจุด
+w take it with a grain of salt|teɪk ɪt wɪð ə ɡreɪn əv sɔːlt|ฟังหูไว้หู
+s I mean, it's kind of a long story.|คือว่า มันเรื่องยาวน่ะ
+s Long story short, we got the job.|สรุปสั้น ๆ คือเราได้งาน
+s You've hit the nail on the head there.|คุณพูดตรงจุดเลย
+s I'd take that with a grain of salt.|เรื่องนั้นฉันฟังหูไว้หูนะ
+s Fair enough, I hadn't thought of it that way.|ก็จริง ฉันไม่ได้คิดในมุมนั้น
+s Let's touch base later in the week.|ไว้คุยกันอีกทีช่วงปลายสัปดาห์
+d Hey, my bad for missing your call earlier.|นี่ ขอโทษทีที่พลาดสายเมื่อกี้
+d No worries. I just wanted to touch base about the trip.|ไม่เป็นไร แค่อยากคุยเรื่องทริปสั้น ๆ
+d Right, so, long story short, the hotel fell through.|อ๋อ คือสรุปสั้น ๆ โรงแรมล่มแล้ว
+d You're kidding. I mean, we paid the deposit!|ล้อเล่นน่า คือเราจ่ายมัดจำไปแล้วนะ
+d I know, but honestly, I found somewhere kind of nicer.|รู้ แต่พูดตรง ๆ ฉันเจอที่ที่ดีกว่านิดนึง
+d Fair enough. Send me the link and I'll have a look.|โอเค มีเหตุผล ส่งลิงก์มา เดี๋ยวดูให้
+g คำเชื่อมบทสนทนา (well, so, right, I mean, you know, actually) ช่วยให้ฟังเป็นธรรมชาติและซื้อเวลาคิด native ไม่ได้พูดเป็นประโยคสมบูรณ์ทุกครั้ง: Want some? Been there. Sounds good.
+a kind of กลายเป็น kinda, let me เป็น lemme, did you เป็น "ดิดจู" ประโยคตอบสั้นอย่าง No worries เน้นที่ WORR และเสียงตกท้าย
+p เขียนบทสนทนากันเองระหว่างเพื่อนสองคน 10 บรรทัด ใช้คำเชื่อมบทสนทนาให้เป็นธรรมชาติ
