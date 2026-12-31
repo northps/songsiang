@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import * as c from '../src/core.js';
+import { CAN_DO } from '../src/content/cando.js';
 
 const load = (l) => c.parseCourse(readFileSync(new URL(`../src/content/${l}.txt`, import.meta.url), 'utf8'), l);
 const courses = { en: load('en'), zh: load('zh') };
@@ -81,4 +82,8 @@ test('จับระดับเสียงและเดาวรรณย�
     assert.equal(c.guessTone(c.contour(hz)), +tone);
   }
   assert.equal(c.contour([0, 0, 200]), null);
+});
+
+test('ทุกบทบอกได้ว่าเรียนจบแล้วทำอะไรได้', () => {
+  assert.deepEqual(Object.keys(CAN_DO).sort(), [...courses.en, ...courses.zh].map((u) => u.id).sort());
 });

@@ -98,7 +98,7 @@ export function checkTyped(target, typed, lang) {
     const got = tokens(typed, 'zh').join('');
     if (got === want) return { ok: true };
     const near = got.length === want.length && zhKeys([...got]).join() === zhKeys([...want]).join();
-    return { ok: false, note: near ? 'เสียงตรงแล้ว แต่ใช้ตัวอักษรคนละตัว' : '' };
+    return { ok: false, note: near ? 'เสียงถูกแล้ว แต่เป็นอักษรคนละตัวกันนะ' : '' };
   }
   if (!typed.trim()) return { ok: false };
   const forms = [true, false].map((toneSandhi) => ({
@@ -111,7 +111,7 @@ export function checkTyped(target, typed, lang) {
   if (/\d/.test(got)) return forms.some((f) => f.num === got) ? { ok: true } : { ok: false, note: noTone(got) === noTone(num) ? 'ตัวสะกดถูก แต่วรรณยุกต์ยังไม่ตรง' : '' };
   const marked = typed.normalize('NFD').match(/[\u0304\u0301\u030c\u0300]/);
   if (got !== noTone(num)) return { ok: false };
-  if (!marked) return { ok: true, note: 'ถูกแล้ว ลองใส่วรรณยุกต์ด้วย เช่น ni3hao3' };
+  if (!marked) return { ok: true, note: 'รอบหน้าลองใส่วรรณยุกต์ด้วยก็ดีนะ เช่น ni3hao3' };
   const flat = (s) => s.toLowerCase().normalize('NFC').replace(/[^\p{L}]/gu, '');
   return forms.some((f) => flat(f.full) === flat(typed)) ? { ok: true } : { ok: false, note: 'ตัวสะกดถูก แต่วรรณยุกต์ยังไม่ตรง' };
 }

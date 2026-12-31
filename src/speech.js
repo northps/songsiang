@@ -35,10 +35,10 @@ export function speak(text, accent, { rate = 1, voiceName } = {}) {
 const Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
 export const canListen = () => !!Rec;
 const REASON = {
-  'not-allowed': 'ยังไม่ได้อนุญาตไมโครโฟน กดรูปแม่กุญแจข้างที่อยู่เว็บแล้วเปิดไมค์',
+  'not-allowed': 'เรายังใช้ไมค์ไม่ได้ แตะรูปแม่กุญแจข้างที่อยู่เว็บ แล้วเปิดไมค์ให้หน่อยนะ',
   'service-not-allowed': 'เบราว์เซอร์นี้ปิดระบบฟังเสียงไว้ ลองเปิดด้วย Chrome หรือ Edge',
-  'audio-capture': 'หาไมโครโฟนไม่เจอ ตรวจว่าเสียบไมค์แล้ว',
-  network: 'ระบบฟังเสียงต้องใช้อินเทอร์เน็ต ตรวจการเชื่อมต่อแล้วลองใหม่',
+  'audio-capture': 'หาไมค์ไม่เจอเลย เช็กหน่อยว่าเสียบอยู่ไหม',
+  network: 'ตอนฟังเสียงต้องใช้อินเทอร์เน็ต เช็กสัญญาณแล้วลองใหม่นะ',
   'language-not-supported': 'เบราว์เซอร์นี้ฟังภาษานี้ไม่ได้ ลองเปิดด้วย Chrome',
 };
 let active;
@@ -59,7 +59,7 @@ export function listen(accent, onInterim = () => {}) {
       onInterim([...e.results].map((x) => x[0].transcript).join(''));
       if (last.isFinal) out = [...last].map((x) => x.transcript);
     };
-    r.onerror = (e) => { if (!['no-speech', 'aborted'].includes(e.error)) reject(new Error(REASON[e.error] ?? `ฟังเสียงไม่สำเร็จ (${e.error})`)); };
+    r.onerror = (e) => { if (!['no-speech', 'aborted'].includes(e.error)) reject(new Error(REASON[e.error] ?? `ฟังเสียงไม่สำเร็จ ลองอีกทีนะ (${e.error})`)); };
     r.onend = () => { if (active === r) active = null; resolve(out); };
     r.start();
   });

@@ -12,12 +12,12 @@ const client = (key) => new Anthropic({ apiKey: key, dangerouslyAllowBrowser: tr
 const guard = (model) => (model.includes('haiku') ? {} : { betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default' });
 
 export function explain(e) {
-  if (e instanceof Anthropic.AuthenticationError) return 'คีย์ไม่ถูกต้องหรือถูกยกเลิกแล้ว ตรวจในหน้า "ฉัน"';
-  if (e instanceof Anthropic.PermissionDeniedError) return 'คีย์นี้ไม่มีสิทธิ์ใช้โมเดลที่เลือก ลองเปลี่ยนโมเดลในหน้า "ฉัน"';
-  if (e instanceof Anthropic.RateLimitError) return 'ใช้งานถี่เกินไป รอสักครู่แล้วส่งใหม่';
-  if (e instanceof Anthropic.APIConnectionError) return 'ต่อ Claude ไม่ได้ ตรวจอินเทอร์เน็ตแล้วลองใหม่';
+  if (e instanceof Anthropic.AuthenticationError) return 'คีย์นี้ใช้ไม่ได้ ลองเช็กอีกทีที่หน้า "ของฉัน" นะ';
+  if (e instanceof Anthropic.PermissionDeniedError) return 'คีย์นี้ใช้ Claude รุ่นที่เลือกไม่ได้ ลองเปลี่ยนรุ่นที่หน้า "ของฉัน" นะ';
+  if (e instanceof Anthropic.RateLimitError) return 'คุยกันถี่ไปนิด พักสักครู่แล้วส่งใหม่นะ';
+  if (e instanceof Anthropic.APIConnectionError) return 'ติดต่อ Claude ไม่ได้ เช็กอินเทอร์เน็ตแล้วลองใหม่นะ';
   if (e instanceof Anthropic.BadRequestError) return `Claude ไม่รับคำขอ: ${e.message}`;
-  if (e instanceof Anthropic.APIError) return `Claude ขัดข้องชั่วคราว (${e.status}) ลองใหม่อีกครั้ง`;
+  if (e instanceof Anthropic.APIError) return `Claude ขัดข้องชั่วคราว (${e.status}) อีกสักพักค่อยลองใหม่นะ`;
   return e.message;
 }
 
@@ -49,7 +49,7 @@ export async function chat({ key, model, system, messages, onText }) {
   let text = '';
   stream.on('text', (d) => { text += d; onText(text); });
   const msg = await stream.finalMessage();
-  if (msg.stop_reason === 'refusal') throw new Error('คู่สนทนาขอไม่คุยเรื่องนี้ ลองเปลี่ยนหัวข้อ');
+  if (msg.stop_reason === 'refusal') throw new Error('เรื่องนี้ Claude ขอไม่คุยนะ ลองเปลี่ยนเรื่องดู');
   // เก็บ content ทั้งก้อนกลับเข้าประวัติ เพราะบล็อกความคิดต้องส่งคืนโดยไม่แก้
   return { text, content: msg.content };
 }
@@ -81,6 +81,6 @@ Include 10 words or set phrases, 6 sentences that reuse those words, and a 6-lin
     ...guard(model),
   });
   const l = msg.parsed_output;
-  if (msg.stop_reason !== 'end_turn' || !l || l.words.length < 4 || !l.sents.length || l.dlg.length < 2) throw new Error('สร้างบทเรียนไม่สมบูรณ์ ลองกดสร้างอีกครั้ง');
+  if (msg.stop_reason !== 'end_turn' || !l || l.words.length < 4 || !l.sents.length || l.dlg.length < 2) throw new Error('บทเรียนยังมาไม่ครบ ลองกดสร้างอีกทีนะ');
   return l;
 }

@@ -11,8 +11,8 @@
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.25.0",
-    "@fontsource/bai-jamjuree": "^6.0.2",
     "@fontsource/mali": "^6.0.2",
+    "@fontsource/mitr": "^6.0.2",
     "hanzi-writer": "^3.7.3",
     "hanzi-writer-data": "^2.0.1",
     "pinyin-pro": "^3.29.5",

@@ -9,7 +9,7 @@ const loadGis = () => new Promise((ok, no) => {
   if (window.google?.accounts) return ok();
   const s = document.createElement('script');
   s.src = 'https://accounts.google.com/gsi/client';
-  s.onload = ok; s.onerror = () => no(new Error('โหลดระบบของ Google ไม่ได้ ตรวจอินเทอร์เน็ต'));
+  s.onload = ok; s.onerror = () => no(new Error('ติดต่อ Google ไม่ได้ เช็กอินเทอร์เน็ตแล้วลองใหม่นะ'));
   document.head.append(s);
 });
 
@@ -20,18 +20,18 @@ export async function connect(clientId) {
       client_id: clientId, scope: SCOPE,
       callback: (r) => {
         if (r.error) return no(new Error(`Google ไม่อนุญาต: ${r.error}`));
-        if (!window.google.accounts.oauth2.hasGrantedAllScopes(r, SCOPE)) return no(new Error('ต้องติ๊กอนุญาตให้แอปเก็บข้อมูลใน Drive ด้วยจึงจะซิงก์ได้'));
+        if (!window.google.accounts.oauth2.hasGrantedAllScopes(r, SCOPE)) return no(new Error('ช่วยติ๊กอนุญาตให้เก็บข้อมูลใน Drive ด้วยนะ ไม่อย่างนั้นจะซิงก์ไม่ได้'));
         token = r.access_token; expires = Date.now() + (r.expires_in - 60) * 1000; ok();
       },
-      error_callback: (e) => no(new Error(e.type === 'popup_closed' ? 'ปิดหน้าต่าง Google ก่อนเข้าสู่ระบบเสร็จ' : 'เปิดหน้าต่าง Google ไม่ได้ อนุญาตป๊อปอัปแล้วลองใหม่')),
+      error_callback: (e) => no(new Error(e.type === 'popup_closed' ? 'หน้าต่าง Google ปิดไปก่อน ลองกดเข้าสู่ระบบอีกทีนะ' : 'เปิดหน้าต่าง Google ไม่ได้ อนุญาตป๊อปอัปแล้วลองใหม่นะ')),
     }).requestAccessToken({ prompt: '' });
   });
 }
 
 async function api(url, opt = {}) {
   const r = await fetch(url, { ...opt, headers: { ...opt.headers, Authorization: `Bearer ${token}` } });
-  if (r.status === 401) { token = null; throw new Error('หมดเวลาเข้าสู่ระบบ กดซิงก์อีกครั้ง'); }
-  if (!r.ok) throw new Error(`Google Drive ตอบกลับผิดพลาด (${r.status})`);
+  if (r.status === 401) { token = null; throw new Error('หมดเวลาเข้าสู่ระบบแล้ว กดเข้าสู่ระบบอีกทีนะ'); }
+  if (!r.ok) throw new Error(`Google Drive มีปัญหา (${r.status}) อีกสักพักค่อยลองใหม่นะ`);
   return r;
 }
 const find = async () => (await (await api(`https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&fields=files(id)&orderBy=createdTime&q=${encodeURIComponent(`name='${FILE}'`)}`)).json()).files[0]?.id;

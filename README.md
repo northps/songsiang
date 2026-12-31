@@ -6,7 +6,7 @@
 
 ## มีอะไรบ้าง
 
-- 36 บทเรียน (A1–C2 และ HSK 1–6 โดยประมาณ) แต่ละบทมี คำศัพท์ อ่าน พูด พิมพ์ เขียน ควิซ และสนทนา
+- 36 บท แบ่งเป็น 6 ภาคต่อภาษา (A1–C2 และ HSK 1–6 โดยประมาณ) แต่ละบทเดินทีละขั้น 7 ขั้น: รู้จักคำใหม่ ฟังและอ่าน ลองพูดตาม ฟังแล้วพิมพ์ เขียนด้วยมือ เล่นควิซ และคุยโต้ตอบ
 - ตรวจการพูดทีละคำ อัดเสียงตัวเองเทียบต้นฉบับ
 - สำเนียง: อังกฤษแบบอเมริกัน บริติช ออสเตรเลียน อินเดีย / จีนแผ่นดินใหญ่ ไต้หวัน พร้อมคู่เสียงที่คนไทยสับสน และกราฟวรรณยุกต์จีน
 - เขียนอักษรจีนตามลำดับเส้น และคัดตัวอังกฤษ
@@ -28,7 +28,7 @@
 2. เปิดใช้ **Google Drive API** (APIs & Services > Library)
 3. ตั้งค่า **OAuth consent screen**: แบบ External เพิ่ม scope `https://www.googleapis.com/auth/drive.appdata` และเพิ่ม Gmail ของคุณใน Test users
 4. **Credentials > Create credentials > OAuth client ID** ชนิด Web application แล้วใส่ Authorized JavaScript origins เป็น `https://northps.github.io`
-5. นำ Client ID ไปใส่ในหน้า "ฉัน" ของแอป หรือใส่ใน `public/config.json` เพื่อให้ทุกเครื่องใช้ได้ทันที (Client ID ไม่ใช่ความลับ แต่ห้ามใส่ Client secret)
+5. นำ Client ID ไปใส่ในหน้า "ของฉัน" ของแอป หรือใส่ใน `public/config.json` เพื่อให้ทุกเครื่องใช้ได้ทันที (Client ID ไม่ใช่ความลับ แต่ห้ามใส่ Client secret)
 
 ความคืบหน้าจะอยู่ในพื้นที่ส่วนตัวของแอปใน Google Drive ของผู้ใช้เอง การเข้าสู่ระบบมีอายุราว 1 ชั่วโมง หลังจากนั้นกดซิงก์อีกครั้ง
 
@@ -51,4 +51,4 @@ npm run serve
 
 ## ส่วนประกอบจากผู้อื่น
 
-[Hanzi Writer](https://hanziwriter.org) (MIT) ข้อมูลลำดับเส้นจาก Make Me a Hanzi (Arphic Public License), [pinyin-pro](https://github.com/zh-lx/pinyin-pro) (MIT), Anthropic SDK (MIT), Zod (MIT), ฟอนต์ Mali และ Bai Jamjuree (SIL OFL)
+[Hanzi Writer](https://hanziwriter.org) (MIT) ข้อมูลลำดับเส้นจาก Make Me a Hanzi (Arphic Public License), [pinyin-pro](https://github.com/zh-lx/pinyin-pro) (MIT), Anthropic SDK (MIT), Zod (MIT), ฟอนต์ Mali และ Mitr (SIL OFL)
