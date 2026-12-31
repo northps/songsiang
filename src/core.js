@@ -295,6 +295,58 @@ export function splitReply(text) {
   return { say: say.replace(/\[[A-Z]*$/, '').trim(), th: th.replace(/\[[A-Z]*$/, '').trim(), fix: fix.trim() };
 }
 
+// ---------- คุยฟรี ----------
+/** บทคุยฟรี: หัวข้อ "*" เก็บคำรับทั่วไป ที่เหลือเป็นคำถามพร้อมคำตอบตามสิ่งที่ผู้เรียนพูด */
+export function parseChat(text) {
+  const say = (s) => { const [t, th] = s.split('|'); return { t, th }; };
+  const c = { any: { r: [] }, topics: {} };
+  let topic, q;
+  for (const raw of text.split(/\r?\n/)) {
+    if (!raw.trim()) continue;
+    const k = raw.slice(0, raw.indexOf(' ')), v = raw.slice(raw.indexOf(' ') + 1).trim();
+    if (k === '#') { topic = v; if (v !== '*') c.topics[v] = []; }
+    else if (topic === '*') { if (k === 'r') c.any.r.push(say(v)); else c.any[k] = k.length > 1 ? new RegExp(v, 'i') : say(v); }
+    else if (k === 'q') c.topics[topic].push(q = { q: say(v), b: [], h: [] });
+    else if (k === 'm') q.m = say(v);
+    else if (k === 'h') q.h.push(say(v));
+    else if (k === 'b') { const at = v.indexOf(' => '); q.b.push({ re: new RegExp(v.slice(0, at), 'i'), ...say(v.slice(at + 4)) }); }
+  }
+  return c;
+}
+export const chatStart = (chat, topic) => ({ chat, qs: chat.topics[topic], i: 0, stuck: false, used: [] });
+const joinSay = (list, lang) => { const gap = lang === 'en' || lang === 'de' ? ' ' : ''; return { t: list.map((x) => x.t).join(gap), th: list.map((x) => x.th).join(' ') }; };
+/** ตอบหนึ่งตา แก้ state ในตัว คืนคำพูด และบอกว่าควรช่วยใบ้คำตอบ (help) หรือคุยจบแล้ว (end) */
+export function chatTurn(st, said, lang, rnd = Math.random) {
+  const { any } = st.chat, cur = st.qs[st.i], cj = lang === 'zh' || lang === 'ja';
+  let s = said.normalize('NFC').replace(/[’‘]/g, "'").trim();
+  if (cj) s = clean(s, lang);
+  s = s.replace(/[。.!！\s]+$/, '');
+  const out = (list, more = {}) => ({ ...joinSay(list, lang), ...more });
+  if (any.bye.test(s)) return out([any.E], { end: true });
+  if (any.again.test(s)) return out([any.A, cur.q], { help: true });
+  const go = (list) => {
+    st.i++; st.stuck = false;
+    return st.i < st.qs.length ? out([...list, st.qs[st.i].q]) : out([...list, any.E], { end: true });
+  };
+  if (any.dunno.test(s)) { if (st.stuck) return go([cur.m]); st.stuck = true; return out([any.D], { help: true }); }
+  // แยกส่วนที่ถามกลับออก เหลือเฉพาะส่วนที่ตอบ
+  let mine = s, asked = false;
+  const y = any.you.exec(s), a = y ? null : any.ask.exec(s);
+  if (y) { asked = true; mine = s.slice(0, y.index); }
+  else if (a) { asked = true; const cut = s.slice(0, a.index).search(/[.,!?，。！？、](?!.*[.,!?，。！？、])/); mine = cut < 0 ? (a.index && !cj && a[0] !== '?' ? s.slice(0, a.index) : '') : s.slice(0, cut); }
+  mine = mine.replace(/^[\s.,!?，。！？、]+|[\s.,!?，。！？、]+$/g, '');
+  const hit = cur.b.find((b) => b.re.test(mine));
+  const short = cj ? [...mine].length <= 3 : mine.split(/\s+/).filter(Boolean).length <= 1;
+  if (!hit && short) {
+    if (asked) return out([cur.m, any.Y]);
+    if (!st.stuck) { st.stuck = true; return out([any.M], { help: true }); }
+  }
+  let r;
+  if (hit) { let n = hit.re.exec(mine)[1]?.trim() ?? ''; n = n.charAt(0).toUpperCase() + n.slice(1); r = { t: hit.t.replace('$1', () => n), th: hit.th.replace('$1', () => n) }; }
+  else { const left = any.r.filter((x) => !st.used.includes(x)); r = (left.length ? left : any.r)[Math.floor(rnd() * (left.length || any.r.length))]; st.used.push(r); }
+  return go(asked ? [r, cur.m] : [r]);
+}
+
 // ---------- ระดับเสียง ----------
 /** หาความถี่มูลฐานด้วย autocorrelation; คืน 0 ถ้าไม่ใช่เสียงก้อง */
 export function pitchOf(buf, rate) {

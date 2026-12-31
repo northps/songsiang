@@ -1,0 +1,205 @@
+# *
+you \b(und|wie ist es|wie sieht es) ((bei|mit) )?(du|dir|dich|ihnen)\b
+ask \b(hast|bist|magst|kannst|machst|kommst|arbeitest|kochst|reist) du\b|^(was|wo|woher|wohin|wann|wer|warum|wie|welche[rsnm]?)\b|\?$
+again \b(wie bitte|noch ?mal|noch einmal|verstehe (dich |das |sie )?nicht|nicht verstanden|langsamer|wiederhol\w*)\b
+dunno ^(ähm?|hm+|also)?\s*(das )?(weiß ich nicht|ich weiß (es )?nicht|keine ahnung|weiß nicht|bin (mir )?nicht sicher)\b
+bye \b(tschüss|tschüs|auf wiedersehen|bis bald|bis später|muss (jetzt )?(los|gehen)|ciao)\b
+A Klar, ich sage es noch einmal.|ได้เลย ขอพูดอีกทีนะ
+D Kein Problem, lass dir Zeit.|ไม่เป็นไร ค่อยๆ คิด
+Y Und bei dir?|แล้วคุณล่ะ
+M Ach ja? Erzähl mir ein bisschen mehr.|เหรอ เล่าเพิ่มอีกนิดสิ
+E Es war schön, mit dir zu reden. Bis bald!|คุยสนุกมากเลย แล้วเจอกันนะ
+r Ach so, verstehe.|อ๋อ เข้าใจแล้ว
+r Das ist ja interessant!|น่าสนใจจัง
+r Stimmt, das kann ich verstehen.|จริงด้วย เข้าใจเลย
+r Echt? Das wusste ich nicht.|จริงเหรอ เพิ่งรู้เลย
+r Schön, danke fürs Erzählen.|ดีเลย ขอบคุณที่เล่าให้ฟังนะ
+# me
+q Hallo! Ich bin Mia. Wie heißt du?|สวัสดี เราชื่อมีอา คุณชื่ออะไร
+m Ich heiße Mia, ganz einfach.|เราชื่อมีอา ง่ายๆ เลย
+b (?:ich heiße|ich heisse|mein name ist|ich bin|nenn mich) ([a-zäöüß]+) => Freut mich, $1!|ยินดีที่ได้รู้จักนะ $1
+h Ich heiße Nida.|ฉันชื่อนิดา
+h Mein Name ist Ton.|ฉันชื่อต้น
+q Woher kommst du?|คุณมาจากไหน
+m Ich komme aus einer kleinen Stadt bei Bremen.|เรามาจากเมืองเล็กๆ ใกล้เบรเมิน
+b thai|bangkok|chiang mai|phuket => Thailand! Das Essen dort ist toll.|เมืองไทย! อาหารที่นั่นเยี่ยมมาก
+b klein|dorf|land\b => Auf dem Land ist es so ruhig.|อยู่ชนบทนี่สงบดีนะ
+h Ich komme aus Thailand.|ฉันมาจากประเทศไทย
+h Ich wohne in einem Dorf.|ฉันอยู่ในหมู่บ้าน
+q Warum lernst du Deutsch?|ทำไมถึงเรียนภาษาเยอรมัน
+m Ich lerne gerade Thai, weil ich dort Urlaub machen will.|เรากำลังเรียนภาษาไทย เพราะอยากไปพักร้อนที่นั่น
+b arbeit|beruf|job|firma => Deutsch ist im Beruf wirklich nützlich.|ภาษาเยอรมันมีประโยชน์กับงานจริงๆ
+b studi|uni|schule => Ein Studium in Deutschland ist eine gute Idee.|ไปเรียนที่เยอรมนีเป็นความคิดที่ดีนะ
+b reise|urlaub|besuch => Reisen ist ein toller Grund!|อยากไปเที่ยวนี่เป็นเหตุผลที่ดีมาก
+b freund|mann|frau|familie|liebe => Das ist der schönste Grund.|เป็นเหตุผลที่น่ารักที่สุดเลย
+h Ich brauche es für die Arbeit.|ฉันต้องใช้ในงาน
+h Ich möchte in Deutschland studieren.|ฉันอยากไปเรียนที่เยอรมนี
+h Ich möchte nach Berlin reisen.|ฉันอยากไปเที่ยวเบอร์ลิน
+q Was findest du am schwierigsten?|คุณว่าอะไรยากที่สุด
+m Beim Thailändischen sind es für mich die Töne.|ภาษาไทยสำหรับเราคือวรรณยุกต์
+b artikel|der die das|grammatik|fälle|dativ|wortstellung => Bei den Artikeln machen sogar wir Fehler.|เรื่อง der die das พวกเราเองยังผิดเลย
+b hör|schnell => Ja, wir reden oft ziemlich schnell.|ใช่ พวกเรามักพูดเร็วไปหน่อย
+b sprech|aussprache|reden => Du sprichst doch gerade! Weiter so.|ก็กำลังพูดอยู่นี่ไง ทำต่อไปเลย
+b wort|wörter|vokabel|lang => Die langen Wörter sind lustig, oder?|คำยาวๆ นี่ตลกดีเนอะ
+h Die Artikel sind schwer.|คำนำหน้านามยาก
+h Die Leute sprechen zu schnell.|คนพูดเร็วเกินไป
+h Die Wörter sind so lang.|คำมันยาวมาก
+# food
+q Ich habe Hunger. Was hast du heute gegessen?|หิวจัง วันนี้คุณกินอะไรมา
+m Nur ein Brötchen mit Käse.|แค่ขนมปังก้อนกับชีส
+b nichts|noch nicht => Oje, dann iss schnell etwas!|แย่แล้ว รีบกินอะไรเร็ว
+b reis|nudel|suppe|curry|ei\b|eier => Das klingt lecker.|ฟังดูน่าอร่อยจัง
+b brot|brötchen|kaffee|käse => Wie ein echter Deutscher!|เหมือนคนเยอรมันแท้ๆ เลย
+h Ich habe Reis gegessen.|ฉันกินข้าวมา
+h Ich habe noch nichts gegessen.|ฉันยังไม่ได้กินอะไรเลย
+q Magst du scharfes Essen?|คุณชอบอาหารเผ็ดไหม
+m Ein bisschen, aber dann brauche ich viel Wasser.|นิดหน่อย แต่ต้องดื่มน้ำเยอะเลย
+b nein|nicht|kein => Kein Problem, deutsches Essen ist selten scharf.|ไม่มีปัญหา อาหารเยอรมันไม่ค่อยเผ็ด
+b \bja\b|gern|liebe|mag|klar|natürlich => Du bist mutiger als ich!|คุณกล้ากว่าเราอีก
+h Ja, ich esse gern scharf.|ใช่ ฉันชอบกินเผ็ด
+h Nein, das ist mir zu scharf.|ไม่ มันเผ็ดไปสำหรับฉัน
+q Kochst du selbst oder gehst du lieber essen?|ทำอาหารเอง หรือชอบออกไปกินมากกว่า
+m Ich koche sonntags, meistens Suppe.|เราทำอาหารวันอาทิตย์ ส่วนใหญ่เป็นซุป
+b nicht kochen|koche nicht|restaurant|essen gehen|gehe .*essen|bestell|draußen|straße => Essen gehen spart viel Zeit.|ออกไปกินประหยัดเวลาดีนะ
+b koch|selbst|zu hause|mutter => Zu Hause schmeckt es am besten.|อาหารที่บ้านอร่อยที่สุด
+h Ich koche gern selbst.|ฉันชอบทำอาหารเอง
+h Ich gehe oft ins Restaurant.|ฉันไปร้านอาหารบ่อย
+q Was soll ich in deinem Land unbedingt probieren?|ถ้าไปประเทศคุณ เราต้องลองกินอะไร
+m Bei uns musst du die Brezeln probieren.|ที่บ้านเราคุณต้องลองเพรตเซล
+b mango|süß|dessert|klebreis => Etwas Süßes? Da sage ich nie nein.|ของหวานเหรอ ไม่เคยปฏิเสธเลย
+b tom yam|som tam|papaya|pad|curry|nudel|suppe|reis => Gut, das kommt auf meine Liste!|โอเค จดใส่ลิสต์แล้ว
+h Probier mal Mango mit Klebreis.|ลองข้าวเหนียวมะม่วงดูสิ
+h Pad Thai ist sehr lecker.|ผัดไทยอร่อยมาก
+# free
+q Was machst du gern in deiner Freizeit?|เวลาว่างคุณชอบทำอะไร
+m Ich gehe gern mit meinem Hund spazieren.|เราชอบพาหมาไปเดินเล่น
+b les|buch|bücher => Lesen ist so entspannend.|การอ่านนี่ผ่อนคลายดีนะ
+b musik|sing|lied|gitarre|klavier => Mit Musik geht alles besser.|มีดนตรีแล้วอะไรๆ ก็ดีขึ้น
+b film|serie|fernseh|youtube|netflix => Ich schaue auch viel zu viel.|เราก็ดูเยอะเกินไปเหมือนกัน
+b spiel|game|zock => Da vergeht die Zeit so schnell!|เวลาผ่านไปเร็วมากเลยเนอะ
+b sport|lauf|jogg|schwimm|fußball|yoga|wander => Super! Ich sollte auch mehr Sport machen.|เยี่ยม เราก็ควรออกกำลังบ้าง
+b schlaf|nichts|ausruh => Das ist ehrlich gesagt das beste Hobby.|เอาจริงๆ นั่นคืองานอดิเรกที่ดีที่สุด
+h Ich höre gern Musik.|ฉันชอบฟังเพลง
+h Ich schaue gern Serien.|ฉันชอบดูซีรีส์
+h Am liebsten schlafe ich.|ฉันชอบนอนที่สุด
+q Wie oft machst du das?|ทำบ่อยแค่ไหน
+m Fast jeden Tag, wenn es nicht regnet.|แทบทุกวันเลย ถ้าฝนไม่ตก
+b jeden tag|jeden abend|täglich|immer => Jeden Tag? Du liebst es wirklich.|ทุกวันเลยเหรอ ชอบจริงๆ นะเนี่ย
+b woche|manchmal|oft => Das ist eine gute Mischung.|กำลังพอดีเลย
+b selten|keine zeit|monat => Ja, die Zeit fehlt immer.|ใช่ เวลาไม่เคยพอเลย
+h Fast jeden Tag.|แทบทุกวัน
+h Zweimal pro Woche.|สัปดาห์ละสองครั้ง
+h Selten, ich habe keine Zeit.|นานๆ ที ฉันไม่มีเวลา
+q Bleibst du lieber zu Hause oder gehst du lieber raus?|ชอบอยู่บ้านหรือออกไปข้างนอกมากกว่า
+m Ehrlich gesagt bin ich am liebsten zu Hause.|บอกตรงๆ เราชอบอยู่บ้านที่สุด
+b hause|daheim|bett|drinnen => Ich auch. Mein Sofa ist mein bester Freund.|เหมือนกันเลย โซฟาคือเพื่อนรักของเรา
+b raus|draußen|freund|ausgehen => Du hast bestimmt viel Energie!|คุณต้องพลังเยอะแน่ๆ
+h Ich bleibe lieber zu Hause.|ฉันชอบอยู่บ้านมากกว่า
+h Ich gehe gern mit Freunden raus.|ฉันชอบออกไปกับเพื่อน
+q Gibt es etwas Neues, das du ausprobieren willst?|มีอะไรใหม่ๆ ที่อยากลองไหม
+m Ich möchte tanzen lernen, aber ich bin schüchtern.|เราอยากเรียนเต้น แต่ขี้อาย
+b nein|nichts => Auch gut. Genieß, was du hast.|ก็ดีเหมือนกัน สนุกกับที่มีอยู่นะ
+b lern|möchte|will|probier|würde => Mach das! Fang einfach klein an.|ลองเลย เริ่มทีละนิดก็ได้
+h Ich möchte kochen lernen.|ฉันอยากเรียนทำอาหาร
+h Ich will mal surfen.|ฉันอยากลองเล่นเซิร์ฟ
+# travel
+q Reist du gern?|คุณชอบเที่ยวไหม
+m Sehr gern, aber ich packe immer zu viel ein.|ชอบมาก แต่จัดกระเป๋าเยอะเกินไปทุกที
+b nein|nicht|teuer|müde => Verstehe, Reisen kann anstrengend sein.|เข้าใจเลย เที่ยวก็เหนื่อยเหมือนกัน
+b \bja\b|gern|liebe|klar|natürlich => Ich auch! Neue Orte sind spannend.|เหมือนกันเลย ที่ใหม่ๆ น่าตื่นเต้นดี
+h Ja, ich reise sehr gern.|ใช่ ฉันชอบเที่ยวมาก
+h Nicht so gern, es ist teuer.|ไม่ค่อย มันแพง
+q Wo warst du zuletzt im Urlaub?|เที่ยวครั้งล่าสุดคุณไปไหนมา
+m Ich war im Sommer an der Ostsee.|หน้าร้อนเราไปทะเลบอลติกมา
+b japan|tokio|korea|china|taiwan|singapur|vietnam|laos => Oh, da wollte ich schon immer hin!|โห เราอยากไปที่นั่นมานานแล้ว
+b meer|strand|insel|phuket|krabi|samui|pattaya => Am Meer bin ich immer glücklich.|อยู่ริมทะเลแล้วเรามีความสุขเสมอ
+b berg|chiang|norden|wald => Frische Luft und schöne Aussicht, perfekt.|อากาศดี วิวสวย เพอร์เฟกต์
+b nirgend|nicht|kein => Dann brauchst du bald Urlaub!|งั้นต้องได้ไปเที่ยวเร็วๆ นี้แล้วล่ะ
+h Ich war in Chiang Mai.|ฉันไปเชียงใหม่มา
+h Ich war am Meer.|ฉันไปทะเลมา
+h Dieses Jahr bin ich nicht gereist.|ปีนี้ฉันไม่ได้ไปเที่ยวเลย
+q Mit wem reist du meistens?|ปกติคุณเที่ยวกับใคร
+m Meistens mit meiner Schwester. Sie plant alles.|ส่วนใหญ่ไปกับพี่สาว เธอวางแผนทุกอย่าง
+b allein|alleine => Allein lernt man unterwegs viel.|เที่ยวคนเดียวได้เรียนรู้เยอะเลย
+b freundin|mein mann|meinem mann|meine frau|meiner frau|partner => Wie romantisch!|โรแมนติกจัง
+b freund => Mit Freunden wird es nie langweilig.|ไปกับเพื่อนไม่มีเบื่อ
+b famili|eltern|mutter|vater|schwester|bruder|kind => Das klingt nach viel Spaß!|ฟังดูสนุกมากเลย
+h Mit meiner Familie.|กับครอบครัว
+h Ich reise gern allein.|ฉันชอบเที่ยวคนเดียว
+h Meistens mit Freunden.|ส่วนใหญ่ไปกับเพื่อน
+q Wohin möchtest du als Nächstes?|คราวหน้าอยากไปไหน
+m Ich träume von Island.|เราฝันอยากไปไอซ์แลนด์
+b deutschland|berlin|münchen|hamburg|köln => Super! Dann kannst du dein Deutsch testen.|เยี่ยม จะได้ลองใช้ภาษาเยอรมันด้วย
+b österreich|wien|schweiz|zürich => Sehr schön, und Deutsch hilft dir dort auch.|สวยมาก แล้วภาษาเยอรมันก็ใช้ที่นั่นได้ด้วย
+b japan|korea|china|taiwan => Gute Wahl. Iss etwas für mich mit!|เลือกดีมาก กินเผื่อเราด้วยนะ
+h Ich möchte nach Berlin.|ฉันอยากไปเบอร์ลิน
+h Vielleicht in die Schweiz.|อาจจะสวิตเซอร์แลนด์
+# work
+q Was machst du beruflich?|คุณทำงานอะไร
+m Ich arbeite in einer Buchhandlung.|เราทำงานร้านหนังสือ
+b student|studier|schüler|schule|uni\b => Das ist eine schöne Zeit!|เป็นช่วงเวลาที่ดีเลย
+b lehrer => Da braucht man viel Geduld.|ต้องใจเย็นมากเลยนะ
+b büro|firma|ingenieur|programmier|entwickl|verkauf|marketing => Da hast du sicher viel zu tun.|คงมีงานเยอะเลยสิ
+b laden|geschäft|selbstständig|selbständig => Dein eigener Chef, cool!|เป็นนายตัวเอง เท่จัง
+b rente|arbeite nicht|arbeitslos|suche => Dann hast du Zeit für Deutsch!|งั้นก็มีเวลาให้ภาษาเยอรมันสิ
+h Ich bin Studentin.|ฉันเป็นนักศึกษา
+h Ich arbeite im Büro.|ฉันทำงานออฟฟิศ
+h Ich habe einen kleinen Laden.|ฉันมีร้านเล็กๆ
+q Was gefällt dir daran?|ชอบอะไรในสิ่งที่ทำ
+m Ich mag die ruhigen Stunden am Morgen.|เราชอบช่วงเช้าที่เงียบๆ
+b nichts|nicht|langweilig => Haha, wenigstens bist du ehrlich!|ฮ่าๆ อย่างน้อยก็พูดตรงดี
+b kolleg|leute|team|menschen|kunden => Nette Leute machen viel aus.|คนดีๆ ทำให้อะไรต่างไปเยอะเลย
+b lern|neu|interessant|spannend => Immer etwas Neues, das ist toll.|มีอะไรใหม่เสมอ ดีมากเลย
+b geld|gehalt|flexib|frei => Das ist natürlich auch wichtig.|เรื่องนั้นก็สำคัญอยู่แล้ว
+h Meine Kollegen sind nett.|เพื่อนร่วมงานฉันนิสัยดี
+h Ich lerne jeden Tag etwas Neues.|ฉันได้เรียนรู้สิ่งใหม่ทุกวัน
+h Die Zeiten sind flexibel.|เวลายืดหยุ่นดี
+q Ist es manchmal stressig?|เครียดบ้างไหม
+m Vor Weihnachten ist es bei uns verrückt.|ก่อนคริสต์มาสที่ร้านวุ่นมาก
+b nein|nicht|selten|entspannt|ruhig => Du hast es gut!|โชคดีจัง
+b \bja\b|sehr|manchmal|stress|prüfung|termin => Das kenne ich. Mach auch mal Pause.|เข้าใจเลย พักบ้างนะ
+h Ja, vor Prüfungen immer.|ใช่ ก่อนสอบทุกที
+h Nein, es ist ganz entspannt.|ไม่ สบายๆ เลย
+q Was wäre dein Traumberuf?|งานในฝันของคุณคืออะไร
+m Ich würde gern ein Buch schreiben.|เราอยากเขียนหนังสือสักเล่ม
+b schon|jetzt|derselbe => Dann hast du es ja geschafft!|งั้นก็ทำสำเร็จแล้วนี่
+b café|cafe|restaurant|koch|laden => Ich komme als erster Gast!|เราจะไปเป็นลูกค้าคนแรก
+b reise|pilot => Dann siehst du die ganze Welt!|คงได้เห็นทั้งโลกเลย
+b sänger|musik|künstler|schreib|spiel => Das kann ich mir gut vorstellen.|นึกภาพออกเลย
+h Ich möchte ein Café eröffnen.|ฉันอยากเปิดร้านกาแฟ
+h Reiseleiter wäre schön.|เป็นไกด์ก็คงดี
+# feel
+q Na, wie geht's dir heute?|ไง วันนี้เป็นยังไงบ้าง
+m Mir geht's gut, ich bin nur etwas müde.|เราสบายดี แค่ง่วงนิดหน่อย
+b nicht (so |sehr )?gut|schlecht|traurig|krank|stress => Oh, das tut mir leid.|โอ เสียใจด้วยนะ
+b müde|kaputt|viel zu tun => Klingt nach einem langen Tag.|ฟังดูเป็นวันที่ยาวนานนะ
+b gut|super|prima|toll|glücklich|okay|ganz gut => Das freut mich!|ดีใจที่ได้ยินแบบนั้น
+h Mir geht's gut, danke.|สบายดี ขอบคุณ
+h Ich bin ein bisschen müde.|ฉันเหนื่อยนิดหน่อย
+h Heute nicht so gut.|วันนี้ไม่ค่อยดีเท่าไร
+q Was hast du heute gemacht?|วันนี้ทำอะไรมาบ้าง
+m Ich habe den Bus verpasst und bin nass geworden.|เราตกรถเมล์แล้วก็เปียกฝน
+b nichts|normal => Ruhige Tage sind auch schön.|วันเงียบๆ ก็ดีเหมือนกัน
+b arbeit|büro|chef|besprechung => Schon wieder Arbeit, hm?|เรื่องงานอีกแล้วสินะ
+b freund|famili|getroffen => Zeit mit anderen ist wertvoll.|เวลาที่ได้อยู่กับคนอื่นมีค่ามากนะ
+b lern|schule|prüfung|kurs => Du bist wirklich fleißig!|ขยันจังเลย
+h Ich habe viel gearbeitet.|ฉันทำงานเยอะมาก
+h Nichts Besonderes.|ไม่มีอะไรพิเศษ
+h Ich habe Freunde getroffen.|ฉันไปเจอเพื่อนมา
+q Was hilft dir nach einem langen Tag?|หลังวันเหนื่อยๆ อะไรช่วยให้คุณรู้สึกดีขึ้น
+m Bei mir hilft eine heiße Dusche.|สำหรับเราคืออาบน้ำอุ่น
+b schlaf|bett => Schlaf ist die beste Medizin.|นอนคือยาที่ดีที่สุด
+b ess|schokolade|süß|kuchen => Schokolade versteht uns immer.|ช็อกโกแลตเข้าใจเราเสมอ
+b musik|film|serie|spiel|les => So kann man gut abschalten.|แบบนั้นช่วยพักสมองได้ดี
+b spazier|sport|lauf|dusche|bad => Gut für Körper und Kopf.|ดีทั้งกายทั้งใจ
+b freund|famili|reden|katze|hund => Es ist schön, nicht allein zu sein.|มีใครอยู่ด้วยก็ดีเนอะ
+h Ich höre Musik.|ฉันฟังเพลง
+h Ich esse etwas Süßes.|ฉันกินของหวาน
+h Ich gehe früh ins Bett.|ฉันเข้านอนเร็ว
+q Worauf freust du dich diese Woche?|สัปดาห์นี้รอคอยอะไรอยู่
+m Auf Samstag! Da mache ich gar nichts.|วันเสาร์! เราจะไม่ทำอะไรเลย
+b wochenende|samstag|sonntag|frei|feierabend => Bald ist es so weit, halte durch!|อีกไม่นานแล้ว สู้ๆ
+b reise|urlaub|party|freund|famili|geburtstag => Das wird bestimmt schön!|ต้องสนุกแน่ๆ
+b nichts|nein => Dann gönn dir eine Kleinigkeit.|งั้นหาอะไรเล็กๆ ให้รางวัลตัวเองสิ
+h Ich freue mich aufs Wochenende.|ฉันรอวันหยุดอยู่
+h Ich besuche meine Familie.|ฉันจะไปหาครอบครัว

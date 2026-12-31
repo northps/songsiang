@@ -145,6 +145,8 @@ p.ok,p.no{font-weight:500;font-size:1.25rem}.ok{color:var(--ok)}.no{color:var(--
 .pad-box{margin:1rem 0;scroll-margin:1rem}
 .hanzi{width:264px;height:264px;border:2px solid var(--c);border-radius:10px;touch-action:none;background:linear-gradient(var(--rule),var(--rule)) 50%/1px 100% no-repeat,linear-gradient(var(--rule),var(--rule)) 0 50%/100% 1px no-repeat,var(--paper)}
 .trace,.tone{display:block;width:100%;height:auto;background:var(--paper);border-radius:18px;touch-action:none}.tone{touch-action:auto}
+.chat li,.hints{scroll-margin-bottom:calc(170px + env(safe-area-inset-bottom))}.composer{flex-wrap:nowrap}.composer input{flex:1;min-width:0;width:auto}.composer .btn{flex:none}
+.hints{margin:.6rem 0}.hint-list{display:grid;gap:.5rem;margin:.5rem 0}.hint-list[hidden]{display:none}.hint-list .choice small{display:block;color:var(--soft);font-weight:300}
 .composer{position:sticky;bottom:calc(76px + env(safe-area-inset-bottom));background:var(--desk);padding:.6rem 0}
 .fields{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin:1rem 0}.fields select{max-width:20rem}
 .field{margin:.9rem 0}.field label{display:block;font-weight:400}.field input,.field select{width:100%}

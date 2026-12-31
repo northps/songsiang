@@ -3,6 +3,10 @@ import enText from './content/en.txt';
 import zhText from './content/zh.txt';
 import jaText from './content/ja.txt';
 import deText from './content/de.txt';
+import enChat from './content/chat-en.txt';
+import zhChat from './content/chat-zh.txt';
+import jaChat from './content/chat-ja.txt';
+import deChat from './content/chat-de.txt';
 import { CAN_DO } from './content/cando.js';
 import * as C from './core.js';
 import * as S from './speech.js';
@@ -33,6 +37,7 @@ const COURSE = { en: C.parseCourse(enText, 'en'), zh: C.parseCourse(zhText, 'zh'
 const unitsOf = (lang) => [...COURSE[lang], ...Object.values(prog.custom).filter((u) => u.lang === lang)];
 const findUnit = (id) => Object.values(COURSE).flat().find((u) => u.id === id) ?? prog.custom[id];
 const LEVELS = { en: ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'], zh: ['HSK 1', 'HSK 2', 'HSK 3', 'HSK 4', 'HSK 5', 'HSK 6'], ja: ['N5', 'N4', 'N3', 'N2', 'N1', 'N1+'], de: ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'] };
+const CHAT = { en: C.parseChat(enChat), zh: C.parseChat(zhChat), ja: C.parseChat(jaChat), de: C.parseChat(deChat) };
 /** ข้อความและข้อมูลเฉพาะของแต่ละภาษา */
 const LANG = {
   en: { name: 'อังกฤษ', base: 'รู้จักตัวอักษร A ถึง Z', hello: 'Nice to meet you. How was your day?', voice: 'This is how I sound.', speed: 'Is this speed okay?', write: 'Write here…', chat: 'Say something…', begin: '(Start the scene. You speak first.)', type: 'ได้ยินอะไรก็พิมพ์แบบนั้นเลย ตัวใหญ่ตัวเล็กไม่ต้องห่วง', accents: X.EN_ACCENTS, pairs: X.EN_PAIRS, rhythm: X.RHYTHM_EN, compare: X.EN_COMPARE },
@@ -559,8 +564,8 @@ function roleAct(u) {
   };
   box.append(guide('hi', 'มาคุยกันเถอะ! เราเล่นเป็นคนหนึ่ง คุณเล่นเป็นอีกคน จะพูดหรือพิมพ์ตอบก็ได้', 'รอบแรกแอบดูบทได้เต็มที่ รอบหน้าค่อยลองไม่ดูนะ',
     h('div', { class: 'row' }, btn('ให้เราเริ่มก่อน', () => start(1), 'main'), btn('คุณเริ่มก่อน', () => start(0)))),
-    guide('happy', h('p', { class: 'hello' }, 'อยากคุยแบบไม่มีบทไหม'), 'พูดอะไรก็ได้ในเรื่องของบทนี้ Claude จะฟังแล้วตอบตามที่คุณพูดจริงๆ', set.apiKey ? null : h('p', { class: 'muted' }, 'ต้องใส่คีย์ Claude API ก่อน มีค่าใช้จ่ายตามที่ใช้นะ'),
-      btn(set.apiKey ? 'คุยอิสระเรื่องนี้' : 'ไปใส่คีย์', () => go(set.apiKey ? `/talk/free/${encodeURIComponent(u.id)}` : '/me/ai'))));
+    guide('happy', h('p', { class: 'hello' }, 'อยากคุยแบบไม่มีบทไหม'), set.apiKey ? 'พูดอะไรก็ได้ในเรื่องของบทนี้ Claude จะตอบตามที่คุณพูด' : 'มาคุยเรื่องชีวิตประจำวันกัน ตอบด้วยคำของตัวเองได้เลย ฟรี',
+      btn(set.apiKey ? 'คุยอิสระเรื่องนี้' : 'เลือกเรื่องคุย', () => go(set.apiKey ? `/talk/free/${encodeURIComponent(u.id)}` : '/talk'))));
   return box;
 }
 
@@ -595,11 +600,76 @@ const SCENES = [
 ];
 function talkPage(mode, unitId) {
   const lang = set.lang;
+  if (mode === 'easy' && TOPICS[unitId]) return easyTalk(lang, unitId);
   if (mode === 'free' && set.apiKey) return freeTalk(lang, findUnit(unitId));
   return [h('h1', {}, 'คุยกัน'),
-    guide('hi', h('p', { class: 'hello' }, 'อยากคุยเรื่องอะไรดี'), 'คุยกับ Claude ได้ทุกเรื่อง เขาตอบเป็นเสียง ถามกลับ แล้วก็ช่วยแก้ประโยคให้ด้วย',
-      set.apiKey ? btn('เริ่มคุยเลย', () => go('/talk/free'), 'main') : [h('p', { class: 'muted' }, 'ต้องใส่คีย์ Claude API ของคุณเองก่อน มีค่าใช้จ่ายตามที่ใช้นะ'), btn('ไปใส่คีย์', () => go('/me/ai'), 'main')]),
-    h('h2', {}, 'ซ้อมคุยตามบท'), h('p', { class: 'muted' }, 'อันนี้ฟรี ไม่ต้องใส่คีย์ เลือกบทที่อยากซ้อมได้เลย'), h('div', { class: 'rows' }, COURSE[lang].map((u) => link(`unit/${encodeURIComponent(u.id)}/talk`, 'unit-row', h('span', { class: 'u-title' }, `${chapter(u)} ${u.title}`, h('span', { class: 'u-head', lang: langTag(lang) }, C.clean(u.dlg[0].t, lang))), h('span', { class: 'muted' }, prog.done[u.id]?.talk != null ? `${prog.done[u.id].talk}%` : u.level))))];
+    guide('hi', h('p', { class: 'hello' }, 'อยากคุยเรื่องอะไรดี'), 'เลือกเรื่องแล้วพูดหรือพิมพ์ตอบด้วยคำของตัวเองได้เลย เราจะตอบและถามต่อ ฟรีทั้งหมด', btn('เริ่มคุยเลย', () => go('/talk/easy/feel'), 'main')),
+    h('h2', {}, 'เลือกเรื่องคุย'), topicLinks(),
+    h('h2', {}, 'ซ้อมคุยตามบท'), h('p', { class: 'muted' }, 'มีบทให้ดู เลือกบทที่อยากซ้อมได้เลย'), h('div', { class: 'rows' }, COURSE[lang].map((u) => link(`unit/${encodeURIComponent(u.id)}/talk`, 'unit-row', h('span', { class: 'u-title' }, `${chapter(u)} ${u.title}`, h('span', { class: 'u-head', lang: langTag(lang) }, C.clean(u.dlg[0].t, lang))), h('span', { class: 'muted' }, prog.done[u.id]?.talk != null ? `${prog.done[u.id].talk}%` : u.level)))),
+    h('h2', {}, 'คุยได้ทุกเรื่องกับ Claude'), h('p', { class: 'muted' }, 'เข้าใจทุกเรื่องและช่วยแก้ประโยคให้ แต่ต้องใช้คีย์ของคุณเอง มีค่าใช้จ่าย ไม่ใช้ก็เรียนได้ครบ'), btn(set.apiKey ? 'คุยกับ Claude' : 'ดูวิธีเปิดใช้', () => go(set.apiKey ? '/talk/free' : '/me/ai'), 'small')];
+}
+/** ห้องแชตที่ใช้ร่วมกัน reply(text, li) คืน {t, th, fix, help, end}; onEnd วาดสิ่งที่แสดงเมื่อคุยจบ */
+function chatRoom(box, lang, { opening, reply, helpers = () => null, onEnd, explain = (e) => e.message }) {
+  let busy = false, hands = false, alive = true;
+  cleanup.push(() => { alive = false; });
+  const log = h('ol', { class: 'chat' }), status = h('p', { class: 'muted', 'aria-live': 'polite' }), helpBox = h('div', { class: 'hints' });
+  const inp = h('input', { type: 'text', lang: langTag(lang), autocomplete: 'off', 'aria-label': 'พิมพ์ข้อความ', placeholder: LANG[lang].chat });
+  const send = async (text, first) => {
+    if (busy || !text.trim()) return;
+    busy = true; inp.value = ''; S.stopSpeaking();
+    if (!first) log.append(h('li', { class: 'me' }, target(text, lang)));
+    const li = h('li', { class: 'them' }, '…'); log.append(li); li.scrollIntoView({ block: 'end' });
+    status.textContent = 'ขอคิดแป๊บนะ…';
+    try {
+      const p = await reply(text, li);
+      if (!alive || !box.isConnected) return;
+      li.replaceChildren(target(p.t, lang), p.th ? h('details', {}, h('summary', {}, 'คำแปล'), p.th) : '', p.fix ? h('p', { class: 'fix' }, p.fix) : '');
+      const help = p.end ? null : helpers(p.help, send); helpBox.replaceChildren(...(help ? [help] : []));
+      status.textContent = ''; if (!first) addXp(3);
+      if (p.end && onEnd) { hands = false; composer.remove(); extra.remove(); helpBox.replaceChildren(onEnd()); }
+      (helpBox.firstChild ? helpBox : li).scrollIntoView({ block: 'end' });
+      busy = false;
+      await say(p.t, lang);
+      if (alive && hands && !busy) hear();
+    } catch (e) {
+      li.remove(); busy = false; hands = false; paint();
+      if (!first) { log.lastChild?.remove(); inp.value = text; }
+      status.textContent = explain(e);
+    }
+  };
+  const hear = async () => {
+    status.textContent = 'ฟังอยู่นะ พูดได้เลย';
+    try { const a = await S.listen(set.accent[lang], (t) => { status.textContent = t; }); if (!alive) return; if (a.length) send(a[0]); else { status.textContent = 'ไม่ค่อยได้ยินเลย พร้อมเมื่อไรแตะปุ่มพูดอีกทีนะ'; hands = false; paint(); } } catch (e) { hands = false; paint(); status.textContent = e.message; }
+  };
+  const handsBtn = btn('', () => { hands = !hands; paint(); if (hands && !busy) hear(); else S.abortListening(); }, 'small');
+  const paint = () => { handsBtn.textContent = hands ? 'พอก่อน ขอกดเอง' : 'คุยยาวๆ ไม่ต้องกดปุ่ม'; handsBtn.setAttribute('aria-pressed', String(hands)); };
+  paint();
+  const composer = h('form', { class: 'row composer', onsubmit: (e) => { e.preventDefault(); send(inp.value); } }, S.canListen() ? btn('พูด', () => !busy && hear(), 'mic') : null, inp, h('button', { class: 'btn' }, 'ส่ง'));
+  const extra = S.canListen() ? h('div', { class: 'row' }, handsBtn, btn('เริ่มใหม่', render, 'small quiet')) : h('p', { class: 'muted' }, 'เบราว์เซอร์นี้ยังฟังเสียงไม่ได้ พิมพ์คุยกันไปก่อน หรือลองเปิดด้วย Chrome นะ');
+  box.replaceChildren(log, helpBox, status, composer, extra);
+  send(opening, true);
+}
+const TOPICS = { feel: ['วันนี้เป็นไงบ้าง', 'เล่าเรื่องวันนี้และความรู้สึก'], me: ['ทำความรู้จักกัน', 'ชื่อ บ้านเกิด และทำไมถึงเรียนภาษา'], food: ['ของกิน', 'อาหารที่ชอบและของเด็ดบ้านเรา'], free: ['เวลาว่าง', 'งานอดิเรกและสิ่งที่อยากลอง'], travel: ['ไปเที่ยว', 'ทริปที่ผ่านมาและที่อยากไป'], work: ['งานและการเรียน', 'ทำอะไรอยู่ และงานในฝัน'] };
+const topicLinks = (skip) => h('div', { class: 'rows' }, Object.entries(TOPICS).filter(([k]) => k !== skip).map(([k, [n, d]]) => link(`talk/easy/${k}`, 'unit-row', h('span', { class: 'u-title' }, n, h('span', { class: 'u-head' }, d)))));
+/** คุยฟรี ทำงานในเครื่องทั้งหมด ไม่ต้องใช้คีย์ */
+function easyTalk(lang, topic) {
+  const st = C.chatStart(CHAT[lang], topic), box = h('div', {});
+  const helpers = (open, send) => {
+    const q = st.qs[st.i], list = h('div', { class: 'hint-list', hidden: !open }, q.h.map((x) => h('button', { type: 'button', class: 'choice', onclick: () => send(x.t) }, h('span', { lang: langTag(lang) }, glyphs(x.t, lang)), h('small', {}, x.th))));
+    const b = btn('ช่วยคิดหน่อย', () => { list.hidden = !list.hidden; if (!list.hidden) list.scrollIntoView({ block: 'nearest' }); }, 'small');
+    return h('div', {}, open ? h('p', { class: 'muted' }, 'ลองตอบแบบนี้ก็ได้ แตะเพื่อใช้ หรือพูดเองเลย') : b, list);
+  };
+  chatRoom(box, lang, {
+    opening: '-', helpers,
+    reply: async (text, li) => {
+      if (text === '-') return st.qs[0].q;
+      await new Promise((r) => setTimeout(r, 450));
+      if (/[ก-๙]/.test(text)) throw new Error(`ลองตอบเป็นภาษา${LANG[lang].name}ดูนะ ถ้านึกไม่ออกกด "ช่วยคิดหน่อย" ได้เลย`);
+      return C.chatTurn(st, text, lang);
+    },
+    onEnd: () => h('div', {}, guide('happy', h('p', { class: 'hello' }, 'คุยจบเรื่องนี้แล้ว เก่งมาก!'), 'อยากคุยเรื่องอะไรต่อ', btn('คุยเรื่องเดิมอีกรอบ', render, 'small')), topicLinks(topic)),
+  });
+  return [link('talk', 'back', 'เปลี่ยนเรื่องคุย'), h('h1', {}, TOPICS[topic][0]), box];
 }
 function freeTalk(lang, unit) {
   const scenes = unit?.lang === lang ? [[`${chapter(unit)} ${unit.title}`, `A casual conversation about "${unit.head}" (${unit.title}). It can start like this: ${unit.dlg.map((d) => C.clean(d.t, lang)).join(' / ')} Don't follow that script; react to what the learner really says.`], ...SCENES] : SCENES;
@@ -609,41 +679,18 @@ function freeTalk(lang, unit) {
   const begin = () => {
     const system = AI.chatSystem({ lang, level: level.value, accent: set.accent[lang], scene: scenes[+scene.value][1] });
     const messages = [];
-    let busy = false, hands = false, alive = true;
-    cleanup.push(() => { alive = false; });
-    const log = h('ol', { class: 'chat' }), status = h('p', { class: 'muted', 'aria-live': 'polite' });
-    const inp = h('input', { type: 'text', lang: langTag(lang), autocomplete: 'off', 'aria-label': 'พิมพ์ข้อความ', placeholder: LANG[lang].chat });
-    const send = async (text, first) => {
-      if (busy || !text.trim()) return;
-      busy = true; inp.value = '';
-      if (!first) log.append(h('li', { class: 'me' }, target(text, lang)));
-      messages.push({ role: 'user', content: text });
-      const li = h('li', { class: 'them' }, '…'); log.append(li); li.scrollIntoView({ block: 'end' });
-      status.textContent = 'ขอคิดแป๊บนะ…';
-      try {
-        const r = await AI.chat({ key: set.apiKey, model: set.model, system, messages, onText: (t) => { li.textContent = C.clean(C.splitReply(t).say, lang) || '…'; } });
-        messages.push({ role: 'assistant', content: r.content });
-        if (!alive) return;
-        const p = C.splitReply(r.text);
-        li.replaceChildren(target(p.say, lang), p.th ? h('details', {}, h('summary', {}, 'คำแปล'), p.th) : '', p.fix ? h('p', { class: 'fix' }, p.fix) : '');
-        li.scrollIntoView({ block: 'end' }); status.textContent = ''; addXp(3); busy = false;
-        await say(p.say, lang);
-        if (alive && hands && !busy) hear();
-      } catch (e) {
-        messages.pop(); li.remove(); busy = false; hands = false; paint();
-        if (!first) { log.lastChild?.remove(); inp.value = text; }
-        status.textContent = AI.explain(e);
-      }
-    };
-    const hear = async () => {
-      status.textContent = 'ฟังอยู่นะ พูดได้เลย';
-      try { const a = await S.listen(set.accent[lang], (t) => { status.textContent = t; }); if (!alive) return; if (a.length) send(a[0]); else { status.textContent = 'ไม่ค่อยได้ยินเลย พร้อมเมื่อไรแตะปุ่มพูดอีกทีนะ'; hands = false; paint(); } } catch (e) { hands = false; paint(); status.textContent = e.message; }
-    };
-    const handsBtn = btn('', () => { hands = !hands; paint(); if (hands && !busy) hear(); else S.abortListening(); }, 'small');
-    const paint = () => { handsBtn.textContent = hands ? 'พอก่อน ขอกดเอง' : 'คุยยาวๆ ไม่ต้องกดปุ่ม'; handsBtn.setAttribute('aria-pressed', String(hands)); };
-    paint();
-    box.replaceChildren(log, status, h('form', { class: 'row composer', onsubmit: (e) => { e.preventDefault(); send(inp.value); } }, S.canListen() ? btn('พูด', () => !busy && hear(), 'mic') : null, inp, h('button', { class: 'btn' }, 'ส่ง')), S.canListen() ? h('div', { class: 'row' }, handsBtn, btn('เริ่มใหม่', render, 'small quiet')) : h('p', { class: 'muted' }, 'เบราว์เซอร์นี้ยังฟังเสียงไม่ได้ พิมพ์คุยกันไปก่อน หรือลองเปิดด้วย Chrome นะ'));
-    send(LANG[lang].begin, true);
+    chatRoom(box, lang, {
+      opening: LANG[lang].begin, explain: AI.explain,
+      reply: async (text, li) => {
+        messages.push({ role: 'user', content: text });
+        try {
+          const r = await AI.chat({ key: set.apiKey, model: set.model, system, messages, onText: (t) => { li.textContent = C.clean(C.splitReply(t).say, lang) || '…'; } });
+          messages.push({ role: 'assistant', content: r.content });
+          const p = C.splitReply(r.text);
+          return { t: p.say, th: p.th, fix: p.fix };
+        } catch (e) { messages.pop(); throw e; }
+      },
+    });
   };
   box.append(h('div', { class: 'fields' }, h('label', { for: 'scene' }, 'คุยเรื่อง'), scene, h('label', { for: 'level' }, 'ระดับ'), level), btn('เริ่มคุยเลย', begin, 'main'));
   return [link('talk', 'back', 'กลับหน้าคุยกัน'), h('h1', {}, 'คุยกับ Claude'), box];

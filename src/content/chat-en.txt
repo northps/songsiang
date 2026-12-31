@@ -1,0 +1,203 @@
+# *
+you \b(and|how about|what about) (you|yours)\b
+ask \b(do|are|have|did|can|would) you\b|^(what|where|when|who|why|how)\b|\?$
+again \b(pardon|sorry what|say (that|it) again|repeat|don't understand|do not understand|didn't catch|what do you mean|slower|slowly)\b
+dunno ^(um+|uh+|hmm+|well)?\s*(i don't know|i do not know|no idea|not sure|i'm not sure|dunno)\b
+bye \b(bye|goodbye|see you|have to go|gotta go|got to go)\b
+A Sure, let me say that again.|ได้เลย ขอพูดอีกทีนะ
+D No worries, take your time.|ไม่เป็นไร ค่อยๆ คิด
+Y How about you?|แล้วคุณล่ะ
+M Oh? Tell me a little more.|เหรอ เล่าเพิ่มอีกนิดสิ
+E It was really nice talking with you. See you soon!|คุยสนุกมากเลย แล้วเจอกันนะ
+r Oh, I see.|อ๋อ อย่างนี้นี่เอง
+r That's interesting!|น่าสนใจจัง
+r Right, that makes sense.|อืม เข้าใจเลย
+r Oh really? Good to know.|จริงเหรอ เพิ่งรู้เลย
+r Nice, thanks for telling me.|ดีเลย ขอบคุณที่เล่าให้ฟังนะ
+# me
+q Hi there! I'm Alex. What's your name?|สวัสดี เราชื่ออเล็กซ์ คุณชื่ออะไร
+m My name's Alex. My friends call me Al.|เราชื่ออเล็กซ์ เพื่อนๆ เรียกว่าอัล
+b (?:my name is|my name's|i am|i'm|call me|it's) ([a-z]+) => Nice to meet you, $1!|ยินดีที่ได้รู้จักนะ $1
+h My name is Nida.|ฉันชื่อนิดา
+h You can call me Ton.|เรียกฉันว่าต้นก็ได้
+q Where are you from?|คุณมาจากไหน
+m I'm from a small town near the sea.|เรามาจากเมืองเล็กๆ ใกล้ทะเล
+b thai|bangkok|chiang mai|phuket => Thailand! I love the food there.|เมืองไทย! เราชอบอาหารที่นั่นมาก
+b small|village|countryside => Small places are so peaceful.|ที่เล็กๆ นี่สงบดีนะ
+h I'm from Thailand.|ฉันมาจากประเทศไทย
+h I live in a small town.|ฉันอยู่เมืองเล็กๆ
+q Why are you learning English?|ทำไมถึงเรียนภาษาอังกฤษ
+m I'm learning Thai because I want to travel there.|เรากำลังเรียนภาษาไทย เพราะอยากไปเที่ยว
+b work|job|career|company => English really helps at work.|ภาษาอังกฤษช่วยเรื่องงานได้เยอะเลย
+b travel|trip|abroad => Traveling is a great reason to learn.|อยากไปเที่ยวนี่เป็นเหตุผลที่ดีมาก
+b movie|film|music|song|series|game => That's a fun way to learn!|เรียนแบบนั้นสนุกดีนะ
+h I need it for my work.|ฉันต้องใช้ในงาน
+h I want to travel abroad.|ฉันอยากไปเที่ยวต่างประเทศ
+h I like English movies.|ฉันชอบหนังภาษาอังกฤษ
+q What's the hardest part for you?|ส่วนไหนยากที่สุดสำหรับคุณ
+m For me, it's the pronunciation.|สำหรับเราคือการออกเสียง
+b listen|fast|hear => Yes, people do talk fast!|ใช่เลย คนพูดกันเร็วมาก
+b speak|pronunciation|accent|talk => Speaking takes courage, and you're doing it right now!|การพูดต้องใช้ความกล้า และคุณก็กำลังทำอยู่นี่ไง
+b grammar|tense|word|vocabulary|writ|spell => Little by little, it gets easier.|ค่อยๆ ไป เดี๋ยวก็ง่ายขึ้น
+h Speaking is hard for me.|การพูดยากสำหรับฉัน
+h People talk too fast.|คนพูดเร็วเกินไป
+h I forget the words.|ฉันลืมคำศัพท์
+# food
+q I'm so hungry. What did you eat today?|หิวจัง วันนี้คุณกินอะไรมา
+m I just had some toast and coffee.|เราเพิ่งกินขนมปังปิ้งกับกาแฟไปเอง
+b nothing|not yet|haven't|didn't => Oh no, you should eat something soon!|แย่แล้ว รีบหาอะไรกินนะ
+b rice|noodle|pad|curry|soup|egg => That sounds delicious.|ฟังดูน่าอร่อยจัง
+b bread|toast|coffee|sandwich => Simple and good. I like that.|ง่ายๆ แต่อร่อย ชอบเลย
+h I had fried rice.|ฉันกินข้าวผัด
+h I haven't eaten yet.|ฉันยังไม่ได้กินเลย
+q Do you like spicy food?|คุณชอบอาหารเผ็ดไหม
+m I love it, but it always makes me cry.|เราชอบนะ แต่กินทีไรน้ำตาไหลทุกที
+b don't|do not|not really|can't|\bno\b|hate => That's fine. More for me!|ไม่เป็นไร งั้นเรากินเอง
+b yes|yeah|love|like|sure|of course => You're braver than me!|คุณเก่งกว่าเราอีก
+h Yes, I love spicy food.|ใช่ ฉันชอบอาหารเผ็ดมาก
+h No, I can't eat spicy food.|ไม่ ฉันกินเผ็ดไม่ได้
+q Do you cook, or do you usually eat out?|คุณทำอาหารเอง หรือกินข้างนอกบ่อยกว่า
+m I cook on weekends. My pasta is not bad.|เราทำอาหารวันหยุด พาสต้าของเราไม่เลวเลยนะ
+b don't cook|can't cook|eat out|restaurant|street|deliver|buy => Eating out saves a lot of time.|กินข้างนอกประหยัดเวลาดีนะ
+b cook|home|mom|mother|make => Home cooking is the best.|อาหารทำเองที่บ้านดีที่สุด
+h I usually cook at home.|ปกติฉันทำอาหารที่บ้าน
+h I eat out almost every day.|ฉันกินข้างนอกแทบทุกวัน
+q If I visit your country, what should I try?|ถ้าเราไปประเทศคุณ ควรลองกินอะไร
+m In my town, you have to try the fish.|ถ้ามาเมืองเรา ต้องลองกินปลา
+b mango|dessert|sweet|sticky => I have a sweet tooth, so I'm in!|เราติดของหวาน จัดมาเลย
+b tom yum|som tam|papaya|pad|curry|noodle|soup|rice => Okay, that goes on my list!|โอเค จดใส่ลิสต์แล้ว
+h You should try mango sticky rice.|คุณควรลองข้าวเหนียวมะม่วง
+h Tom yum soup is really good.|ต้มยำอร่อยมาก
+# free
+q What do you like to do in your free time?|เวลาว่างคุณชอบทำอะไร
+m I like taking long walks with my dog.|เราชอบพาหมาไปเดินเล่นไกลๆ
+b read|book => Reading is so relaxing.|การอ่านนี่ผ่อนคลายดีนะ
+b music|sing|song|guitar|piano => Music makes everything better.|มีดนตรีแล้วอะไรๆ ก็ดีขึ้น
+b movie|film|series|netflix|tv|youtube => I watch way too much as well.|เราก็ดูเยอะเกินไปเหมือนกัน
+b game => Games are hard to stop, right?|เล่นเกมแล้วหยุดยากเนอะ
+b run|gym|sport|football|swim|exercise|yoga|bad?minton => Good for you! I should move more.|ดีจัง เราควรขยับตัวบ้างแล้ว
+b sleep|nothing|rest => Honestly, that's the best hobby.|เอาจริงๆ นั่นคืองานอดิเรกที่ดีที่สุด
+h I like listening to music.|ฉันชอบฟังเพลง
+h I usually watch series.|ปกติฉันดูซีรีส์
+h I just want to sleep.|ฉันแค่อยากนอน
+q How often do you do that?|ทำบ่อยแค่ไหน
+m Almost every day, if it doesn't rain.|แทบทุกวันเลย ถ้าฝนไม่ตก
+b every day|every night|daily|always => Wow, every day! You really love it.|โห ทุกวันเลย ชอบจริงๆ นะเนี่ย
+b rarely|not often|month|no time|busy => Life gets busy, I know.|ชีวิตมันยุ่งเนอะ เข้าใจเลย
+b week|sometimes|often => That's a good balance.|กำลังพอดีเลย
+h Almost every day.|แทบทุกวัน
+h Once or twice a week.|สัปดาห์ละครั้งสองครั้ง
+h Not often. I'm too busy.|ไม่บ่อย ฉันยุ่งเกินไป
+q Do you prefer staying home or going out?|ชอบอยู่บ้านหรือออกไปข้างนอกมากกว่า
+m I'm a home person, to be honest.|บอกตรงๆ เราเป็นคนติดบ้าน
+b home|inside|bed => Same here. My sofa is my best friend.|เหมือนกันเลย โซฟาคือเพื่อนรักของเรา
+b out|outside|friend => You must have a lot of energy!|คุณต้องพลังเยอะแน่ๆ
+h I prefer staying home.|ฉันชอบอยู่บ้านมากกว่า
+h I like going out with friends.|ฉันชอบออกไปกับเพื่อน
+q Is there anything new you want to try?|มีอะไรใหม่ๆ ที่อยากลองไหม
+m I want to learn to surf, but I'm scared.|เราอยากเรียนเล่นเซิร์ฟ แต่กลัว
+b \bno\b|nothing|not really => Fair enough. Enjoy what you have.|ก็จริงนะ สนุกกับที่มีอยู่ก็พอ
+b learn|try|want|would like|play|travel => Do it! You can start small.|ลองเลย เริ่มทีละนิดก็ได้
+h I want to learn to cook.|ฉันอยากเรียนทำอาหาร
+h I'd like to try surfing.|ฉันอยากลองเล่นเซิร์ฟ
+# travel
+q Do you like traveling?|คุณชอบเที่ยวไหม
+m I love it. I always pack too much, though.|ชอบมาก แต่จัดกระเป๋าเยอะเกินไปทุกที
+b don't|not really|\bno\b|expensive|tired => I get it. Traveling can be tiring.|เข้าใจเลย เที่ยวก็เหนื่อยเหมือนกัน
+b yes|yeah|love|like|of course|sure => Me too! New places are exciting.|เหมือนกันเลย ที่ใหม่ๆ น่าตื่นเต้นดี
+h Yes, I love traveling.|ใช่ ฉันชอบเที่ยวมาก
+h Not really. It's expensive.|ไม่ค่อย มันแพง
+q Where did you go on your last trip?|ทริปล่าสุดคุณไปไหนมา
+m I went to the mountains last month.|เดือนที่แล้วเราไปภูเขามา
+b japan|tokyo|osaka|korea|seoul|china|taiwan|singapore|vietnam|laos => Oh, I've always wanted to go there!|โห เราอยากไปที่นั่นมานานแล้ว
+b beach|sea|island|phuket|krabi|samui|hua hin|pattaya => The sea always makes me happy.|ทะเลทำให้เรามีความสุขเสมอ
+b mountain|chiang|north|forest => Fresh air and nice views, perfect.|อากาศดี วิวสวย เพอร์เฟกต์
+b nowhere|didn't|haven't|don't remember => Then you deserve a trip soon!|งั้นต้องได้ไปเที่ยวเร็วๆ นี้แล้วล่ะ
+h I went to Chiang Mai.|ฉันไปเชียงใหม่มา
+h I went to the beach.|ฉันไปทะเลมา
+h I haven't traveled this year.|ปีนี้ฉันยังไม่ได้ไปเที่ยวเลย
+q Who do you usually travel with?|ปกติคุณเที่ยวกับใคร
+m Usually with my sister. She plans everything.|ปกติไปกับน้องสาว เธอวางแผนทุกอย่าง
+b alone|myself|solo => Traveling alone teaches you a lot.|เที่ยวคนเดียวได้เรียนรู้เยอะเลย
+b friend => Trips with friends are never boring.|ไปกับเพื่อนไม่มีเบื่อ
+b family|parent|mom|mother|dad|sister|brother|kid|son|daughter => That sounds warm and noisy!|ฟังดูอบอุ่นและครึกครื้นดี
+b wife|husband|girlfriend|boyfriend|partner => How romantic!|โรแมนติกจัง
+h I travel with my family.|ฉันเที่ยวกับครอบครัว
+h I like traveling alone.|ฉันชอบเที่ยวคนเดียว
+h Usually with friends.|ปกติไปกับเพื่อน
+q Where do you want to go next?|คราวหน้าอยากไปไหน
+m I'm dreaming about Iceland.|เราฝันอยากไปไอซ์แลนด์
+b japan|korea|china|taiwan => Great choice. Eat something for me too!|เลือกดีมาก กินเผื่อเราด้วยนะ
+b europe|france|paris|england|london|germany|italy|switzerland|iceland => Beautiful! Start saving now.|สวยมาก เริ่มเก็บเงินได้เลย
+b america|australia|new york|canada => That's a long flight, but worth it.|บินไกลหน่อย แต่คุ้ม
+h I want to go to Japan.|ฉันอยากไปญี่ปุ่น
+h Maybe London, one day.|อาจจะลอนดอนสักวัน
+# work
+q So, what do you do?|แล้วคุณทำงานอะไร
+m I work at a bookshop.|เราทำงานร้านหนังสือ
+b student|study|school|university => A student! Those are good years.|นักเรียนนี่เอง ช่วงเวลาดีๆ เลย
+b teach => Teachers need a lot of patience.|เป็นครูต้องใจเย็นมากเลยนะ
+b office|company|account|market|sales|engineer|program|develop|design => Sounds like you use your brain a lot.|ฟังดูใช้สมองเยอะเลย
+b shop|own|business|sell|freelance => Being your own boss, cool!|เป็นนายตัวเอง เท่จัง
+b retired|don't work|looking for|unemployed => Then you have time for English!|งั้นก็มีเวลาให้ภาษาอังกฤษสิ
+h I'm a student.|ฉันเป็นนักเรียน
+h I work in an office.|ฉันทำงานออฟฟิศ
+h I have my own shop.|ฉันมีร้านของตัวเอง
+q What do you like about it?|ชอบอะไรในสิ่งที่ทำ
+m I like the quiet mornings before we open.|เราชอบตอนเช้าเงียบๆ ก่อนเปิดร้าน
+b nothing|don't like|hate|boring => Ha, at least you're honest!|ฮ่า อย่างน้อยก็พูดตรงดี
+b people|friend|colleague|team|customer => Good people make a big difference.|คนดีๆ ทำให้อะไรต่างไปเยอะเลย
+b learn|new|challeng|interesting => It's great to keep learning.|ได้เรียนรู้เรื่อยๆ นี่ดีมาก
+b money|salary|pay|free|flexible => That matters a lot, for sure.|เรื่องนั้นสำคัญมากอยู่แล้ว
+h I like my colleagues.|ฉันชอบเพื่อนร่วมงาน
+h I learn new things every day.|ฉันได้เรียนรู้สิ่งใหม่ทุกวัน
+h The hours are flexible.|เวลายืดหยุ่นดี
+q Is it stressful sometimes?|เครียดบ้างไหม
+m December is crazy for us.|เดือนธันวาคมที่ร้านวุ่นมาก
+b \bno\b|not really|relax|easy => Lucky you! What's your secret?|โชคดีจัง มีเคล็ดลับไหมเนี่ย
+b yes|yeah|very|sometimes|deadline|exam|busy|stress => I hear you. Don't forget to rest.|เข้าใจเลย อย่าลืมพักด้วยนะ
+h Yes, especially before a deadline.|ใช่ โดยเฉพาะก่อนถึงกำหนดส่ง
+h Not really. It's quite relaxed.|ไม่ค่อย ค่อนข้างสบาย
+q What would be your dream job?|งานในฝันของคุณคืออะไร
+m I'd love to write a novel one day.|เราอยากเขียนนิยายสักเล่ม
+b already|this one|same|now => You're already living the dream!|ก็ได้ทำงานในฝันอยู่แล้วนี่
+b travel|pilot|guide => You'd see the whole world!|คงได้เห็นทั้งโลกเลย
+b cafe|coffee|restaurant|shop|chef|business => I'd be your first customer.|เราจะเป็นลูกค้าคนแรกเลย
+b sing|art|music|writ|actor|game => I can totally imagine that.|นึกภาพออกเลย
+h I want to open a cafe.|ฉันอยากเปิดร้านกาแฟ
+h I'd like to be a travel guide.|ฉันอยากเป็นไกด์
+# feel
+q Hey, how are you today?|เฮ้ วันนี้เป็นยังไงบ้าง
+m I'm pretty good, just a bit sleepy.|เราสบายดี แค่ง่วงนิดหน่อย
+b not (so |very |too )?(good|great|well)|bad|sad|terrible|sick|stress => I'm sorry to hear that.|เสียใจด้วยนะ
+b tired|sleepy|exhausted|busy => Sounds like a long day.|ฟังดูเป็นวันที่ยาวนานนะ
+b good|great|fine|well|happy|okay|ok\b => Glad to hear it!|ดีใจที่ได้ยินแบบนั้น
+h I'm good, thanks.|สบายดี ขอบคุณ
+h I'm a bit tired.|ฉันเหนื่อยนิดหน่อย
+h Not so good today.|วันนี้ไม่ค่อยดีเท่าไร
+q What happened today?|วันนี้มีอะไรเกิดขึ้นบ้าง
+m I missed my bus and walked in the rain.|เราตกรถเมล์ เลยเดินตากฝน
+b nothing|normal|usual => Quiet days are good, too.|วันเงียบๆ ก็ดีเหมือนกัน
+b work|meeting|boss|office => Work again, huh?|เรื่องงานอีกแล้วสินะ
+b friend|family|met => Time with people is precious.|เวลาที่ได้อยู่กับคนอื่นมีค่ามากนะ
+b study|school|exam|class|learn => You're working hard!|ขยันจังเลย
+h I had a lot of work.|ฉันมีงานเยอะมาก
+h Nothing special.|ไม่มีอะไรพิเศษ
+h I met my friends.|ฉันไปเจอเพื่อนมา
+q What do you do to feel better after a long day?|หลังวันเหนื่อยๆ คุณทำอะไรให้รู้สึกดีขึ้น
+m A hot shower fixes everything for me.|สำหรับเรา อาบน้ำอุ่นแก้ได้ทุกอย่าง
+b sleep|bed|nap => Sleep is the best medicine.|นอนคือยาที่ดีที่สุด
+b eat|food|snack|chocolate|dessert => Food always understands us.|ของกินเข้าใจเราเสมอ
+b music|movie|series|game|watch|read => That's a good way to switch off.|เป็นวิธีพักสมองที่ดีเลย
+b walk|run|exercise|gym|shower|bath => Great for the body and the mind.|ดีทั้งกายทั้งใจ
+b talk|friend|family|cat|dog => It helps to have someone there.|มีใครสักคนอยู่ด้วยก็ช่วยได้มาก
+h I listen to music.|ฉันฟังเพลง
+h I eat something sweet.|ฉันกินของหวาน
+h I go to bed early.|ฉันเข้านอนเร็ว
+q What are you looking forward to this week?|สัปดาห์นี้รอคอยอะไรอยู่
+m Saturday! I'm doing absolutely nothing.|วันเสาร์! เราจะไม่ทำอะไรเลย
+b weekend|saturday|sunday|holiday|day off => Not long now. You can do it!|อีกไม่นานแล้ว สู้ๆ
+b trip|travel|party|friend|family|birthday => That'll be fun!|ต้องสนุกแน่ๆ
+b nothing|\bno\b => Then plan one small treat for yourself.|งั้นหาอะไรเล็กๆ ให้รางวัลตัวเองสิ
+h I can't wait for the weekend.|ฉันรอวันหยุดไม่ไหวแล้ว
+h I'm going on a trip with friends.|ฉันจะไปเที่ยวกับเพื่อน
