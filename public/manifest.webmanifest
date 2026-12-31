@@ -1,5 +1,5 @@
 {
-  "name": "สองเสียง: เรียนอังกฤษและจีน", "short_name": "สองเสียง", "lang": "th", "id": "./", "start_url": "./", "scope": "./",
+  "name": "สองเสียง: เรียนอังกฤษ จีน ญี่ปุ่น เยอรมัน", "short_name": "สองเสียง", "lang": "th", "id": "./", "start_url": "./", "scope": "./",
   "display": "standalone", "background_color": "#DCEEFF", "theme_color": "#DCEEFF",
   "icons": [
     { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },

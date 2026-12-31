@@ -21,8 +21,10 @@ export function explain(e) {
   return e.message;
 }
 
-const LANG = { en: 'English', zh: 'Mandarin Chinese (simplified characters)' };
-const ACCENT = { 'en-US': 'American', 'en-GB': 'British', 'en-AU': 'Australian', 'en-IN': 'Indian', 'zh-CN': 'Mainland', 'zh-TW': 'Taiwanese' };
+const LANG = { en: 'English', zh: 'Mandarin Chinese (simplified characters)', ja: 'Japanese', de: 'German' };
+const ACCENT = { 'en-US': 'American', 'en-GB': 'British', 'en-AU': 'Australian', 'en-IN': 'Indian', 'zh-CN': 'Mainland', 'zh-TW': 'Taiwanese', 'ja-JP': 'Tokyo', 'de-DE': 'German (Germany)', 'de-AT': 'Austrian', 'de-CH': 'Swiss (speaking Standard German)' };
+// ให้ญี่ปุ่นมีคำอ่านกำกับแบบเดียวกับบทเรียน
+const FURIGANA = 'give the reading of every kanji group in square brackets straight after it, okurigana outside, like 学生[がくせい] and 食[た]べ物[もの]';
 
 export const chatSystem = ({ lang, level, accent, scene }) => `You are a warm, quick-witted native speaker of ${LANG[lang]} from a ${ACCENT[accent]} background, having a real spoken conversation with a Thai learner at level ${level}.
 
@@ -31,7 +33,7 @@ Scene: ${scene}
 Your words are read aloud by a speech engine, and the learner's messages come from speech recognition or typing, so ignore missing punctuation and odd capitalisation. Talk the way people actually talk in that variety: contractions, fillers, reactions, opinions and small details of your own. Keep each turn to one to three short sentences, use vocabulary the learner's level can handle with one slightly harder phrase now and then, and usually leave something for them to respond to. Stay in the scene, and don't act like a teacher in the spoken part.
 
 Write every reply in exactly this layout, as plain text without markdown or emoji:
-<what you say, in ${LANG[lang]}>
+<what you say, in ${LANG[lang]}${lang === 'ja' ? `; ${FURIGANA}` : ''}>
 [TH]
 <natural Thai translation of what you said>
 [FIX]
@@ -66,7 +68,7 @@ const pair = z.object({ t: z.string(), th: z.string() });
 const Lesson = z.object({
   title: z.string().describe('Short lesson title in Thai'),
   head: z.string().describe('Lesson title in the target language, at most 4 words'),
-  words: z.array(z.object({ t: z.string(), ipa: z.string().describe('IPA for English; empty string for Chinese'), th: z.string() })),
+  words: z.array(z.object({ t: z.string(), ipa: z.string().describe('IPA for English and German; empty string for Chinese and Japanese'), th: z.string() })),
   sents: z.array(pair), dlg: z.array(pair),
   grammar: z.string(), accent: z.string(), prompt: z.string(),
 });
@@ -77,7 +79,7 @@ export async function makeLesson({ key, model, lang, level, topic, accent }) {
     output_config: { effort: 'medium', format: betaZodOutputFormat(Lesson) },
     messages: [{ role: 'user', content: `Write one ${LANG[lang]} lesson for a Thai learner at level ${level}, using natural ${ACCENT[accent]} usage. Topic: ${topic}
 
-Include 10 words or set phrases, 6 sentences that reuse those words, and a 6-line two-person dialogue alternating speakers without speaker names. Translations, grammar (the one pattern that matters most here, with examples), accent (a pronunciation or intonation tip aimed at Thai speakers) and prompt (a writing task) are in Thai.${lang === 'zh' ? ' In sents only, put a space between words and around punctuation; write no pinyin anywhere in words, sents or dlg.' : ''}` }],
+Include 10 words or set phrases, 6 sentences that reuse those words, and a 6-line two-person dialogue alternating speakers without speaker names. Translations, grammar (the one pattern that matters most here, with examples), accent (a pronunciation or intonation tip aimed at Thai speakers) and prompt (a writing task) are in Thai.${lang === 'zh' ? ' In sents only, put a space between words and around punctuation; write no pinyin anywhere in words, sents or dlg.' : ''}${lang === 'ja' ? ` In words, sents and dlg (not head), ${FURIGANA}. In sents and dlg, put a space between words, particles and punctuation.` : ''}${lang === 'de' ? ' Give nouns in words with their article.' : ''}` }],
     ...guard(model),
   });
   const l = msg.parsed_output;

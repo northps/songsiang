@@ -1,6 +1,8 @@
 import HanziWriter from 'hanzi-writer';
 import enText from './content/en.txt';
 import zhText from './content/zh.txt';
+import jaText from './content/ja.txt';
+import deText from './content/de.txt';
 import { CAN_DO } from './content/cando.js';
 import * as C from './core.js';
 import * as S from './speech.js';
@@ -14,6 +16,7 @@ const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } ca
 const P_KEY = 'songsiang.progress', S_KEY = 'songsiang.settings';
 let prog = C.mergeProgress(C.emptyProgress(), read(P_KEY, null));
 const set = { lang: 'en', accent: { en: 'en-US', zh: 'zh-CN' }, voice: {}, rate: 0.9, pinyin: true, theme: 'auto', apiKey: '', model: AI.MODELS[0][0], clientId: '', ...read(S_KEY, {}) };
+set.accent = { en: 'en-US', zh: 'zh-CN', ja: 'ja-JP', de: 'de-DE', ...set.accent };
 const saveSet = () => write(S_KEY, set);
 let config = {};
 let syncTimer;
@@ -26,10 +29,18 @@ const addXp = (n) => { const k = C.dayKey(new Date()); prog.days[k] = (prog.days
 const finish = (unit, act, score) => { (prog.done[unit.id] ??= {})[act] = Math.max(prog.done[unit.id][act] ?? 0, score); addXp(10); };
 const grade = (id, ok) => { prog.cards[id] = C.review(prog.cards[id], ok, Date.now()); };
 
-const COURSE = { en: C.parseCourse(enText, 'en'), zh: C.parseCourse(zhText, 'zh') };
+const COURSE = { en: C.parseCourse(enText, 'en'), zh: C.parseCourse(zhText, 'zh'), ja: C.parseCourse(jaText, 'ja'), de: C.parseCourse(deText, 'de') };
 const unitsOf = (lang) => [...COURSE[lang], ...Object.values(prog.custom).filter((u) => u.lang === lang)];
-const findUnit = (id) => [...COURSE.en, ...COURSE.zh].find((u) => u.id === id) ?? prog.custom[id];
-const LEVELS = { en: ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'], zh: ['HSK 1', 'HSK 2', 'HSK 3', 'HSK 4', 'HSK 5', 'HSK 6'] };
+const findUnit = (id) => Object.values(COURSE).flat().find((u) => u.id === id) ?? prog.custom[id];
+const LEVELS = { en: ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'], zh: ['HSK 1', 'HSK 2', 'HSK 3', 'HSK 4', 'HSK 5', 'HSK 6'], ja: ['N5', 'N4', 'N3', 'N2', 'N1', 'N1+'], de: ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'] };
+/** ข้อความและข้อมูลเฉพาะของแต่ละภาษา */
+const LANG = {
+  en: { name: 'อังกฤษ', base: 'รู้จักตัวอักษร A ถึง Z', hello: 'Nice to meet you. How was your day?', voice: 'This is how I sound.', speed: 'Is this speed okay?', write: 'Write here…', chat: 'Say something…', begin: '(Start the scene. You speak first.)', type: 'ได้ยินอะไรก็พิมพ์แบบนั้นเลย ตัวใหญ่ตัวเล็กไม่ต้องห่วง', accents: X.EN_ACCENTS, pairs: X.EN_PAIRS, rhythm: X.RHYTHM_EN, compare: X.EN_COMPARE },
+  zh: { name: 'จีน', base: 'รู้จักพินอินและเส้นพื้นฐาน', hello: '你好，很高兴认识你。', voice: '我的声音是这样的。', speed: '这个速度可以吗？', write: '用中文写…', chat: '说点什么…', begin: '（开始吧，你先说。）', type: 'พิมพ์เป็นอักษรจีน หรือพินอินก็ได้ เช่น ni3hao3', accents: X.ZH_ACCENTS, pairs: X.ZH_PAIRS, rhythm: X.RHYTHM_ZH, compare: X.ZH_COMPARE },
+  ja: { name: 'ญี่ปุ่น', base: 'รู้จักฮิรางานะและคาตาคานะ', hello: 'はじめまして。よろしくお願いします。', voice: '私の声はこんな感じです。', speed: 'この速さでいいですか。', write: '日本語で書いてみましょう…', chat: '何か話してみましょう…', begin: '（始めましょう。先に話してください。）', type: 'พิมพ์เป็นคันจิ คานะ หรือโรมาจิก็ได้ เช่น watashi', accents: X.JA_ACCENTS, pairs: X.JA_PAIRS, rhythm: X.RHYTHM_JA },
+  de: { name: 'เยอรมัน', base: 'รู้จักตัวอักษรและเสียงเยอรมัน', hello: 'Freut mich! Wie war dein Tag?', voice: 'So klingt meine Stimme.', speed: 'Ist das Tempo so in Ordnung?', write: 'Schreib hier…', chat: 'Sag etwas…', begin: '(Fang bitte an. Du sprichst zuerst.)', type: 'ได้ยินอะไรก็พิมพ์แบบนั้นเลย ไม่มีแป้นเยอรมันก็พิมพ์ ae oe ue ss แทนได้', accents: X.DE_ACCENTS, pairs: X.DE_PAIRS, rhythm: X.RHYTHM_DE, compare: X.DE_COMPARE },
+};
+const cjk = (lang) => lang === 'zh' || lang === 'ja';
 const LEVEL_NOTE = ['เริ่มจากศูนย์', 'คุยเรื่องใกล้ตัว', 'เอาตัวรอดได้', 'คุยและทำงานได้คล่อง', 'ใช้ได้อย่างมีชั้นเชิง', 'ใกล้เจ้าของภาษา'];
 const ACT_NAME = { words: 'รู้จักคำใหม่', read: 'ฟังและอ่าน', speak: 'ลองพูดตาม', type: 'ฟังแล้วพิมพ์', write: 'เขียนด้วยมือ', quiz: 'เล่นควิซ', talk: 'คุยโต้ตอบ' };
 const ACT_NOTE = { words: 'คำที่จะได้ใช้ในบทนี้ ดูทีละคำ', read: 'ดูว่าเขาคุยกันยังไง พร้อมเกร็ดภาษา', speak: 'ฟัง แล้วพูดตามทีละประโยค', type: 'ฝึกหูกับฝึกสะกดไปพร้อมกัน', write: 'คัดคำ แล้วลองแต่งเรื่องสั้นๆ', quiz: 'ดูซิว่าจำอะไรได้บ้าง', talk: 'เอาทั้งบทมาคุยกันจริงๆ' };
@@ -54,20 +65,20 @@ const h = (tag, props = {}, ...kids) => {
 };
 const btn = (label, onclick, cls = '', props = {}) => h('button', { type: 'button', class: `btn ${cls}`, onclick, ...props }, label);
 const toast = (msg) => { const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('on'), 5000); };
-const langTag = (lang) => (lang === 'zh' ? (set.accent.zh === 'zh-TW' ? 'zh-Hant' : 'zh-Hans') : 'en');
+const langTag = (lang) => (lang === 'zh' ? (set.accent.zh === 'zh-TW' ? 'zh-Hant' : 'zh-Hans') : lang);
 const say = (text, lang, rate = set.rate, accent = set.accent[lang]) => {
-  if (!S.hasLanguage(accent) && !say.warned) { say.warned = true; toast(`เครื่องนี้ยังไม่มีเสียงภาษา${lang === 'zh' ? 'จีน' : 'อังกฤษ'} แวะดูวิธีเพิ่มที่หน้าสำเนียงได้นะ`); }
+  if (!S.hasLanguage(accent) && !say.warned) { say.warned = true; toast(`เครื่องนี้ยังไม่มีเสียงภาษา${LANG[lang].name} แวะดูวิธีเพิ่มที่หน้าสำเนียงได้นะ`); }
   return S.speak(C.clean(text, lang), accent, { rate, voiceName: accent === set.accent[lang] ? set.voice[accent] : undefined });
 };
 const hearBtn = (text, lang) => btn('ฟังเสียง', () => say(text, lang), 'small');
 const slowBtn = (text, lang) => btn('ฟังช้าๆ', () => say(text, lang, 0.55), 'small quiet');
 
 /** ข้อความภาษาเป้าหมาย: จีนมีพินอินกำกับ แตะเพื่อฟัง */
+const glyphs = (text, lang) => (cjk(lang) && set.pinyin
+  ? C.rubyOf(lang === 'ja' ? text : C.clean(text, lang), lang).map(({ c, p }) => (p ? h('ruby', {}, c, h('rt', {}, p)) : c))
+  : [C.clean(text, lang)]);
 function target(text, lang, cls = '', tap = true) {
-  const t = C.clean(text, lang);
-  const inner = lang === 'zh' && set.pinyin
-    ? C.rubyOf(t).map(({ c, p }) => (p ? h('ruby', {}, c, h('rt', {}, p)) : c))
-    : [t];
+  const t = C.clean(text, lang), inner = glyphs(text, lang);
   return tap
     ? h('button', { type: 'button', class: `target tap ${cls}`, lang: langTag(lang), onclick: () => say(t, lang) }, inner)
     : h('span', { class: `target ${cls}`, lang: langTag(lang) }, inner);
@@ -80,11 +91,16 @@ const FACE = {
   think: '<circle cx="48" cy="40" r="5"/><circle cx="80" cy="40" r="5"/><path d="M54 63h14"/>',
   oops: '<circle cx="44" cy="44" r="5"/><circle cx="76" cy="44" r="5"/><path d="M46 65q7-8 14 0t14 0"/>',
 };
-/** โหล (อังกฤษ) ตัวกลม ห่าว (จีน) ตัวเหลี่ยมเหมือนช่องคัดจีน */
+/** อังกฤษตัวกลม จีนตัวเหลี่ยมเหมือนช่องคัดจีน ญี่ปุ่นทรงข้าวปั้น เยอรมันทรงหกเหลี่ยม */
+const BODY = {
+  en: 'M60 6c31 0 54 19 54 45S91 96 60 96c-8 0-15-1-22-4-8 8-17 12-28 13 6-7 9-14 9-22C11 75 6 64 6 51 6 25 29 6 60 6z',
+  zh: 'M26 6h68c12 0 20 8 20 20v50c0 6-2 11-6 14 1 6 3 10 7 15-12 0-21-3-28-9H26C14 96 6 88 6 76V26C6 14 14 6 26 6z',
+  ja: 'M60 3c10 0 17 5 23 14l28 47c8 14 1 32-17 32H48c-7 6-16 9-27 9 4-4 7-8 8-10C10 95 1 78 9 64l28-47C43 8 50 3 60 3z',
+  de: 'M36 6h48c6 0 10 2 13 7l15 30c2 5 2 10 0 15L99 87c-1 2-2 4-4 5 2 5 5 9 9 13-11 0-20-3-27-9H36c-6 0-10-2-13-7L8 59c-2-5-2-10 0-15l15-31c3-5 7-7 13-7z',
+};
 function buddy(lang, mood = 'hi') {
   const el = h('span', { class: `buddy ${lang} ${mood}`, 'aria-hidden': 'true' });
-  const body = lang === 'en' ? 'M60 6c31 0 54 19 54 45S91 96 60 96c-8 0-15-1-22-4-8 8-17 12-28 13 6-7 9-14 9-22C11 75 6 64 6 51 6 25 29 6 60 6z' : 'M26 6h68c12 0 20 8 20 20v50c0 6-2 11-6 14 1 6 3 10 7 15-12 0-21-3-28-9H26C14 96 6 88 6 76V26C6 14 14 6 26 6z';
-  el.innerHTML = `<svg viewBox="0 0 120 110"><path class="body" d="${body}"/><g class="cheek"><circle cx="30" cy="57" r="6"/><circle cx="90" cy="57" r="6"/></g><g class="face">${FACE[mood]}</g></svg>`;
+  el.innerHTML = `<svg viewBox="0 0 120 110"><path class="body" d="${BODY[lang]}"/><g class="cheek"><circle cx="30" cy="57" r="6"/><circle cx="90" cy="57" r="6"/></g><g class="face">${FACE[mood]}</g></svg>`;
   return el;
 }
 /** ตัวละครพูดกับผู้เรียน */
@@ -129,7 +145,7 @@ function render() {
   document.getElementById('app').replaceChildren(
     h('header', { class: 'top' },
       link('learn', 'brand', 'สองเสียง'),
-      h('div', { class: 'langs', role: 'group', 'aria-label': 'ภาษาที่เรียน' }, [['en', 'อังกฤษ'], ['zh', 'จีน']].map(([l, n]) =>
+      h('div', { class: 'langs', role: 'group', 'aria-label': 'ภาษาที่เรียน' }, Object.entries(LANG).map(([l, { name: n }]) =>
         h('button', { type: 'button', 'aria-pressed': String(set.lang === l), onclick: () => { set.lang = l; saveSet(); if (page === 'unit') go('/learn'); else render(); } }, n)))),
     h('nav', { class: 'nav', 'aria-label': 'เมนูหลัก' }, NAV.map(([p, n]) => {
       const a = link(p, '', icon(p), n, p === 'review' && due ? h('b', { class: 'count', 'aria-label': `รอทวน ${due} คำ` }, String(due)) : null);
@@ -143,10 +159,10 @@ window.addEventListener('hashchange', () => { render(); scrollTo(0, 0); document
 
 // ---------- แผ่นคัดลายมือ: ภาพจำของแอป ----------
 function sheet(text, lang, sub) {
-  const zh = lang === 'zh';
+  const zh = cjk(lang), cells = [...C.clean(text, lang)].slice(0, 6);
   return h('button', { type: 'button', class: `sheet ${lang}`, 'aria-label': `ฟัง ${text}`, onclick: () => say(text, lang) },
-    zh ? h('span', { class: 'cells', lang: langTag(lang) }, [...C.clean(text, lang)].slice(0, 6).map((c) => h('span', { class: 'cell' }, c)))
-      : h('span', { class: 'line', lang: 'en' }, h('span', {}, text)),
+    zh ? h('span', { class: 'cells', style: `--n:${Math.max(cells.length, 2)}`, lang: langTag(lang) }, cells.map((c) => h('span', { class: 'cell' }, c)))
+      : h('span', { class: 'line', lang }, h('span', {}, text)),
     h('span', { class: 'sheet-sub' }, sub));
 }
 
@@ -172,7 +188,7 @@ function learn() {
     h('section', { class: 'part' }, h('h2', {}, 'บทพิเศษของคุณ', h('small', {}, 'สร้างเองได้ตามเรื่องที่ชอบ')), mine.length ? h('ol', { class: 'path' }, mine.map((u) => h('li', {}, bubble(u)))) : null, lessonMaker(lang)),
   ];
 }
-const baseBubble = (lang) => link('base', 'bubble', h('span', { class: 'b-no' }, 'บทนำ'), h('b', {}, lang === 'en' ? 'รู้จักตัวอักษร A ถึง Z' : 'รู้จักพินอินและเส้นพื้นฐาน'), h('span', { class: 'b-head' }, 'อ่านไม่ออกเลย เริ่มตรงนี้นะ'));
+const baseBubble = (lang) => link('base', 'bubble', h('span', { class: 'b-no' }, 'บทนำ'), h('b', {}, LANG[lang].base), h('span', { class: 'b-head' }, 'อ่านไม่ออกเลย เริ่มตรงนี้นะ'));
 function bubble(u, now) {
   const n = doneCount(u);
   return link(unitUrl(u), `bubble ${n === 7 ? 'full' : ''} ${now ? 'now' : ''}`,
@@ -198,13 +214,26 @@ function lessonMaker(lang) {
 // ---------- ปูพื้น ----------
 function base() {
   const pad = h('div', {});
-  if (set.lang === 'en') {
+  const lang = set.lang, head = [link('learn', 'back', 'ดูทุกบท'), h('h1', {}, LANG[lang].base)];
+  if (lang === 'ja') {
+    const key = (c) => h('button', { type: 'button', class: 'key', lang: 'ja', onclick: () => { say(c, 'ja'); pad.replaceChildren(hanziPad(c, () => addXp(2), 'ja')); pad.scrollIntoView({ block: 'nearest' }); } }, h('b', {}, c), h('small', {}, C.romajiOf(c, false)));
+    return [head, guide('hi', 'ภาษาญี่ปุ่นมีตัวเขียนบอกเสียงสองชุด อ่านออกเสียงเหมือนกันทุกตัว แค่หน้าตาต่างกัน', 'ฮิรางานะใช้กับคำญี่ปุ่น คาตาคานะใช้กับคำต่างประเทศ แตะตัวไหนก็ได้เพื่อฟังและคัดตามนะ'),
+      h('h2', {}, 'ฮิรางานะ'), h('div', { class: 'grid five' }, X.HIRAGANA.map(key)), h('h2', {}, 'คาตาคานะ'), h('div', { class: 'grid five' }, X.KATAKANA.map(key)),
+      h('div', { class: 'note' }, h('h3', {}, 'จำไว้สามข้อก็อ่านได้เกือบหมด'), 'เติม ゛ แล้วเสียงก้องขึ้น เช่น か (ka) เป็น が (ga) ส่วน ゜ ใช้กับแถว は เป็น ぱ (pa)\nตัวเล็ก ゃ ゅ ょ รวบกับตัวหน้า เช่น き + ゃ เป็น きゃ (kya)\nตัวเล็ก っ คือหยุดหนึ่งจังหวะ เช่น きって (kitte)'), pad];
+  }
+  if (lang === 'de') {
+    const show = (l, w) => { say(`${l}. ${w}`, 'de'); pad.replaceChildren(tracePad(l === 'ß' ? l : `${l}${l.toLowerCase()}`, () => addXp(2))); pad.scrollIntoView({ block: 'nearest' }); };
+    return [head, guide('hi', 'ข่าวดีคือ ภาษาเยอรมันเขียนยังไงก็อ่านแบบนั้นเกือบหมด', 'แตะตัวไหนก็ได้เพื่อฟังเสียง แล้วลองคัดตามด้านล่างดูนะ'),
+      h('div', { class: 'grid' }, X.DE_LETTERS.map(([l, w]) => h('button', { type: 'button', class: 'key', lang: 'de', onclick: () => show(l, w) }, h('b', {}, l === 'ß' ? l : `${l}${l.toLowerCase()}`), h('small', {}, w)))), pad,
+      h('h2', {}, 'ตัวที่อ่านไม่เหมือนอังกฤษ'), h('div', { class: 'grid' }, X.DE_COMBOS.map(([p, w, th]) => h('button', { type: 'button', class: 'key', lang: 'de', onclick: () => say(w, 'de') }, h('b', {}, p), h('small', {}, w), h('small', { lang: 'th' }, th))))];
+  }
+  if (lang === 'en') {
     const show = (l, w) => { say(`${l}. ${w}`, 'en'); pad.replaceChildren(tracePad(`${l}${l.toLowerCase()}`, () => addXp(2))); };
-    return [link('learn', 'back', 'ดูทุกบท'), h('h1', {}, 'รู้จักตัวอักษร A ถึง Z'), guide('hi', 'แตะตัวไหนก็ได้เพื่อฟังเสียง แล้วลองคัดตามในช่องด้านล่างดูนะ'),
+    return [head, guide('hi', 'แตะตัวไหนก็ได้เพื่อฟังเสียง แล้วลองคัดตามในช่องด้านล่างดูนะ'),
       h('div', { class: 'grid' }, X.LETTERS.map(([l, w]) => h('button', { type: 'button', class: 'key', lang: 'en', onclick: () => show(l, w) }, h('b', {}, `${l}${l.toLowerCase()}`), h('small', {}, w)))), pad];
   }
   const cell = ([p, c, th]) => h('button', { type: 'button', class: 'key', onclick: () => say(c, 'zh') }, h('b', { lang: 'zh-Latn' }, p), h('small', {}, th));
-  return [link('learn', 'back', 'ดูทุกบท'), h('h1', {}, 'รู้จักพินอินและเส้นพื้นฐาน'),
+  return [head,
     guide('hi', 'พินอินคือตัวช่วยบอกว่าอักษรจีนอ่านยังไง แตะฟังทีละเสียงได้เลย', 'เสียงไทยที่เขียนไว้แค่พอให้นึกออก เชื่อหูตัวเองดีกว่านะ'),
     h('h2', {}, 'พยัญชนะต้น'), h('div', { class: 'grid' }, X.INITIALS.map(cell)),
     h('h2', {}, 'สระและตัวสะกด'), h('div', { class: 'grid' }, X.FINALS.map(cell)),
@@ -244,7 +273,7 @@ function stepEnd(u, act, score) {
   const next = C.ACTS.slice(i + 1).find((a) => prog.done[u.id]?.[a] == null) ?? nextAct(u);
   const after = no(u) ? COURSE[u.lang][no(u)] : null;
   const again = btn('เล่นขั้นนี้อีกรอบ', render, 'quiet');
-  if (full) return h('div', { class: 'finish party' }, h('div', { class: 'duo' }, buddy('en', 'happy'), buddy('zh', 'happy')),
+  if (full) return h('div', { class: 'finish party' }, h('div', { class: 'duo' }, buddy(u.lang, 'happy'), buddy(u.lang === 'en' ? 'zh' : 'en', 'happy')),
     h('h2', {}, `จบ${chapter(u)} แล้ว!`), h('p', {}, `ตอนนี้คุณพร้อมจะ${CAN_DO[u.id] ?? `คุยเรื่อง "${u.title}" ได้`}แล้วนะ`),
     after ? btn(`ไป${chapter(after)}: ${after.title}`, () => go(`/${unitUrl(after)}`), 'main') : btn('กลับหน้าบทเรียน', () => go('/learn'), 'main'), again);
   const msg = score == null ? pickOne(['ผ่านไปอีกขั้นแล้ว!', 'เยี่ยม ไปต่อกัน!']) : score >= 80 ? pickOne(['เก่งมากเลย!', 'สุดยอดไปเลย!']) : score >= 50 ? 'ทำได้ดีแล้ว อีกนิดเดียว!' : 'ไม่เป็นไรนะ ครั้งแรกก็ยากแบบนี้แหละ';
@@ -297,8 +326,8 @@ function runner(items, draw, end) {
 function wordsAct(u) {
   const startCards = () => { u.words.forEach((w) => { const k = `${u.id}|${w.t}`; if (!prog.cards[k]) prog.cards[k] = { box: 0, due: Date.now(), at: Date.now() }; }); };
   const card = (w) => () => {
-    const ex = u.sents.find((s) => C.clean(s.t, u.lang).toLowerCase().includes(w.t.toLowerCase()));
-    const el = h('div', { class: 'card' }, target(w.t, u.lang, 'giant'), w.ipa ? h('span', { class: 'ipa' }, `/${w.ipa}/`) : null, h('p', { class: 'mean' }, w.th),
+    const ex = u.sents.find((s) => C.clean(s.t, u.lang).toLowerCase().includes(C.stem(w.t, u.lang).toLowerCase()));
+    const el = h('div', { class: 'card' }, target(w.t, u.lang, 'giant'), w.ipa ? h('span', { class: 'ipa' }, `/${w.ipa}/`) : u.lang === 'ja' ? h('span', { class: 'ipa' }, C.romajiOf(w.t)) : null, h('p', { class: 'mean' }, w.th),
       h('div', { class: 'row' }, hearBtn(w.t, u.lang), slowBtn(w.t, u.lang)), ex && h('div', { class: 'ex' }, h('p', { class: 'muted' }, 'ใช้แบบนี้'), target(ex.t, u.lang), h('p', { class: 'muted' }, ex.th)));
     setTimeout(() => el.isConnected && say(w.t, u.lang), 250);
     return el;
@@ -330,7 +359,7 @@ function readAct(u) {
 }
 
 // พูด
-const marked = (words, lang) => h('p', { class: 'marked', lang: langTag(lang) }, words.map((w, i) => [h('span', { class: w.ok ? 'ok' : 'no' }, w.t), lang === 'en' && i < words.length - 1 ? ' ' : null]));
+const marked = (words, lang) => h('p', { class: 'marked', lang: langTag(lang) }, words.map((w, i) => [h('span', { class: w.ok ? 'ok' : 'no' }, w.t), !cjk(lang) && i < words.length - 1 ? ' ' : null]));
 /** ปุ่มพูดให้ตรวจ ถ้าเบราว์เซอร์ฟังไม่ได้จะให้ฟังเสียงตัวเองแล้วประเมินเอง */
 function micCheck(text, lang, onScore, label = '') {
   const out = h('div', { class: 'heard', 'aria-live': 'polite' });
@@ -375,7 +404,7 @@ function speakAct(u) {
 // พิมพ์
 function typeAct(u) {
   const items = [...C.shuffle(u.words).slice(0, 4).map((w) => ({ ...w, hide: true })), ...u.sents.slice(0, 4)];
-  return [h('p', { class: 'muted' }, u.lang === 'zh' ? 'พิมพ์เป็นอักษรจีน หรือพินอินก็ได้ เช่น ni3hao3' : 'ได้ยินอะไรก็พิมพ์แบบนั้นเลย ตัวใหญ่ตัวเล็กไม่ต้องห่วง'),
+  return [h('p', { class: 'muted' }, LANG[u.lang].type),
     runner(items, (s, answer) => {
       const inp = h('input', { type: 'text', lang: langTag(u.lang), autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', 'aria-label': 'พิมพ์คำตอบ', placeholder: 'พิมพ์ตรงนี้' });
       const b = h('button', { class: 'btn main' }, 'ดูคำตอบ');
@@ -391,7 +420,7 @@ function typeAct(u) {
 }
 
 // เขียน
-function hanziPad(char, onDone) {
+function hanziPad(char, onDone, lang = 'zh') {
   const el = h('div', { class: 'hanzi', 'aria-label': `ช่องเขียน ${char}` });
   const msg = h('p', { 'aria-live': 'polite' }, 'ใช้นิ้วลากทีละเส้นได้เลย');
   const css = getComputedStyle(document.documentElement);
@@ -399,20 +428,20 @@ function hanziPad(char, onDone) {
   let w;
   setTimeout(() => {
     if (!el.isConnected) return;
-    w = HanziWriter.create(el, char, { width: 260, height: 260, padding: 14, strokeColor: v('--ink'), outlineColor: v('--rule'), drawingColor: v('--zh'), highlightColor: v('--mark'), drawingWidth: 14, showCharacter: false,
-      charDataLoader: (c, ok, no) => strokes(c).then(ok, (e) => { msg.textContent = 'ยังโหลดตัวนี้ไม่ได้ เช็กอินเทอร์เน็ตหน่อยนะ'; no?.(e); }) });
+    w = HanziWriter.create(el, char, { width: 260, height: 260, padding: 14, strokeColor: v('--ink'), outlineColor: v('--rule'), drawingColor: v('--c'), highlightColor: v('--mark'), drawingWidth: 14, showCharacter: false,
+      charDataLoader: (c, ok, no) => strokes(c, lang).then(ok, (e) => { msg.textContent = 'ยังโหลดตัวนี้ไม่ได้ เช็กอินเทอร์เน็ตหน่อยนะ'; no?.(e); }) });
     quiz(true);
   });
   const quiz = (outline) => { outline ? w.showOutline() : w.hideOutline(); w.hideCharacter(); msg.textContent = outline ? 'ใช้นิ้วลากทีละเส้นได้เลย' : 'ลองเขียนจากความจำดู ถ้าติดเดี๋ยวเราใบ้ให้';
     w.quiz({ onComplete: (r) => { msg.textContent = r.totalMistakes ? `เขียนครบแล้ว! พลาดไป ${r.totalMistakes} ครั้ง ลองอีกทีไหม` : 'ถูกทุกเส้นเลย สวยมาก!'; onDone(r.totalMistakes); } }); };
   return h('div', { class: 'pad-box' }, el, msg, h('div', { class: 'row' }, btn('ดูเขาเขียน', () => { w.cancelQuiz(); w.animateCharacter({ onComplete: () => quiz(true) }); }, 'small'), btn('เขียนตามรอย', () => quiz(true), 'small'), btn('เขียนจากความจำ', () => quiz(false), 'small')));
 }
-let strokeFile;
-async function strokes(c) {
-  strokeFile ??= fetch('strokes.json').then((r) => { if (!r.ok) throw new Error(); return r.json(); }).catch((e) => { strokeFile = null; throw e; });
-  const all = await strokeFile;
+const strokeFile = {};
+async function strokes(c, lang) {
+  strokeFile[lang] ??= fetch(lang === 'ja' ? 'strokes-ja.json' : 'strokes.json').then((r) => { if (!r.ok) throw new Error(); return r.json(); }).catch((e) => { strokeFile[lang] = null; throw e; });
+  const all = await strokeFile[lang];
   if (all[c]) return all[c];
-  const r = await fetch(`https://cdn.jsdelivr.net/npm/hanzi-writer-data@2.0.1/${encodeURIComponent(c)}.json`);
+  const r = await fetch(`https://cdn.jsdelivr.net/npm/${lang === 'ja' ? '@k1low/hanzi-writer-data-jp@0.8.0' : 'hanzi-writer-data@2.0.1'}/${encodeURIComponent(c)}.json`);
   if (!r.ok) throw new Error('no data');
   return r.json();
 }
@@ -450,13 +479,13 @@ function tracePad(text, onDone) {
   return h('div', { class: 'pad-box' }, cv, msg, h('div', { class: 'row' }, btn('เสร็จแล้ว ดูให้หน่อย', check, 'main small'), btn('ลบเขียนใหม่', () => { lines = []; draw(); }, 'small')));
 }
 function writeAct(u) {
-  const zh = u.lang === 'zh', hand = h('div', {});
-  const list = zh ? [...new Set(u.words.flatMap((w) => [...w.t].filter(C.isHan)))] : u.words.map((w) => w.t).filter((t) => t.length <= 13);
+  const zh = cjk(u.lang), hand = h('div', {});
+  const list = zh ? [...new Set(u.words.flatMap((w) => [...C.clean(w.t, u.lang)].filter((c) => C.isHan(c) || (u.lang === 'ja' && /[\u3041-\u30fa]/.test(c)))))] : u.words.map((w) => C.stem(w.t, u.lang)).filter((t) => t.length <= 13);
   const hit = new Set();
-  const open = (t, k) => { say(t, u.lang); hand.replaceChildren((zh ? hanziPad : tracePad)(t, () => { k.classList.add('did'); if (!hit.has(t)) { hit.add(t); addXp(2); } })); hand.scrollIntoView({ block: 'nearest' }); };
+  const open = (t, k) => { say(t, u.lang); hand.replaceChildren((zh ? hanziPad : tracePad)(t, () => { k.classList.add('did'); if (!hit.has(t)) { hit.add(t); addXp(2); } }, u.lang)); hand.scrollIntoView({ block: 'nearest' }); };
   const keys = list.map((t) => h('button', { type: 'button', class: `key ${zh ? 'han' : ''}`, lang: langTag(u.lang), onclick: (e) => open(t, e.currentTarget) }, h('b', {}, t)));
   const key = `songsiang.draft.${u.id}`;
-  const ta = h('textarea', { rows: 6, lang: langTag(u.lang), 'aria-label': 'เรื่องของคุณ', placeholder: zh ? '用中文写…' : 'Write here…', oninput: () => write(key, ta.value) });
+  const ta = h('textarea', { rows: 6, lang: langTag(u.lang), 'aria-label': 'เรื่องของคุณ', placeholder: LANG[u.lang].write, oninput: () => write(key, ta.value) });
   ta.value = read(key, '');
   const out = h('div', { class: 'note', hidden: true, 'aria-live': 'polite' });
   const ask = btn('ให้ Claude ช่วยดู', async () => {
@@ -466,7 +495,7 @@ function writeAct(u) {
     ask.disabled = false;
   });
   return pager([
-    () => [h('h2', {}, zh ? 'เขียนตามลำดับเส้น' : 'คัดคำสวยๆ'), h('p', { class: 'muted' }, 'เลือกมาสักสองสามตัว แล้วใช้นิ้วเขียนตามได้เลย'), h('div', { class: 'grid' }, keys), hand],
+    () => [h('h2', {}, zh ? 'เขียนตามลำดับเส้น' : 'คัดคำสวยๆ'), h('p', { class: 'muted' }, 'เลือกมาสักสองสามตัว แล้วใช้นิ้วเขียนตามได้เลย'), h('div', { class: `grid ${zh ? '' : 'wide'}` }, keys), hand],
     () => [h('h2', {}, 'เล่าเรื่องของคุณบ้าง'), h('p', {}, u.prompt), h('p', { class: 'muted' }, 'ผิดได้เต็มที่ ไม่มีใครว่า'), ta,
       set.apiKey ? h('div', { class: 'row' }, ask) : h('p', { class: 'muted' }, 'ถ้าอยากให้ Claude ช่วยดู ใส่คีย์ได้ที่หน้า', link('me/ai', '', 'ของฉัน')), out],
   ], 'เขียนเสร็จแล้ว!', () => { if (!hit.size && !ta.value.trim()) return toast('ลองคัดสักคำ หรือแต่งสักประโยคก่อนนะ'); complete(u, 'write'); });
@@ -478,18 +507,18 @@ function quizQuestion(q, u, answer) {
   const finishQ = (ok) => { if (q.w) { grade(`${u.id}|${q.w.t}`, ok); } answer(ok, q.type === 'order' || q.type === 'cloze' ? target(q.s.t, lang, 'huge') : target(q.w.t, lang, 'huge'), h('p', {}, (q.s ?? q.w).th)); };
   if (q.type === 'order') {
     const line = h('div', { class: 'slot', 'aria-label': 'คำตอบ', lang: langTag(lang) }), pool = h('div', { class: 'pool', lang: langTag(lang) });
-    const check = btn('ดูคำตอบ', () => { check.disabled = true; [...line.children, ...pool.children].forEach((b) => { b.disabled = true; }); finishQ([...line.children].map((b) => b.textContent).join(' ') === q.answer); }, 'main', { disabled: true });
-    q.tiles.forEach((t) => { const b = h('button', { type: 'button', class: 'tile', onclick: () => { (b.parentNode === pool ? line : pool).append(b); check.disabled = pool.children.length > 0; } }, t); pool.append(b); });
+    const check = btn('ดูคำตอบ', () => { check.disabled = true; [...line.children, ...pool.children].forEach((b) => { b.disabled = true; }); finishQ([...line.children].map((b) => b.dataset.v).join(' ') === q.answer); }, 'main', { disabled: true });
+    q.tiles.forEach((t) => { const b = h('button', { type: 'button', class: 'tile', 'data-v': t, onclick: () => { (b.parentNode === pool ? line : pool).append(b); check.disabled = pool.children.length > 0; } }, glyphs(t, lang)); pool.append(b); });
     return [h('p', { class: 'prompt' }, 'ช่วยเรียงคำให้ได้ความหมายนี้หน่อย'), h('p', { class: 'big-th' }, q.s.th), line, pool, check];
   }
   const opts = h('div', { class: 'choices' });
-  q.choices.forEach((c) => { const b = h('button', { type: 'button', class: 'choice', lang: q.type === 'mean' ? 'th' : langTag(lang), onclick: () => { [...opts.children].forEach((x) => { x.disabled = true; if (x.textContent === q.answer) x.classList.add('right'); }); if (c !== q.answer) b.classList.add('wrong'); finishQ(c === q.answer); } }, c); opts.append(b); });
+  q.choices.forEach((c) => { const b = h('button', { type: 'button', class: 'choice', 'data-v': c, lang: q.type === 'mean' ? 'th' : langTag(lang), onclick: () => { [...opts.children].forEach((x) => { x.disabled = true; if (x.dataset.v === q.answer) x.classList.add('right'); }); if (c !== q.answer) b.classList.add('wrong'); finishQ(c === q.answer); } }, q.type === 'mean' ? c : glyphs(c, lang)); opts.append(b); });
   if (q.type === 'listen') setTimeout(() => opts.isConnected && say(q.w.t, lang), 250);
   const head = {
     mean: () => [h('p', { class: 'prompt' }, 'คำนี้แปลว่าอะไรนะ'), target(q.w.t, lang, 'huge')],
     pick: () => [h('p', { class: 'prompt' }, 'คำไหนแปลว่า'), h('p', { class: 'big-th' }, q.w.th)],
     listen: () => [h('p', { class: 'prompt' }, 'ฟังดูนะ ได้ยินคำไหน'), h('div', { class: 'row' }, hearBtn(q.w.t, lang), slowBtn(q.w.t, lang))],
-    cloze: () => [h('p', { class: 'prompt' }, q.s.th), h('p', { class: 'target huge', lang: langTag(lang) }, C.clean(q.before, lang), ' ', h('span', { class: 'gap' }, '\u00a0'), C.clean(q.after, lang))],
+    cloze: () => [h('p', { class: 'prompt' }, q.s.th), h('p', { class: 'target huge', lang: langTag(lang) }, glyphs(q.before, lang), ' ', h('span', { class: 'gap' }, '\u00a0'), glyphs(q.after, lang))],
   }[q.type]();
   return [head, opts];
 }
@@ -523,7 +552,7 @@ function roleAct(u) {
       const typed = h('div', {});
       turn.replaceChildren(h('p', { class: 'prompt' }, 'ตาคุณแล้ว ตอบด้วยคำของตัวเองก็ได้ หรือลองพูดว่า'), h('p', { class: 'big-th' }, s.th), hint,
         h('div', { class: 'row' }, btn('ขอดูบทหน่อย', () => { hint.hidden = !hint.hidden; }, 'small'), hearBtn(s.t, u.lang)), h('div', {}, micCheck(s.t, u.lang, ok, 'ตรงกับบท ')),
-        h('form', { class: 'row', onsubmit: (e) => { e.preventDefault(); if (!inp.value.trim()) return; const pin = u.lang === 'zh' && ![...inp.value].some(C.isHan); if (pin) { const good = C.checkTyped(s.t, inp.value, 'zh').ok; typed.textContent = good ? 'ใช่เลย!' : 'ยังไม่ตรงนะ กดขอดูบทได้'; ok(good ? 100 : 30); } else { const r = C.compareSpeech(s.t, inp.value, u.lang); typed.replaceChildren(marked(r.words, u.lang)); ok(r.score, inp.value.trim()); } } }, inp, h('button', { class: 'btn small' }, 'ส่ง')), typed, cont);
+        h('form', { class: 'row', onsubmit: (e) => { e.preventDefault(); if (!inp.value.trim()) return; const pin = cjk(u.lang) && !/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u.test(inp.value); if (pin) { const good = C.checkTyped(s.t, inp.value, u.lang).ok; typed.textContent = good ? 'ใช่เลย!' : 'ยังไม่ตรงนะ กดขอดูบทได้'; ok(good ? 100 : 30); } else { const r = C.compareSpeech(s.t, inp.value, u.lang); typed.replaceChildren(marked(r.words, u.lang)); ok(r.score, inp.value.trim()); } } }, inp, h('button', { class: 'btn small' }, 'ส่ง')), typed, cont);
       turn.scrollIntoView({ block: 'nearest' });
     };
     next();
@@ -570,10 +599,10 @@ function talkPage(mode, unitId) {
   return [h('h1', {}, 'คุยกัน'),
     guide('hi', h('p', { class: 'hello' }, 'อยากคุยเรื่องอะไรดี'), 'คุยกับ Claude ได้ทุกเรื่อง เขาตอบเป็นเสียง ถามกลับ แล้วก็ช่วยแก้ประโยคให้ด้วย',
       set.apiKey ? btn('เริ่มคุยเลย', () => go('/talk/free'), 'main') : [h('p', { class: 'muted' }, 'ต้องใส่คีย์ Claude API ของคุณเองก่อน มีค่าใช้จ่ายตามที่ใช้นะ'), btn('ไปใส่คีย์', () => go('/me/ai'), 'main')]),
-    h('h2', {}, 'ซ้อมคุยตามบท'), h('p', { class: 'muted' }, 'อันนี้ฟรี ไม่ต้องใส่คีย์ เลือกบทที่อยากซ้อมได้เลย'), h('div', { class: 'rows' }, COURSE[lang].map((u) => link(`unit/${encodeURIComponent(u.id)}/talk`, 'unit-row', h('span', { class: 'u-title' }, `${chapter(u)} ${u.title}`, h('span', { class: 'u-head', lang: langTag(lang) }, u.dlg[0].t)), h('span', { class: 'muted' }, prog.done[u.id]?.talk != null ? `${prog.done[u.id].talk}%` : u.level))))];
+    h('h2', {}, 'ซ้อมคุยตามบท'), h('p', { class: 'muted' }, 'อันนี้ฟรี ไม่ต้องใส่คีย์ เลือกบทที่อยากซ้อมได้เลย'), h('div', { class: 'rows' }, COURSE[lang].map((u) => link(`unit/${encodeURIComponent(u.id)}/talk`, 'unit-row', h('span', { class: 'u-title' }, `${chapter(u)} ${u.title}`, h('span', { class: 'u-head', lang: langTag(lang) }, C.clean(u.dlg[0].t, lang))), h('span', { class: 'muted' }, prog.done[u.id]?.talk != null ? `${prog.done[u.id].talk}%` : u.level))))];
 }
 function freeTalk(lang, unit) {
-  const scenes = unit?.lang === lang ? [[`${chapter(unit)} ${unit.title}`, `A casual conversation about "${unit.head}" (${unit.title}). It can start like this: ${unit.dlg.map((d) => d.t).join(' / ')} Don't follow that script; react to what the learner really says.`], ...SCENES] : SCENES;
+  const scenes = unit?.lang === lang ? [[`${chapter(unit)} ${unit.title}`, `A casual conversation about "${unit.head}" (${unit.title}). It can start like this: ${unit.dlg.map((d) => C.clean(d.t, lang)).join(' / ')} Don't follow that script; react to what the learner really says.`], ...SCENES] : SCENES;
   const scene = h('select', { id: 'scene' }, scenes.map(([n], i) => h('option', { value: String(i) }, n)));
   const level = h('select', { id: 'level' }, LEVELS[lang].map((l) => h('option', { selected: l === unit?.level }, l)));
   const box = h('div', {});
@@ -583,7 +612,7 @@ function freeTalk(lang, unit) {
     let busy = false, hands = false, alive = true;
     cleanup.push(() => { alive = false; });
     const log = h('ol', { class: 'chat' }), status = h('p', { class: 'muted', 'aria-live': 'polite' });
-    const inp = h('input', { type: 'text', lang: langTag(lang), autocomplete: 'off', 'aria-label': 'พิมพ์ข้อความ', placeholder: lang === 'zh' ? '说点什么…' : 'Say something…' });
+    const inp = h('input', { type: 'text', lang: langTag(lang), autocomplete: 'off', 'aria-label': 'พิมพ์ข้อความ', placeholder: LANG[lang].chat });
     const send = async (text, first) => {
       if (busy || !text.trim()) return;
       busy = true; inp.value = '';
@@ -592,7 +621,7 @@ function freeTalk(lang, unit) {
       const li = h('li', { class: 'them' }, '…'); log.append(li); li.scrollIntoView({ block: 'end' });
       status.textContent = 'ขอคิดแป๊บนะ…';
       try {
-        const r = await AI.chat({ key: set.apiKey, model: set.model, system, messages, onText: (t) => { li.textContent = C.splitReply(t).say || '…'; } });
+        const r = await AI.chat({ key: set.apiKey, model: set.model, system, messages, onText: (t) => { li.textContent = C.clean(C.splitReply(t).say, lang) || '…'; } });
         messages.push({ role: 'assistant', content: r.content });
         if (!alive) return;
         const p = C.splitReply(r.text);
@@ -614,7 +643,7 @@ function freeTalk(lang, unit) {
     const paint = () => { handsBtn.textContent = hands ? 'พอก่อน ขอกดเอง' : 'คุยยาวๆ ไม่ต้องกดปุ่ม'; handsBtn.setAttribute('aria-pressed', String(hands)); };
     paint();
     box.replaceChildren(log, status, h('form', { class: 'row composer', onsubmit: (e) => { e.preventDefault(); send(inp.value); } }, S.canListen() ? btn('พูด', () => !busy && hear(), 'mic') : null, inp, h('button', { class: 'btn' }, 'ส่ง')), S.canListen() ? h('div', { class: 'row' }, handsBtn, btn('เริ่มใหม่', render, 'small quiet')) : h('p', { class: 'muted' }, 'เบราว์เซอร์นี้ยังฟังเสียงไม่ได้ พิมพ์คุยกันไปก่อน หรือลองเปิดด้วย Chrome นะ'));
-    send(lang === 'zh' ? '（开始吧，你先说。）' : '(Start the scene. You speak first.)', true);
+    send(LANG[lang].begin, true);
   };
   box.append(h('div', { class: 'fields' }, h('label', { for: 'scene' }, 'คุยเรื่อง'), scene, h('label', { for: 'level' }, 'ระดับ'), level), btn('เริ่มคุยเลย', begin, 'main'));
   return [link('talk', 'back', 'กลับหน้าคุยกัน'), h('h1', {}, 'คุยกับ Claude'), box];
@@ -623,26 +652,26 @@ function freeTalk(lang, unit) {
 // ---------- สำเนียง ----------
 const tile = (hash, title, note) => link(hash, 'tile-link', h('b', {}, title), h('small', {}, note));
 function accentPage(sec) {
-  const lang = set.lang, zh = lang === 'zh', list = zh ? X.ZH_ACCENTS : X.EN_ACCENTS, cur = set.accent[lang];
+  const lang = set.lang, my = LANG[lang], list = my.accents, cur = set.accent[lang];
   const parts = {
     voice: ['เลือกสำเนียงที่ชอบ', `ตอนนี้ใช้${list.find(([c]) => c === cur)[1]}`, voicePart],
-    ...(zh && { tones: ['ฝึกวรรณยุกต์', 'เห็นเสียงตัวเองเป็นเส้น ขึ้นลงตรงไหนรู้เลย', () => toneLab()] }),
-    pairs: ['เสียงที่คนไทยมักสับสน', 'ฟังให้ออก แล้วพูดให้ต่าง', () => [h('p', { class: 'muted' }, 'เลือกมาสักคู่ แล้วลองเล่นเกมทายเสียงดู'), (zh ? X.ZH_PAIRS : X.EN_PAIRS).map((p) => pairDrill(p, lang))]],
-    rhythm: ['จังหวะและเสียงเชื่อม', 'ความลับที่ทำให้พูดลื่นเหมือนเจ้าของภาษา', () => [h('p', { class: 'muted' }, 'ฟัง แล้วอัดเสียงตัวเอง เราจะเปิดเทียบกันให้ฟัง'), h('ul', { class: 'sents' }, (zh ? X.RHYTHM_ZH : X.RHYTHM_EN).map(([t, n]) => h('li', {}, target(t, lang), h('p', {}, n), recordCompare(t, lang))))]],
-    compare: ['คำเดียวกัน คนละสำเนียง', 'ฟังเล่นๆ ว่าแต่ละที่พูดต่างกันแค่ไหน', () => h('ul', { class: 'sents' }, (zh ? X.ZH_COMPARE : X.EN_COMPARE).map(([t, n]) => h('li', {}, h('b', { class: 'target', lang: langTag(lang) }, t), h('p', {}, n), h('div', { class: 'row' }, list.map(([c, name]) => btn(name, () => { if (!S.hasVoice(c)) toast(`เครื่องนี้ยังไม่มีเสียง${name} เลยขอใช้เสียงใกล้เคียงแทนนะ`); say(t, lang, 0.8, c); }, 'small'))))))],
+    ...(lang === 'zh' && { tones: ['ฝึกวรรณยุกต์', 'เห็นเสียงตัวเองเป็นเส้น ขึ้นลงตรงไหนรู้เลย', () => toneLab()] }),
+    pairs: ['เสียงที่คนไทยมักสับสน', 'ฟังให้ออก แล้วพูดให้ต่าง', () => [h('p', { class: 'muted' }, 'เลือกมาสักคู่ แล้วลองเล่นเกมทายเสียงดู'), my.pairs.map((p) => pairDrill(p, lang))]],
+    rhythm: ['จังหวะและเสียงเชื่อม', 'ความลับที่ทำให้พูดลื่นเหมือนเจ้าของภาษา', () => [h('p', { class: 'muted' }, 'ฟัง แล้วอัดเสียงตัวเอง เราจะเปิดเทียบกันให้ฟัง'), h('ul', { class: 'sents' }, my.rhythm.map(([t, n]) => h('li', {}, target(t, lang), h('p', {}, n), recordCompare(t, lang))))]],
+    ...(my.compare && { compare: ['คำเดียวกัน คนละสำเนียง', 'ฟังเล่นๆ ว่าแต่ละที่พูดต่างกันแค่ไหน', () => h('ul', { class: 'sents' }, my.compare.map(([t, n]) => h('li', {}, h('b', { class: 'target', lang: langTag(lang) }, t), h('p', {}, n), h('div', { class: 'row' }, list.map(([c, name]) => btn(name, () => { if (!S.hasVoice(c)) toast(`เครื่องนี้ยังไม่มีเสียง${name} เลยขอใช้เสียงใกล้เคียงแทนนะ`); say(t, lang, 0.8, c); }, 'small'))))))] }),
   };
   const p = parts[sec];
   if (p) return [link('accent', 'back', 'กลับหน้าสำเนียง'), h('h1', {}, p[0]), p[2]()];
   return [h('h1', {}, 'สำเนียง'), guide('hi', 'อยากพูดให้เหมือนเจ้าของภาษาใช่ไหม เลือกฝึกทีละเรื่องนะ ไม่ต้องทำครบในวันเดียว'), h('div', { class: 'tiles' }, Object.entries(parts).map(([k, [t, n]]) => tile(`accent/${k}`, t, n)))];
 }
 function voicePart() {
-  const lang = set.lang, zh = lang === 'zh', list = zh ? X.ZH_ACCENTS : X.EN_ACCENTS, cur = set.accent[lang], voices = S.voicesFor(cur);
+  const lang = set.lang, my = LANG[lang], list = my.accents, cur = set.accent[lang], voices = S.voicesFor(cur);
   return [
     h('p', {}, 'เลือกไว้หนึ่งสำเนียงแล้วเลียนแบบให้สุดเลย ทุกเสียงในแอปจะเปลี่ยนตามที่คุณเลือก'),
-    h('div', { class: 'row', role: 'group', 'aria-label': 'เลือกสำเนียง' }, list.map(([c, n]) => btn(n, () => { set.accent[lang] = c; saveSet(); render(); setTimeout(() => say(zh ? '你好，很高兴认识你。' : 'Nice to meet you. How was your day?', lang), 100); }, cur === c ? 'picked' : '', { 'aria-pressed': String(cur === c) }))),
+    h('div', { class: 'row', role: 'group', 'aria-label': 'เลือกสำเนียง' }, list.map(([c, n]) => btn(n, () => { set.accent[lang] = c; saveSet(); render(); setTimeout(() => say(my.hello, lang), 100); }, cur === c ? 'picked' : '', { 'aria-pressed': String(cur === c) }))),
     !S.hasVoice(cur) && h('p', { class: 'warn' }, S.hasLanguage(cur) ? 'เครื่องนี้ยังไม่มีเสียงสำเนียงนี้ เลยขอใช้เสียงใกล้เคียงไปก่อนนะ' : 'เครื่องนี้ยังไม่มีเสียงภาษานี้เลย', ' ถ้าใช้ Android เพิ่มได้ที่ ตั้งค่า > ระบบ > ภาษา > การอ่านออกเสียงข้อความ ส่วนบนคอมลองเปิดด้วย Edge ซึ่งมีเสียงธรรมชาติในตัว'),
-    voices.length > 1 && h('div', { class: 'fields' }, h('label', { for: 'voice' }, 'เสียงคนพูด'), h('select', { id: 'voice', onchange: (e) => { set.voice[cur] = e.target.value; saveSet(); say(zh ? '我的声音是这样的。' : 'This is how I sound.', lang); } }, voices.map((v) => h('option', { value: v.name, selected: v.name === set.voice[cur] }, v.name)))),
-    h('div', { class: 'fields' }, h('label', { for: 'rate' }, 'พูดช้าหรือเร็ว'), h('input', { id: 'rate', type: 'range', min: '0.5', max: '1.2', step: '0.1', value: String(set.rate), onchange: (e) => { set.rate = +e.target.value; saveSet(); say(zh ? '这个速度可以吗？' : 'Is this speed okay?', lang); } })),
+    voices.length > 1 && h('div', { class: 'fields' }, h('label', { for: 'voice' }, 'เสียงคนพูด'), h('select', { id: 'voice', onchange: (e) => { set.voice[cur] = e.target.value; saveSet(); say(my.voice, lang); } }, voices.map((v) => h('option', { value: v.name, selected: v.name === set.voice[cur] }, v.name)))),
+    h('div', { class: 'fields' }, h('label', { for: 'rate' }, 'พูดช้าหรือเร็ว'), h('input', { id: 'rate', type: 'range', min: '0.5', max: '1.2', step: '0.1', value: String(set.rate), onchange: (e) => { set.rate = +e.target.value; saveSet(); say(my.speed, lang); } })),
   ];
 }
 function pairDrill(p, lang) {
@@ -650,11 +679,11 @@ function pairDrill(p, lang) {
   const listenGame = () => {
     const pair = p.pairs[Math.floor(Math.random() * p.pairs.length)], ans = pair[Math.floor(Math.random() * 2)];
     const msg = h('p', { 'aria-live': 'polite' }, 'เมื่อกี้ได้ยินคำไหนนะ');
-    const cs = pair.map((w) => h('button', { type: 'button', class: 'choice', lang: langTag(lang), onclick: () => { cs.forEach((c, i) => { c.disabled = true; if (pair[i] === ans) c.classList.add('right'); }); msg.textContent = w === ans ? 'หูดีมาก ถูกแล้ว!' : `เกือบแล้ว เมื่อกี้คือ ${ans}`; if (w === ans) addXp(1); } }, lang === 'zh' ? `${w} ${C.pinyinOf(w)}` : w));
+    const cs = pair.map((w) => h('button', { type: 'button', class: 'choice', lang: langTag(lang), onclick: () => { cs.forEach((c, i) => { c.disabled = true; if (pair[i] === ans) c.classList.add('right'); }); msg.textContent = w === ans ? 'หูดีมาก ถูกแล้ว!' : `เกือบแล้ว เมื่อกี้คือ ${C.clean(ans, lang)}`; if (w === ans) addXp(1); } }, lang === 'zh' ? `${w} ${C.pinyinOf(w)}` : glyphs(w, lang)));
     body.replaceChildren(msg, h('div', { class: 'choices two' }, cs), h('div', { class: 'row' }, btn('ฟังอีกครั้ง', () => say(ans, lang, 0.8), 'small'), btn('ขอคู่ใหม่', listenGame, 'small'), btn('พอก่อน', table, 'small quiet')));
     say(ans, lang, 0.8);
   };
-  const table = () => body.replaceChildren(h('ul', { class: 'pairs' }, p.pairs.map((pr) => h('li', {}, pr.map((w) => target(w, lang, 'word'))))), h('div', { class: 'row' }, btn('เล่นเกมทายเสียง', listenGame, 'small')), recordCompare(p.pairs[0].join(lang === 'en' ? ', ' : '，'), lang));
+  const table = () => body.replaceChildren(h('ul', { class: 'pairs' }, p.pairs.map((pr) => h('li', {}, pr.map((w) => target(w, lang, 'word'))))), h('div', { class: 'row' }, btn('เล่นเกมทายเสียง', listenGame, 'small')), recordCompare(p.pairs[0].join(cjk(lang) ? '、' : ', '), lang));
   table();
   return h('details', { class: 'drill' }, h('summary', {}, p.name), h('p', {}, p.how), body);
 }
@@ -708,12 +737,12 @@ function mePage(sec) {
   const panel = (key, title, note, ...kids) => { const d = h('details', { class: 'panel', open: sec === key }, h('summary', {}, h('b', {}, title), h('small', {}, note)), h('div', { class: 'panel-in' }, kids)); if (sec === key) setTimeout(() => d.isConnected && d.scrollIntoView({ block: 'start' })); return d; };
   const installed = matchMedia('(display-mode: standalone)').matches;
   return [h('h1', {}, 'ของฉัน'),
-    guide(streak ? 'happy' : 'hi', streak ? (streak > 1 ? `คุณเรียนมา ${streak} วันติดแล้วนะ!` : 'เริ่มต้นได้ดีเลย พรุ่งนี้แวะมาอีกนะ') : 'เริ่มเรียนวันนี้ แล้วมาดูกราฟค่อยๆ สูงขึ้นด้วยกัน', `จำได้แม่นแล้ว อังกฤษ ${known('en')} คำ จีน ${known('zh')} คำ`),
+    guide(streak ? 'happy' : 'hi', streak ? (streak > 1 ? `คุณเรียนมา ${streak} วันติดแล้วนะ!` : 'เริ่มต้นได้ดีเลย พรุ่งนี้แวะมาอีกนะ') : 'เริ่มเรียนวันนี้ แล้วมาดูกราฟค่อยๆ สูงขึ้นด้วยกัน', `จำได้แม่นแล้ว ${Object.entries(LANG).map(([l, x]) => [x.name, known(l)]).filter(([, n], i) => n || i === Object.keys(LANG).indexOf(set.lang)).map(([n, k]) => `${n} ${k} คำ`).join(' ')}`),
     h('div', { class: 'bars', role: 'img', 'aria-label': `แต้ม 14 วันล่าสุด รวม ${days.reduce((a, d) => a + d[1], 0)}` }, days.map(([d, x]) => h('div', { title: `${d.toLocaleDateString('th-TH')}: ${x} แต้ม` }, h('i', { style: `height:${(100 * x) / top}%` }), h('small', {}, String(d.getDate()))))),
     h('h2', {}, 'ตั้งค่า'),
-    panel('look', 'หน้าตาแอป', 'สว่าง มืด และพินอิน',
+    panel('look', 'หน้าตาแอป', 'สว่าง มืด และคำอ่าน',
       field('โหมดสี', h('select', { id: 'theme', onchange: (e) => { set.theme = e.target.value; saveSet(); applyTheme(); } }, [['auto', 'ตามเครื่อง'], ['light', 'สว่าง'], ['dark', 'มืด']].map(([v, n]) => h('option', { value: v, selected: v === (set.theme ?? 'auto') }, n)))),
-      h('label', { class: 'check' }, h('input', { type: 'checkbox', checked: set.pinyin, onchange: (e) => { set.pinyin = e.target.checked; saveSet(); } }), 'โชว์พินอินเหนือตัวจีน')),
+      h('label', { class: 'check' }, h('input', { type: 'checkbox', checked: set.pinyin, onchange: (e) => { set.pinyin = e.target.checked; saveSet(); } }), 'โชว์คำอ่านเหนือตัวจีนและคันจิ')),
     panel('app', 'ลงแอปไว้ในเครื่อง', installed ? 'ลงไว้แล้ว' : 'เปิดง่ายเหมือนแอปทั่วไป', installEvent ? btn('ติดตั้งแอป', async () => { installEvent.prompt(); await installEvent.userChoice; installEvent = null; render(); }, 'main')
       : h('p', {}, installed ? 'คุณกำลังใช้แบบแอปอยู่แล้ว' : 'บน Android ให้เปิดหน้านี้ด้วย Chrome แตะเมนูสามจุด แล้วเลือก "ติดตั้งแอป" หรือ "เพิ่มลงในหน้าจอหลัก"')),
     panel('sync', 'เรียนต่อได้ทุกเครื่องด้วย Gmail', Sync.connected() ? 'เชื่อมต่อแล้ว' : 'ยังไม่ได้เชื่อมต่อ', h('p', {}, 'เราเก็บความคืบหน้าไว้ใน Google Drive ของคุณเอง และมองไม่เห็นไฟล์อื่นของคุณเลย'), status, h('div', { class: 'row' }, login, Sync.connected() && btn('ออกจากระบบ', () => { Sync.disconnect(); render(); })),
