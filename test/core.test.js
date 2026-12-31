@@ -2,9 +2,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import * as c from '../src/core.js';
+import { CAN_DO } from '../src/content/cando.js';
 
 const load = (l) => c.parseCourse(readFileSync(new URL(`../src/content/${l}.txt`, import.meta.url), 'utf8'), l);
-const courses = { en: load('en'), zh: load('zh') };
+const courses = { en: load('en'), zh: load('zh'), ja: load('ja'), de: load('de') };
 
 for (const [lang, units] of Object.entries(courses)) test(`เนื้อหา ${lang} ครบ`, () => {
   assert.equal(units.length, 18);
@@ -12,14 +13,14 @@ for (const [lang, units] of Object.entries(courses)) test(`เนื้อหา
   for (const u of units) {
     assert.deepEqual([u.words.length, u.sents.length, u.dlg.length], [10, 6, 6], u.id);
     for (const x of [...u.words, ...u.sents, ...u.dlg]) assert.ok(x.t && /[ก-๙]/.test(x.th), `${u.id} ${x.t}`);
-    if (lang === 'en') for (const w of u.words) assert.ok(w.ipa, w.t);
+    if (lang === 'en' || lang === 'de') for (const w of u.words) assert.ok(w.ipa, w.t);
     assert.ok(u.grammar && u.accent && u.prompt);
     assert.equal(new Set(u.words.map((w) => w.th)).size, 10, `คำแปลซ้ำ ${u.id}`);
   }
 });
 
 test('ควิซทุกบทมีคำตอบอยู่ในตัวเลือก', () => {
-  for (const u of [...courses.en, ...courses.zh]) {
+  for (const u of Object.values(courses).flat()) {
     const q = c.makeQuiz(u);
     assert.ok(q.length >= 10, u.id);
     for (const x of q) {
@@ -81,4 +82,40 @@ test('จับระดับเสียงและเดาวรรณย�
     assert.equal(c.guessTone(c.contour(hz)), +tone);
   }
   assert.equal(c.contour([0, 0, 200]), null);
+});
+
+test('ทุกบทบอกได้ว่าเรียนจบแล้วทำอะไรได้', () => {
+  assert.deepEqual(Object.keys(CAN_DO).sort(), Object.values(courses).flat().map((u) => u.id).sort());
+});
+
+test('ญี่ปุ่น: คันจิมีคำอ่านครบทุกตัว', () => {
+  for (const u of courses.ja) for (const x of [...u.words, ...u.sents, ...u.dlg]) {
+    for (const p of c.jaParts(x.t)) assert.ok(!c.isHan(p.c) || p.p, `${u.id} ${x.t}`);
+    assert.ok(!/[\[\]]/.test(c.clean(x.t, 'ja')), x.t);
+  }
+});
+
+test('ญี่ปุ่น: ตรวจพูดและพิมพ์', () => {
+  const s = '私[わたし] は 学生[がくせい] です 。';
+  for (const ok of ['私は学生です', 'わたしは学生です。', 'わたしはがくせいです']) { assert.equal(c.compareSpeech(s, ok, 'ja').score, 100, ok); assert.ok(c.checkTyped(s, ok, 'ja').ok, ok); }
+  for (const ok of ['watashi wa gakusei desu', 'watasi ha gakusei desu', 'Watashiwa gakusei desu.']) assert.ok(c.checkTyped(s, ok, 'ja').ok, ok);
+  for (const no of ['', 'watashi wa sensei desu', '私は先生です']) assert.ok(!c.checkTyped(s, no, 'ja').ok, no);
+  assert.ok(c.compareSpeech(s, '私は先生です', 'ja').score < 90);
+  assert.equal(c.compareSpeech('毎日[まいにち] 七時[しちじ] に 起[お]きます 。', '毎日7時に起きます', 'ja').score, 100);
+  assert.equal(c.compareSpeech('水[みず] を 二[ふた]つ ください 。', '水を二つ下さい', 'ja').score, 100);
+  assert.equal(c.romajiOf('ちょっと 待[ま]って ください 。'), 'chotto matte kudasai');
+  assert.equal(c.romajiOf('こんにちは'), 'konnichiwa'); assert.equal(c.romajiOf('母[はは]'), 'haha');
+  assert.ok(c.checkTyped('こんにちは', 'konnichiwa', 'ja').ok); assert.ok(c.checkTyped('切符[きっぷ]', 'kippu', 'ja').ok); assert.ok(!c.checkTyped('切符[きっぷ]', 'kipu', 'ja').ok);
+  const long = c.checkTyped('昨日[きのう]', 'kino', 'ja'); assert.ok(long.ok && long.note);
+  for (const lang of ['ja', 'de']) for (const u of courses[lang]) for (const x of [...u.words, ...u.sents, ...u.dlg]) { assert.equal(c.compareSpeech(x.t, c.clean(x.t, lang), lang).score, 100, x.t); assert.ok(c.checkTyped(x.t, c.clean(x.t, lang), lang).ok, x.t); }
+  for (const u of courses.ja) for (const x of [...u.words, ...u.sents]) if (!/ABC/.test(x.t)) assert.ok(c.checkTyped(x.t, c.romajiOf(x.t), 'ja').ok, x.t);
+});
+
+test('เยอรมัน: ตรวจพูดและพิมพ์', () => {
+  assert.equal(c.compareSpeech('Ich stehe um sieben Uhr auf.', 'ich stehe um 7:00 Uhr auf', 'de').score, 100);
+  assert.equal(c.compareSpeech('Um halb sieben.', 'um halb 7', 'de').score, 100);
+  for (const ok of ['Ich möchte schließen', 'ich moechte schliessen']) assert.ok(c.checkTyped('Ich möchte schließen.', ok, 'de').ok, ok);
+  const u = c.checkTyped('Das ist schön.', 'Das ist schon', 'de'); assert.ok(!u.ok && u.note);
+  const n = c.checkTyped('Mein Name ist Nida.', 'mein name ist nida', 'de'); assert.ok(n.ok && n.note);
+  assert.equal(c.stem('der Name', 'de'), 'Name');
 });

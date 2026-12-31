@@ -10,7 +10,10 @@ customPinyin({
   心里: 'xīn li', 这儿: 'zhè r', 哪儿: 'nǎ r', 一点儿: 'yì diǎn r', 有点儿: 'yǒu diǎn r', 留点儿: 'liú diǎn r', 差点儿: 'chà diǎn r', 一会儿: 'yí huì r',
 });
 export const pinyinOf = (t) => pinyin(t, { nonZh: 'removed' });
-export const rubyOf = (t) => pinyin(t, { type: 'all' }).map((x) => ({ c: x.origin, p: x.isZh ? x.pinyin : '' }));
+/** แยกข้อความญี่ปุ่นเป็นชิ้น คันจิกำกับคำอ่านแบบ 学生[がくせい] ส่วนคานะแยกทีละตัว */
+export const jaParts = (t) => [...t.matchAll(/([\p{Script=Han}々]+)\[([^\]]+)\]|([\s\S])/gu)].map((m) => (m[1] ? { c: m[1], p: m[2] } : { c: m[3], p: '' }));
+export const rubyOf = (t, lang = 'zh') => (lang === 'ja' ? jaParts(t.replace(/\s+/g, '')) : zhRuby(t));
+const zhRuby = (t) => pinyin(t, { type: 'all' }).map((x) => ({ c: x.origin, p: x.isZh ? x.pinyin : '' }));
 
 export const ACTS = ['words', 'read', 'speak', 'type', 'write', 'quiz', 'talk'];
 const HAN = /\p{Script=Han}/u;
@@ -26,7 +29,7 @@ export function parseCourse(text, lang) {
     if (kind === '#') {
       u = { id: `${lang}:${f[2]}`, lang, level: f[0], title: f[1], head: f[2], words: [], sents: [], dlg: [], grammar: '', accent: '', prompt: '' };
       units.push(u);
-    } else if (kind === 'w') u.words.push(lang === 'en' ? { t: f[0], ipa: f[1], th: f[2] } : { t: f[0], th: f[1] });
+    } else if (kind === 'w') u.words.push(lang === 'en' || lang === 'de' ? { t: f[0], ipa: f[1], th: f[2] } : { t: f[0], th: f[1] });
     else if (kind === 's') u.sents.push({ t: f[0], th: f[1] });
     else if (kind === 'd') u.dlg.push({ t: f[0], th: f[1] });
     else if (kind === 'g') u.grammar = line.slice(2);
@@ -38,7 +41,10 @@ export function parseCourse(text, lang) {
 }
 
 export const isHan = (c) => HAN.test(c);
-export const clean = (t, lang) => (lang === 'zh' ? t.replace(/\s+/g, '') : t);
+/** ข้อความสำหรับแสดงและอ่านออกเสียง: ตัดช่องว่างระหว่างคำและคำอ่านในวงเล็บ */
+export const clean = (t, lang) => (lang === 'zh' ? t.replace(/\s+/g, '') : lang === 'ja' ? t.replace(/([\p{Script=Han}々])\[[^\]]*\]/gu, '$1').replace(/\s+/g, '') : t);
+/** คำแกน ไม่รวมคำนำหน้านามเยอรมัน ใช้หาประโยคตัวอย่างและคัดลายมือ */
+export const stem = (t, lang) => (lang === 'de' ? t.replace(/^(der|die|das|sich|eine) /, '') : clean(t, lang));
 
 // ---------- ตัวเลขที่ระบบฟังเสียงมักคืนมาเป็นเลขอารบิก ----------
 const ONES = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split(' ');
@@ -47,7 +53,15 @@ const enNum = (n) => (n < 20 ? ONES[n] : TENS[Math.floor(n / 10)] + (n % 10 ? ' 
 const Z = '零一二三四五六七八九';
 const zhNum = (n) => (n < 10 ? Z[n] : (n >= 20 ? Z[Math.floor(n / 10)] : '') + '十' + (n % 10 ? Z[n % 10] : ''));
 
+const DE = 'null eins zwei drei vier fünf sechs sieben acht neun zehn elf zwölf dreizehn vierzehn fünfzehn sechzehn siebzehn achtzehn neunzehn'.split(' ');
+const DE10 = '. . zwanzig dreißig vierzig fünfzig sechzig siebzig achtzig neunzig'.split(' ');
+const deNum = (n) => (n < 20 ? DE[n] : (n % 10 ? (n % 10 === 1 ? 'ein' : DE[n % 10]) + 'und' : '') + DE10[Math.floor(n / 10)]);
+
 export function tokens(text, lang) {
+  if (lang === 'de') return text.toLowerCase().normalize('NFC')
+    .replace(/(\d{1,2}):(\d{2})(\s*uhr)?/g, (_, a, b) => `${deNum(+a)} uhr${+b ? ' ' + deNum(+b) : ''}`)
+    .replace(/%/g, ' prozent').replace(/\d{1,2}(?!\d)/g, (n) => deNum(+n))
+    .replace(/-/g, ' ').replace(/ß/g, 'ss').replace(/[^a-z0-9äöü ]+/g, ' ').split(/\s+/).filter(Boolean);
   if (lang === 'zh') {
     const t = text.replace(/(\d{1,2}):(\d{2})/g, (_, a, b) => zhNum(+a) + '点' + (b === '30' ? '半' : +b ? zhNum(+b) + '分' : ''))
       .replace(/\d{1,2}(?!\d)/g, (n) => zhNum(+n));
@@ -64,6 +78,7 @@ const zhKeys = (toks) => (toks.length ? pinyin(toks.join(''), { type: 'array', t
 
 /** เทียบสิ่งที่ระบบได้ยินกับประโยคเป้าหมาย: บอกทีละคำว่าตรงไหม */
 export function compareSpeech(target, said, lang) {
+  if (lang === 'ja') return compareJa(target, said);
   const T = tokens(target, lang), S = tokens(said, lang);
   const same2 = (x) => (x === '两' ? '二' : x);
   const a = lang === 'zh' ? zhKeys(T.map(same2)) : T;
@@ -91,14 +106,101 @@ export const bestMatch = (target, alts, lang) =>
 const squash = (s) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
 const stripTone = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0304\u0301\u030c\u0300]/g, '').normalize('NFC').replace(/ü|u:/g, 'v');
 
+// ---------- ญี่ปุ่น ----------
+const hira = (s) => s.replace(/[ァ-ヶ]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 96));
+// คำที่ระบบฟังเสียงมักเขียนเป็นคันจิ แต่บทเรียนเขียนเป็นคานะ
+const KANA = { 下さい: 'ください', 美味しい: 'おいしい', 有難う: 'ありがとう', 有り難う: 'ありがとう', 宜しく: 'よろしく', 初めまして: 'はじめまして', 頂: 'いただ', 致し: 'いたし', 御座: 'ござ', 出来: 'でき', 何処: 'どこ', 此処: 'ここ', 良かった: 'よかった', 良い: 'いい', 凄い: 'すごい', 綺麗: 'きれい', 諦め: 'あきらめ', 皆: 'みんな', 囁: 'ささや', 所: 'ところ', 事: 'こと', 物: 'もの', 為: 'ため', 等: 'など' };
+const jaFlat = (s, words = true) => {
+  let t = s.normalize('NFKC').replace(/(\d{1,2}):(\d{2})/g, (_, a, b) => zhNum(+a) + '時' + (b === '30' ? '半' : +b ? zhNum(+b) + '分' : '')).replace(/\d{1,2}(?!\d)/g, (n) => zhNum(+n));
+  if (words) for (const [k, v] of Object.entries(KANA)) t = t.replaceAll(k, v);
+  return hira(t).replace(/[^\p{Script=Han}\p{Script=Hiragana}々ーa-zA-Z]/gu, '').toLowerCase();
+};
+/** เทียบทีละชิ้น คันจิแต่ละคำนับว่าตรงถ้าได้ยินเป็นตัวคันจิหรือเป็นคำอ่านก็ได้ */
+function compareJa(target, said) {
+  const segs = jaParts(target).map((x) => ({ t: x.c, forms: [jaFlat(x.c, false), jaFlat(x.p)].filter(Boolean) })).filter((x) => x.forms.length);
+  const run = (S) => {
+    const L = Array.from({ length: segs.length + 1 }, () => new Array(S.length + 1).fill(0));
+    const fit = (i, j) => segs[i].forms.find((f) => S.startsWith(f, j));
+    for (let i = segs.length - 1; i >= 0; i--) for (let j = S.length - 1; j >= 0; j--) {
+      const f = fit(i, j);
+      L[i][j] = Math.max(L[i + 1][j], L[i][j + 1], f ? segs[i].t.length + L[i + 1][j + f.length] : 0);
+    }
+    const words = segs.map((x) => ({ t: x.t, ok: false }));
+    let i = 0, j = 0, hit = 0, used = 0;
+    while (i < segs.length && j < S.length) {
+      const f = fit(i, j);
+      if (f && L[i][j] === segs[i].t.length + L[i + 1][j + f.length]) { words[i].ok = true; hit += segs[i].t.length; used += f.length; i++; j += f.length; }
+      else if (L[i][j] === L[i + 1][j]) i++;
+      else j++;
+    }
+    const size = Math.max(segs.reduce((a, x) => a + x.t.length, 0), hit + S.length - used);
+    return { words, score: size ? Math.round((100 * hit) / size) : 0 };
+  };
+  const a = run(jaFlat(said, false)), b = run(jaFlat(said));
+  return a.score >= b.score ? a : b;
+}
+const KANA_ROW = { あ: 'a i u e o', か: 'ka ki ku ke ko', さ: 'sa shi su se so', た: 'ta chi tsu te to', な: 'na ni nu ne no', は: 'ha hi fu he ho', ま: 'ma mi mu me mo', ら: 'ra ri ru re ro', が: 'ga gi gu ge go', ざ: 'za ji zu ze zo', だ: 'da ji zu de do', ば: 'ba bi bu be bo', ぱ: 'pa pi pu pe po' };
+const KANA_CHARS = { あ: 'あいうえお', か: 'かきくけこ', さ: 'さしすせそ', た: 'たちつてと', な: 'なにぬねの', は: 'はひふへほ', ま: 'まみむめも', ら: 'らりるれろ', が: 'がぎぐげご', ざ: 'ざじずぜぞ', だ: 'だぢづでど', ば: 'ばびぶべぼ', ぱ: 'ぱぴぷぺぽ' };
+const RO = { や: 'ya', ゆ: 'yu', よ: 'yo', わ: 'wa', を: 'o', ん: 'n', ゔ: 'vu' };
+for (const [k, v] of Object.entries(KANA_ROW)) v.split(' ').forEach((r, i) => { RO[KANA_CHARS[k][i]] = r; });
+const SMALL = { ゃ: 'ya', ゅ: 'yu', ょ: 'yo', ぁ: 'a', ぃ: 'i', ぅ: 'u', ぇ: 'e', ぉ: 'o' };
+function romaji(kana) {
+  let out = '', double = false;
+  for (const c of hira(kana)) {
+    if (c === 'っ') { double = true; continue; }
+    if (c === 'ー') { out += out.at(-1) ?? ''; continue; }
+    if (SMALL[c]) { const s = SMALL[c]; out = 'ゃゅょ'.includes(c) ? out.slice(0, -1) + (/(sh|ch|j)i$/.test(out) ? s.slice(1) : s) : out.slice(0, -1) + s; continue; }
+    const r = RO[c] ?? (/[a-z]/i.test(c) ? c.toLowerCase() : '');
+    out += (double && r ? (r.startsWith('ch') ? 't' : r[0]) : '') + r;
+    if (r) double = false;
+  }
+  return out;
+}
+const reading = (s) => jaParts(s).map((x) => x.p || x.c).join('');
+const PARTICLE = /^(は|では|には|とは|それでは|こんにちは|こんばんは|ては|じゃあは)$/;
+/** โรมาจิของข้อความที่เว้นวรรคคำไว้ คำช่วย は へ を เขียนตามเสียงจริง (wa e o) */
+export const romajiOf = (t, spoken = true) => t.split(/\s+/).map((w) => {
+  if (spoken && w === 'へ') return 'e';
+  const r = romaji(reading(w));
+  return spoken && PARTICLE.test(w) ? r.replace(/ha$/, 'wa') : w === 'を' && !spoken ? 'wo' : r;
+}).filter(Boolean).join(' ');
+// ยุบวิธีสะกดโรมาจิหลายแบบ (shi/si, tsu/tu, m/n) ให้เทียบกันได้
+const roKey = (s) => s.toLowerCase().normalize('NFD').replace(/[ōô]|o[\u0304\u0302]/g, 'ou').replace(/u[\u0304\u0302]/g, 'uu').replace(/([aei])[\u0304\u0302]/g, '$1$1').replace(/[^a-z]/g, '')
+  .replace(/cch/g, 'tch').replace(/m(?=[bmp])/g, 'n').replace(/shi/g, 'si').replace(/sh/g, 'sy').replace(/chi/g, 'ti').replace(/ch/g, 'ty').replace(/tsu/g, 'tu').replace(/ji/g, 'zi').replace(/jy?/g, 'zy').replace(/fu/g, 'hu');
+const short = (s) => s.replace(/o[ou]+/g, 'o').replace(/([aiue])\1+/g, '$1');
+function checkJa(target, typed) {
+  if (/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u.test(typed)) {
+    const r = compareJa(target, typed);
+    return { ok: r.score === 100, note: r.score < 100 && r.score >= 70 ? 'ใกล้มากแล้ว ลองเทียบทีละตัวดูนะ' : '' };
+  }
+  const got = roKey(typed);
+  if (!got) return { ok: false };
+  const want = [romajiOf(target), romajiOf(target, false)].map(roKey);
+  if (want.includes(got)) return { ok: true };
+  if (want.map(short).includes(short(got))) return { ok: true, note: `ถูกแล้ว แต่สระเสียงยาวต้องลากให้ครบนะ: ${romajiOf(target)}` };
+  return { ok: false };
+}
+function checkDe(target, typed) {
+  const key = (s) => tokens(s, 'de').join(' '), wide = (s) => s.replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue');
+  const a = key(target), b = key(typed);
+  if (a === b || wide(a) === wide(b)) {
+    const cased = (s) => s.normalize('NFC').replace(/ß/g, 'ss').replace(/[^\p{L} ]/gu, ' ').split(/\s+/).filter(Boolean).slice(1).join(' ');
+    return { ok: true, note: a === b && cased(target) !== cased(typed) ? 'ถูกแล้ว แต่คำนามเยอรมันขึ้นต้นด้วยตัวใหญ่เสมอนะ' : '' };
+  }
+  const bare = (s) => s.replace(/ä/g, 'a').replace(/ö/g, 'o').replace(/ü/g, 'u');
+  return { ok: false, note: bare(a) === bare(b) ? 'เกือบแล้ว ลืมจุดสองจุดบน ä ö ü (พิมพ์ ae oe ue แทนได้)' : '' };
+}
+
 export function checkTyped(target, typed, lang) {
+  if (lang === 'ja') return checkJa(target, typed);
+  if (lang === 'de') return checkDe(target, typed);
   if (lang === 'en') return { ok: tokens(target, 'en').join(' ') === tokens(typed, 'en').join(' ') };
   const want = tokens(target, 'zh').join('');
   if ([...typed].some(isHan)) {
     const got = tokens(typed, 'zh').join('');
     if (got === want) return { ok: true };
     const near = got.length === want.length && zhKeys([...got]).join() === zhKeys([...want]).join();
-    return { ok: false, note: near ? 'เสียงตรงแล้ว แต่ใช้ตัวอักษรคนละตัว' : '' };
+    return { ok: false, note: near ? 'เสียงถูกแล้ว แต่เป็นอักษรคนละตัวกันนะ' : '' };
   }
   if (!typed.trim()) return { ok: false };
   const forms = [true, false].map((toneSandhi) => ({
@@ -111,7 +213,7 @@ export function checkTyped(target, typed, lang) {
   if (/\d/.test(got)) return forms.some((f) => f.num === got) ? { ok: true } : { ok: false, note: noTone(got) === noTone(num) ? 'ตัวสะกดถูก แต่วรรณยุกต์ยังไม่ตรง' : '' };
   const marked = typed.normalize('NFD').match(/[\u0304\u0301\u030c\u0300]/);
   if (got !== noTone(num)) return { ok: false };
-  if (!marked) return { ok: true, note: 'ถูกแล้ว ลองใส่วรรณยุกต์ด้วย เช่น ni3hao3' };
+  if (!marked) return { ok: true, note: 'รอบหน้าลองใส่วรรณยุกต์ด้วยก็ดีนะ เช่น ni3hao3' };
   const flat = (s) => s.toLowerCase().normalize('NFC').replace(/[^\p{L}]/gu, '');
   return forms.some((f) => flat(f.full) === flat(typed)) ? { ok: true } : { ok: false, note: 'ตัวสะกดถูก แต่วรรณยุกต์ยังไม่ตรง' };
 }
@@ -158,7 +260,7 @@ export function shuffle(list, rnd = Math.random) {
   for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
   return a;
 }
-const PUNCT = /^[，。！？、；：,.!?]+$/;
+const PUNCT = /^[，。！？、；：,.!?…「」]+$/;
 export const tiles = (s) => s.t.split(' ').filter((x) => x && !PUNCT.test(x));
 
 export function makeQuiz(unit, rnd = Math.random) {
@@ -175,9 +277,9 @@ export function makeQuiz(unit, rnd = Math.random) {
   for (const w of ws) {
     for (const s of sents) {
       const parts = s.t.split(' ');
-      const at = parts.findIndex((p) => (lang === 'zh' ? p === w.t : p.replace(/[.,!?]/g, '').toLowerCase() === w.t.toLowerCase()));
+      const at = parts.findIndex((p) => (lang === 'zh' || lang === 'ja' ? p === w.t : p.replace(/[.,!?]/g, '').toLowerCase() === w.t.toLowerCase()));
       if (at < 0) continue;
-      const tail = lang === 'en' ? parts[at].match(/[.,!?]*$/)[0] : '';
+      const tail = lang === 'en' || lang === 'de' ? parts[at].match(/[.,!?]*$/)[0] : '';
       cloze.push({ type: 'cloze', s, w, before: parts.slice(0, at).join(' '), after: tail + ' ' + parts.slice(at + 1).join(' '), answer: w.t, choices: choices(w, 't') });
       break;
     }

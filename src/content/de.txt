@@ -1,0 +1,485 @@
+# A1|ทักทายและแนะนำตัว|Hallo
+w hallo|haˈloː|สวัสดี
+w der Name|ˈnaːmə|ชื่อ
+w der Freund|fʁɔʏnt|เพื่อน (ผู้ชาย)
+w heißen|ˈhaɪsn̩|มีชื่อว่า
+w kommen|ˈkɔmən|มา
+w aus|aʊs|จาก
+w bitte|ˈbɪtə|กรุณา, ไม่เป็นไร
+w danke|ˈdaŋkə|ขอบคุณ
+w freut mich|fʁɔʏt mɪç|ยินดีที่ได้รู้จัก
+w tschüss|tʃʏs|บ๊ายบาย
+s Hallo, mein Name ist Nida.|สวัสดี ฉันชื่อนิดา
+s Freut mich, Sie kennenzulernen.|ยินดีที่ได้รู้จักคุณ
+s Ich komme aus Thailand.|ฉันมาจากประเทศไทย
+s Woher kommen Sie?|คุณมาจากไหน
+s Das ist mein Freund Tom.|นี่ทอม เพื่อนของฉัน
+s Danke für Ihre Hilfe.|ขอบคุณที่ช่วยเหลือ
+d Hallo! Ich bin Anna. Wie heißt du?|สวัสดี ฉันอันนา เธอชื่ออะไร
+d Hallo, Anna. Ich heiße Ton.|สวัสดีอันนา ผมชื่อต้น
+d Freut mich, Ton. Woher kommst du?|ยินดีที่ได้รู้จักนะต้น เธอมาจากไหน
+d Ich komme aus Thailand. Und du?|ผมมาจากไทย แล้วเธอล่ะ
+d Ich komme aus Berlin. Lernst du schon lange Deutsch?|ฉันมาจากเบอร์ลิน เรียนเยอรมันมานานหรือยัง
+d Nein, erst seit heute!|ยังเลย เพิ่งเริ่มวันนี้เอง
+g กริยาเปลี่ยนท้ายตามประธาน: ich komme, du kommst, er/sie kommt, wir/Sie kommen ส่วน "คุณ" มีสองแบบ du ใช้กับเพื่อนและเด็ก Sie (ตัวใหญ่เสมอ) ใช้กับคนที่ยังไม่สนิท
+a ich ออกเสียง ç คือพูด "ฮี" แล้วปล่อยลมเบาๆ แบบกระซิบ ไม่ใช่ "อิค" หรือ "อิช" ส่วน ei อ่านว่า "ไอ" เช่น heißen อ่านคล้าย "ไฮเซ่น"
+p เขียนแนะนำตัว 3 ประโยค: ชื่อ มาจากไหน และเรียนภาษาอะไรอยู่
+
+# A1|เวลาและกิจวัตร|Mein Tag
+w der Morgen|ˈmɔʁɡn̩|ตอนเช้า
+w die Uhr|uːɐ̯|นาฬิกา, โมง
+w aufstehen|ˈaʊfˌʃteːən|ตื่นและลุกจากเตียง
+w frühstücken|ˈfʁyːˌʃtʏkn̩|กินข้าวเช้า
+w arbeiten|ˈaʁbaɪtn̩|ทำงาน
+w schlafen|ˈʃlaːfn̩|นอนหลับ
+w immer|ˈɪmɐ|เสมอ
+w manchmal|ˈmançmaːl|บางครั้ง
+w früh|fʁyː|เช้า, เร็วกว่าเวลา
+w spät|ʃpɛːt|สาย, ดึก
+s Ich stehe um sieben Uhr auf.|ฉันตื่นตอนเจ็ดโมง
+s Ich trinke immer Kaffee.|ฉันดื่มกาแฟเสมอ
+s Wie spät ist es jetzt?|ตอนนี้กี่โมงแล้ว
+s Wir arbeiten von Montag bis Freitag.|พวกเราทำงานวันจันทร์ถึงศุกร์
+s Manchmal gehe ich früh schlafen.|บางครั้งฉันก็เข้านอนเร็ว
+s Am Morgen habe ich wenig Zeit.|ตอนเช้าฉันมีเวลาน้อย
+d Wann stehst du normalerweise auf?|ปกติเธอตื่นกี่โมง
+d Um halb sieben. Und du?|หกโมงครึ่ง แล้วเธอล่ะ
+d Erst um neun. Ich arbeite am Abend.|ตั้งเก้าโมง ฉันทำงานตอนเย็น
+d Wann gehst du dann schlafen?|แล้วเข้านอนกี่โมงล่ะ
+d Oft erst um eins.|บ่อยครั้งก็ตีหนึ่ง
+d Oh, das ist aber spät!|โห ดึกเลยนะ
+g กริยาอยู่ตำแหน่งที่สองเสมอ ไม่ว่าอะไรจะมาก่อน: Ich gehe heute... หรือ Heute gehe ich... กริยาแยกส่วนอย่าง aufstehen ส่วนหน้าจะไปอยู่ท้ายประโยค: Ich stehe um sieben auf. ระวัง halb sieben คือหกโมงครึ่ง ไม่ใช่เจ็ดโมงครึ่ง
+a sp และ st ต้นคำออกเสียงเป็น "ชป" "ชต" เช่น spät "ชเปท" aufstehen "เอาฟ์ชเทเอิน" ส่วน ü ให้ทำปากห่อเหมือน "อู" แต่ลิ้นพูด "อี"
+p เล่าวันธรรมดาของคุณ 4 ประโยค พร้อมบอกเวลา
+
+# A1|สั่งอาหารและซื้อของ|Essen und Einkaufen
+w das Wasser|ˈvasɐ|น้ำเปล่า
+w das Brot|bʁoːt|ขนมปัง
+w der Kaffee|ˈkafeː|กาแฟ
+w die Rechnung|ˈʁɛçnʊŋ|ใบเสร็จ, บิล
+w kosten|ˈkɔstn̩|มีราคา
+w nehmen|ˈneːmən|เอา, หยิบ
+w bezahlen|bəˈtsaːlən|จ่ายเงิน
+w teuer|ˈtɔʏɐ|แพง
+w günstig|ˈɡʏnstɪç|ราคาดี, ไม่แพง
+w lecker|ˈlɛkɐ|อร่อย
+s Ich möchte einen Kaffee, bitte.|ขอกาแฟหนึ่งแก้วค่ะ
+s Was kostet das Brot?|ขนมปังนี้ราคาเท่าไร
+s Das ist mir zu teuer.|แพงไปสำหรับฉัน
+s Wir möchten bitte bezahlen.|ขอจ่ายเงินครับ
+s Die Suppe ist sehr lecker.|ซุปอร่อยมาก
+s Kann ich mit Karte zahlen?|จ่ายด้วยบัตรได้ไหม
+d Guten Tag! Was möchten Sie?|สวัสดีค่ะ รับอะไรดีคะ
+d Ich nehme die Suppe und ein Wasser, bitte.|ขอซุปกับน้ำเปล่าครับ
+d Mit oder ohne Kohlensäure?|น้ำแบบมีฟองหรือไม่มีฟองคะ
+d Ohne, bitte. Was kostet das zusammen?|ไม่มีฟองครับ ทั้งหมดเท่าไร
+d Das macht neun Euro.|เก้ายูโรค่ะ
+d Hier, bitte. Stimmt so.|นี่ครับ ไม่ต้องทอน
+g คำนามทุกคำมีเพศ der (ชาย) die (หญิง) das (กลาง) และขึ้นต้นด้วยตัวใหญ่เสมอ เวลาเป็นกรรม der จะเปลี่ยนเป็น den และ ein เป็น einen: Ich möchte einen Kaffee. ส่วน die กับ das ไม่เปลี่ยน
+a w ออกเสียงเป็น v ฟันบนแตะริมฝีปากล่าง: Wasser "วัซเซอร์" แบบมีฟันแตะ ส่วน z ออกเสียง "ทส" เช่น zahlen "ทซาเลิน"
+p เขียนบทสั่งอาหารสั้นๆ พร้อมถามราคา 4 ประโยค
+
+# A2|เล่าเรื่องที่ผ่านมา|Gestern
+w gestern|ˈɡɛstɐn|เมื่อวาน
+w das Wochenende|ˈvɔxn̩ˌʔɛndə|สุดสัปดาห์
+w letzte Woche|ˈlɛtstə ˈvɔxə|สัปดาห์ที่แล้ว
+w gegessen|ɡəˈɡɛsn̩|กินแล้ว (รูปอดีต)
+w gesehen|ɡəˈzeːən|เห็นแล้ว, ดูแล้ว (รูปอดีต)
+w gefahren|ɡəˈfaːʁən|เดินทางไปแล้ว (รูปอดีต)
+w besuchen|bəˈzuːxn̩|ไปเยี่ยม, ไปเที่ยวชม
+w zuerst|tsuˈʔeːɐ̯st|ก่อนอื่น
+w danach|daˈnaːx|หลังจากนั้น
+w müde|ˈmyːdə|เหนื่อย, ง่วง
+s Gestern habe ich einen Film gesehen.|เมื่อวานฉันดูหนังเรื่องหนึ่ง
+s Wir sind nach München gefahren.|พวกเราเดินทางไปมิวนิก
+s Zuerst haben wir Pizza gegessen.|ตอนแรกพวกเรากินพิซซ่ากัน
+s Danach waren alle sehr müde.|หลังจากนั้นทุกคนก็เหนื่อยมาก
+s Letzte Woche war ich krank.|สัปดาห์ที่แล้วฉันป่วย
+s Was hast du am Wochenende gemacht?|สุดสัปดาห์เธอทำอะไรมา
+d Wie war dein Wochenende?|สุดสัปดาห์เป็นยังไงบ้าง
+d Sehr schön! Ich habe meine Oma besucht.|ดีมากเลย ฉันไปเยี่ยมคุณยายมา
+d Was habt ihr gemacht?|ทำอะไรกันบ้าง
+d Wir haben gekocht und viel geredet.|พวกเราทำอาหารแล้วก็คุยกันเยอะเลย
+d Und wie bist du nach Hause gekommen?|แล้วกลับบ้านยังไง
+d Ich bin mit dem Zug gefahren.|ฉันนั่งรถไฟกลับ
+g เล่าอดีตในภาษาพูดใช้ haben หรือ sein + กริยารูป ge- ไว้ท้ายประโยค: Ich habe gegessen. ถ้าเป็นการเคลื่อนที่หรือเปลี่ยนสภาพใช้ sein: Ich bin gefahren. ส่วน "เป็น อยู่ คือ" ใช้ war ได้เลย
+a ch หลัง a o u ออกเสียงจากคอเหมือนขากเบาๆ: Woche, danach, besuchen แต่หลัง e i จะเป็นเสียง ç เบาๆ แบบใน ich
+p เล่าสุดสัปดาห์ที่ผ่านมา 5 ประโยค ใช้ zuerst และ danach
+
+# A2|เดินทางและถามทาง|Unterwegs
+w der Bahnhof|ˈbaːnhoːf|สถานีรถไฟ
+w die Haltestelle|ˈhaltəˌʃtɛlə|ป้ายรถ
+w die Fahrkarte|ˈfaːɐ̯ˌkaʁtə|ตั๋วเดินทาง
+w links|lɪŋks|ซ้าย
+w rechts|ʁɛçts|ขวา
+w geradeaus|ɡəʁaːdəˈʔaʊs|ตรงไป
+w umsteigen|ˈʊmˌʃtaɪɡn̩|เปลี่ยนรถ
+w die Verspätung|fɛɐ̯ˈʃpɛːtʊŋ|ความล่าช้า
+w weit|vaɪt|ไกล
+w das Gleis|ɡlaɪs|ชานชาลา, ราง
+s Entschuldigung, wo ist der Bahnhof?|ขอโทษนะ สถานีรถไฟอยู่ไหน
+s Gehen Sie geradeaus und dann links.|เดินตรงไปแล้วเลี้ยวซ้าย
+s Ist es weit von hier?|ไกลจากที่นี่ไหม
+s Der Zug hat zehn Minuten Verspätung.|รถไฟช้าสิบนาที
+s Sie müssen in Köln umsteigen.|คุณต้องเปลี่ยนรถที่โคโลญ
+s Die Haltestelle ist rechts neben der Bank.|ป้ายรถอยู่ทางขวาข้างธนาคาร
+d Entschuldigung, wie komme ich zum Museum?|ขอโทษครับ ไปพิพิธภัณฑ์ยังไง
+d Nehmen Sie die U-Bahn bis zum Dom.|นั่งรถไฟใต้ดินไปลงที่มหาวิหารค่ะ
+d Muss ich umsteigen?|ต้องเปลี่ยนรถไหม
+d Nein, die Linie fährt direkt.|ไม่ต้องค่ะ สายนี้ไปตรงเลย
+d Und wo kaufe ich eine Fahrkarte?|แล้วซื้อตั๋วที่ไหนครับ
+d Dort am Automaten, gleich links.|ที่ตู้ตรงนั้นค่ะ ทางซ้ายเลย
+g บอกทิศทางใช้ zu + dem = zum (ชาย กลาง) หรือ zu + der = zur (หญิง): zum Bahnhof, zur Haltestelle ส่วน müssen, können ทำให้กริยาหลักไปอยู่ท้ายประโยค: Sie müssen umsteigen.
+a r ต้นพยางค์ออกจากคอ เหมือนกลั้วคอเบาๆ: rechts ส่วน r ท้ายพยางค์แทบกลายเป็นสระ "อะ": der ฟังคล้าย "เดอา"
+p เขียนบอกทางจากสถานีใกล้บ้านมาถึงบ้านคุณ
+
+# A2|แผนและคำชวน|Verabredungen
+w die Idee|iˈdeː|ความคิด, ไอเดีย
+w der Termin|tɛʁˈmiːn|นัดหมาย (หมอ งาน)
+w einladen|ˈaɪnˌlaːdn̩|เชิญ, เลี้ยง
+w absagen|ˈapˌzaːɡn̩|ยกเลิกนัด
+w mitkommen|ˈmɪtˌkɔmən|มาด้วยกัน
+w vielleicht|fiˈlaɪçt|บางที, อาจจะ
+w leider|ˈlaɪdɐ|เสียดายที่, น่าเสียดาย
+w gern|ɡɛʁn|ด้วยความยินดี, ชอบทำ
+w nächste|ˈnɛːçstə|ถัดไป, หน้า
+w pünktlich|ˈpʏŋktlɪç|ตรงเวลา
+s Hast du am Samstag Zeit?|วันเสาร์เธอว่างไหม
+s Ich möchte dich zum Essen einladen.|ฉันอยากชวนเธอไปกินข้าว
+s Leider muss ich morgen arbeiten.|เสียดาย พรุ่งนี้ฉันต้องทำงาน
+s Vielleicht klappt es nächste Woche.|สัปดาห์หน้าอาจจะได้นะ
+s Das ist eine gute Idee!|ความคิดดีเลย
+s Komm bitte pünktlich um acht.|ช่วยมาตรงเวลาสองทุ่มนะ
+d Wir gehen am Freitag ins Kino. Kommst du mit?|วันศุกร์พวกเราจะไปดูหนัง ไปด้วยกันไหม
+d Am Freitag kann ich leider nicht.|วันศุกร์ฉันไปไม่ได้ เสียดายจัง
+d Schade! Und am Samstag?|น่าเสียดาย แล้ววันเสาร์ล่ะ
+d Samstag passt gut. Um wie viel Uhr?|วันเสาร์ได้เลย กี่โมง
+d Um sieben vor dem Kino?|หนึ่งทุ่มหน้าโรงหนังดีไหม
+d Super, ich freue mich!|เยี่ยม ตั้งตารอเลย
+g พูดถึงอนาคตใช้รูปปัจจุบันกับคำบอกเวลาได้เลย: Morgen gehe ich ins Kino. ไปที่ไหนใช้ in + กรรม: ins Kino, in die Stadt ส่วน gern วางหลังกริยาแปลว่า "ชอบทำ": Ich koche gern.
+a -ig ท้ายคำและ -lich ออกเสียงจบด้วยลมเบาแบบ ich: pünktlich ส่วน ä ยาวใน nächste คือสระ "แอ" ปากไม่ต้องกว้างมาก
+p เขียนข้อความชวนเพื่อนไปเที่ยว แล้วเขียนตอบปฏิเสธแบบสุภาพ
+
+# B1|ประสบการณ์ชีวิต|Erfahrungen
+w die Erfahrung|ɛɐ̯ˈfaːʁʊŋ|ประสบการณ์
+w das Ausland|ˈaʊslant|ต่างประเทศ
+w erleben|ɛɐ̯ˈleːbn̩|พบเจอ, ได้สัมผัส
+w sich erinnern|ɛɐ̯ˈʔɪnɐn|จำได้, นึกถึง
+w sich gewöhnen|ɡəˈvøːnən|คุ้นเคย, ปรับตัวได้
+w der Unterschied|ˈʊntɐˌʃiːt|ความแตกต่าง
+w die Gewohnheit|ɡəˈvoːnhaɪt|นิสัย, ความเคยชิน
+w mutig|ˈmuːtɪç|กล้า
+w schließlich|ˈʃliːslɪç|ในที่สุด
+w damals|ˈdaːmaːls|ตอนนั้น
+s Als ich klein war, wohnte ich auf dem Land.|ตอนเด็กฉันอยู่ต่างจังหวัด
+s Hast du schon einmal im Ausland gelebt?|เธอเคยอยู่ต่างประเทศไหม
+s Damals konnte ich kein Wort Deutsch.|ตอนนั้นฉันพูดเยอรมันไม่ได้สักคำ
+s Ich habe mich schnell daran gewöhnt.|ฉันปรับตัวได้เร็ว
+s Schließlich war es eine gute Erfahrung.|สุดท้ายมันก็เป็นประสบการณ์ที่ดี
+s Ich erinnere mich gern an diese Zeit.|ฉันชอบนึกถึงช่วงเวลานั้น
+d Stimmt es, dass du in Wien gelebt hast?|จริงไหมที่เธอเคยอยู่เวียนนา
+d Ja, zwei Jahre lang, während des Studiums.|ใช่ สองปีตอนเรียนมหาวิทยาลัย
+d Was war für dich am schwierigsten?|อะไรยากที่สุดสำหรับเธอ
+d Am Anfang der Dialekt. Ich habe kaum etwas verstanden.|ช่วงแรกคือภาษาถิ่น ฉันแทบฟังไม่ออกเลย
+d Würdest du es noch einmal machen?|ถ้าย้อนได้จะทำอีกไหม
+d Sofort! Ich habe dort Freunde fürs Leben gefunden.|ทำทันทีเลย ฉันได้เพื่อนแท้ทั้งชีวิตที่นั่น
+g ในประโยคย่อยที่ขึ้นด้วย als, dass, weil, wenn กริยาไปอยู่ท้ายสุด: Als ich klein war, ... ใช้ als กับเหตุการณ์ครั้งเดียวในอดีต ใช้ wenn กับสิ่งที่เกิดซ้ำหรืออนาคต
+a ö ให้ทำปากห่อเหมือน "โอ" แต่ลิ้นพูด "เอ": gewöhnen ท้ายคำ d b g จะกลายเป็น t p k: Land อ่าน "ลันท์" Ausland "เอาส์ลันท์"
+p เล่าประสบการณ์หนึ่งที่เปลี่ยนมุมมองของคุณ 6 ประโยค ใช้ als อย่างน้อยหนึ่งครั้ง
+
+# B1|แสดงความเห็น|Meinungen
+w die Meinung|ˈmaɪnʊŋ|ความคิดเห็น
+w glauben|ˈɡlaʊbn̩|เชื่อ, คิดว่า
+w zustimmen|ˈtsuːˌʃtɪmən|เห็นด้วย
+w der Vorteil|ˈfɔʁˌtaɪl|ข้อดี
+w der Nachteil|ˈnaːxˌtaɪl|ข้อเสีย
+w der Grund|ɡʁʊnt|เหตุผล
+w trotzdem|ˈtʁɔtsdeːm|ถึงอย่างนั้นก็
+w wichtig|ˈvɪçtɪç|สำคัญ
+w übertrieben|yːbɐˈtʁiːbn̩|เกินจริง, เว่อร์
+w eigentlich|ˈaɪɡn̩tlɪç|จริงๆ แล้ว
+s Meiner Meinung nach ist Bildung am wichtigsten.|ฉันคิดว่าการศึกษาสำคัญที่สุด
+s Ich glaube, dass du recht hast.|ฉันว่าเธอพูดถูก
+s Da kann ich dir nicht zustimmen.|เรื่องนี้ฉันเห็นด้วยไม่ได้
+s Ein Vorteil ist, dass man Zeit spart.|ข้อดีอย่างหนึ่งคือประหยัดเวลา
+s Es regnet, trotzdem gehe ich raus.|ฝนตก แต่ฉันก็จะออกไปอยู่ดี
+s Eigentlich finde ich die Idee nicht schlecht.|จริงๆ แล้วฉันว่าความคิดนี้ไม่เลวนะ
+d Was hältst du vom Homeoffice?|เธอคิดยังไงกับการทำงานที่บ้าน
+d Ich finde es super, weil ich nicht pendeln muss.|ฉันว่าดีมาก เพราะไม่ต้องเดินทาง
+d Stimmt, aber mir fehlen die Kollegen.|ก็จริง แต่ฉันคิดถึงเพื่อนร่วมงาน
+d Das verstehe ich. Vielleicht ist eine Mischung am besten.|เข้าใจเลย ผสมกันอาจจะดีที่สุด
+d Genau, zwei Tage zu Hause und drei im Büro.|ใช่เลย อยู่บ้านสองวัน เข้าออฟฟิศสามวัน
+d Damit könnte ich gut leben.|แบบนั้นฉันโอเคเลย
+g บอกเหตุผลได้สองแบบ: weil ส่งกริยาไปท้าย (weil ich keine Zeit habe) ส่วน denn ไม่เปลี่ยนลำดับคำ (denn ich habe keine Zeit) คำอย่าง trotzdem และ deshalb ขึ้นต้นประโยคแล้วกริยาตามมาทันที
+a เน้นพยางค์แรกของคำประสมและกริยาแยกส่วน: VORteil, NACHteil, ZUstimmen ประโยคเยอรมันฟังหนักแน่นเพราะเน้นชัดและจบเสียงลง
+p เขียนความเห็นเรื่องการทำงานที่บ้าน บอกข้อดี ข้อเสีย และข้อสรุป
+
+# B1|แก้ปัญหาและงานบริการ|Probleme lösen
+w kaputt|kaˈpʊt|พัง, เสีย
+w funktionieren|fʊŋktsi̯oˈniːʁən|ใช้งานได้
+w sich beschweren|bəˈʃveːʁən|ร้องเรียน, บ่น
+w der Fehler|ˈfeːlɐ|ข้อผิดพลาด
+w umtauschen|ˈʊmˌtaʊʃn̩|เปลี่ยนสินค้า
+w das Geld|ɡɛlt|เงิน
+w die Lösung|ˈløːzʊŋ|ทางออก, วิธีแก้
+w sich kümmern|ˈkʏmɐn|จัดการให้, ดูแล
+w dringend|ˈdʁɪŋənt|ด่วน
+w der Kundendienst|ˈkʊndn̩ˌdiːnst|ฝ่ายบริการลูกค้า
+s Die Heizung in meinem Zimmer ist kaputt.|เครื่องทำความร้อนในห้องฉันเสีย
+s Könnten Sie das bitte überprüfen?|ช่วยตรวจสอบให้หน่อยได้ไหม
+s Seit gestern funktioniert das Internet nicht.|อินเทอร์เน็ตใช้ไม่ได้ตั้งแต่เมื่อวาน
+s Ich möchte die Jacke gern umtauschen.|ฉันอยากขอเปลี่ยนเสื้อแจ็กเก็ตตัวนี้
+s Wir finden bestimmt eine Lösung.|พวกเราต้องหาทางออกได้แน่
+s Es ist wirklich sehr dringend.|มันด่วนมากจริงๆ
+d Guten Tag, ich habe ein Problem mit meiner Bestellung.|สวัสดีครับ คำสั่งซื้อของผมมีปัญหา
+d Das tut mir leid. Was ist denn passiert?|ต้องขออภัยด้วยค่ะ เกิดอะไรขึ้นคะ
+d Der Bildschirm war schon beim Auspacken kaputt.|หน้าจอแตกมาตั้งแต่ตอนแกะกล่องเลยครับ
+d Möchten Sie ein neues Gerät oder Ihr Geld zurück?|รับเครื่องใหม่หรือรับเงินคืนดีคะ
+d Lieber ein neues Gerät. Wie lange dauert das?|ขอเครื่องใหม่ดีกว่าครับ ใช้เวลานานไหม
+d Ungefähr drei Tage. Ich kümmere mich sofort darum.|ราวสามวันค่ะ ดิฉันจะจัดการให้ทันที
+g ขอร้องสุภาพใช้ Könnten Sie...? หรือ Würden Sie...? แล้วเอากริยาหลักไว้ท้าย: Könnten Sie mir bitte helfen? กริยาที่มี sich ให้เปลี่ยนตามประธาน: ich beschwere mich, Sie beschweren sich
+a คำต่างประเทศลงท้าย -ieren เน้นที่ ie เสมอ: funktioNIEren ส่วน pf ให้ปิดปากแล้วปล่อยเป็น f ทันที เช่น Kopf, Apfel
+p เขียนอีเมลร้องเรียนสินค้าที่ได้รับมาเสีย บอกปัญหาและสิ่งที่อยากให้ทำ
+
+# B2|งานและอาชีพ|Beruf und Karriere
+w die Bewerbung|bəˈvɛʁbʊŋ|ใบสมัครงาน
+w das Vorstellungsgespräch|ˈfoːɐ̯ʃtɛlʊŋsɡəˌʃpʁɛːç|การสัมภาษณ์งาน
+w die Stärke|ˈʃtɛʁkə|จุดแข็ง
+w die Herausforderung|hɛˈʁaʊsˌfɔʁdəʁʊŋ|ความท้าทาย
+w verantwortlich|fɛɐ̯ˈʔantvɔʁtlɪç|รับผิดชอบ
+w das Gehalt|ɡəˈhalt|เงินเดือน
+w sich weiterbilden|ˈvaɪtɐˌbɪldn̩|เรียนรู้เพิ่มทักษะ
+w kündigen|ˈkʏndɪɡn̩|ลาออก, บอกเลิกสัญญา
+w selbstständig|ˈzɛlpstˌʃtɛndɪç|ทำได้ด้วยตัวเอง, อาชีพอิสระ
+w zuverlässig|ˈtsuːfɛɐ̯ˌlɛsɪç|เชื่อถือได้
+s Ich bin für das Marketing verantwortlich.|ฉันรับผิดชอบงานการตลาด
+s Zu meinen Stärken gehört, dass ich zuverlässig bin.|จุดแข็งอย่างหนึ่งของฉันคือเชื่อถือได้
+s Ich suche eine neue Herausforderung.|ฉันกำลังมองหาความท้าทายใหม่
+s Sie arbeitet gern selbstständig.|เธอชอบทำงานด้วยตัวเอง
+s Über das Gehalt müssen wir noch sprechen.|เรื่องเงินเดือนเราต้องคุยกันอีกที
+s Er hat gekündigt, um sich weiterzubilden.|เขาลาออกเพื่อไปเรียนเพิ่ม
+d Erzählen Sie uns kurz etwas über sich.|ช่วยเล่าเกี่ยวกับตัวคุณสั้นๆ หน่อยค่ะ
+d Ich arbeite seit fünf Jahren als Projektleiterin.|ดิฉันเป็นผู้จัดการโครงการมาห้าปีแล้วค่ะ
+d Warum möchten Sie die Stelle wechseln?|ทำไมถึงอยากเปลี่ยนงานคะ
+d Ich möchte mehr Verantwortung übernehmen und mit internationalen Teams arbeiten.|อยากรับผิดชอบมากขึ้นและทำงานกับทีมนานาชาติค่ะ
+d Wie gehen Sie mit Stress um?|คุณรับมือกับความเครียดยังไงคะ
+d Ich setze klare Prioritäten und spreche Probleme früh an.|ดิฉันจัดลำดับความสำคัญให้ชัดและพูดถึงปัญหาตั้งแต่เนิ่นๆ ค่ะ
+g บอกจุดประสงค์ใช้ um ... zu + กริยา: um mehr zu lernen ถ้าเป็นกริยาแยกส่วน zu จะแทรกตรงกลาง: um sich weiterzubilden ส่วน seit + เวลาใช้กริยาปัจจุบัน: Ich arbeite seit fünf Jahren hier.
+a คำประสมยาวๆ ให้แบ่งอ่านทีละคำ: Vorstellungs-gespräch, Heraus-forderung เน้นหนักที่ส่วนแรกแล้วไล่เบาลง ตัว s เชื่อมกลางต้องได้ยิน
+p เขียนแนะนำตัวสำหรับสัมภาษณ์งาน: ทำอะไรอยู่ จุดแข็ง และเหตุผลที่สนใจงานนี้
+
+# B2|ข่าวและสังคม|Nachrichten
+w die Nachrichten|ˈnaːxˌʁɪçtn̩|ข่าว
+w die Gesellschaft|ɡəˈzɛlʃaft|สังคม
+w die Umwelt|ˈʊmvɛlt|สิ่งแวดล้อม
+w der Bürger|ˈbʏʁɡɐ|พลเมือง
+w die Wahl|vaːl|การเลือกตั้ง, ทางเลือก
+w steigen|ˈʃtaɪɡn̩|เพิ่มขึ้น, สูงขึ้น
+w sinken|ˈzɪŋkn̩|ลดลง, จมลง
+w fordern|ˈfɔʁdɐn|เรียกร้อง
+w laut|laʊt|ตามที่...ระบุ, เสียงดัง
+w angeblich|ˈanˌɡeːplɪç|ว่ากันว่า (ยังไม่ยืนยัน)
+s Die Mieten steigen seit Jahren.|ค่าเช่าสูงขึ้นมาหลายปีแล้ว
+s Laut einer Studie sinken die Temperaturen kaum.|ตามผลการศึกษา อุณหภูมิแทบไม่ลดลง
+s Viele Bürger fordern mehr Umweltschutz.|พลเมืองจำนวนมากเรียกร้องให้ดูแลสิ่งแวดล้อมมากขึ้น
+s Das neue Gesetz wurde gestern beschlossen.|กฎหมายใหม่ผ่านเมื่อวานนี้
+s Angeblich will der Minister zurücktreten.|ว่ากันว่ารัฐมนตรีจะลาออก
+s Die Folgen betreffen die ganze Gesellschaft.|ผลที่ตามมากระทบทั้งสังคม
+d Hast du heute schon Nachrichten gehört?|วันนี้ได้ฟังข่าวหรือยัง
+d Nur die Überschriften. Geht es um die Mieten?|ฟังแค่พาดหัว เรื่องค่าเช่าใช่ไหม
+d Ja, sie sollen nächstes Jahr stärker begrenzt werden.|ใช่ เห็นว่าปีหน้าจะจำกัดเข้มขึ้น
+d Ob das wirklich hilft? Es fehlen doch vor allem Wohnungen.|จะช่วยได้จริงเหรอ ปัญหาหลักคือบ้านไม่พอมากกว่า
+d Da ist was dran. Trotzdem ist es ein Anfang.|ก็มีส่วนจริง แต่อย่างน้อยก็เป็นจุดเริ่ม
+d Stimmt, besser als gar nichts.|ก็ใช่ ดีกว่าไม่ทำอะไรเลย
+g ข่าวใช้ประโยคถูกกระทำบ่อย: werden + รูป ge- เช่น Das Gesetz wird beschlossen / wurde beschlossen ส่วน sollen ใช้เล่าสิ่งที่ได้ยินมาแต่ยังไม่ยืนยัน: Er soll krank sein.
+a แยก ch สองแบบในคำเดียวให้ได้: Nachrichten ตัวแรกจากคอ ตัวที่สองเบาหน้าปาก ลองพูดช้าๆ "นาค-ริช-เทิน"
+p สรุปข่าวหนึ่งเรื่องใน 5 ประโยค แล้วบอกความเห็นของคุณ
+
+# B2|สำนวนที่ได้ยินทุกวัน|Redewendungen
+w Daumen drücken|ˈdaʊmən ˈdʁʏkn̩|เอาใจช่วย
+w Schwein haben|ʃvaɪn ˈhaːbn̩|โชคดี, เฮง
+w die Nase voll haben|ˈnaːzə fɔl|เบื่อเต็มทน
+w Bescheid sagen|bəˈʃaɪt ˈzaːɡn̩|บอกให้รู้
+w auf dem Laufenden|aʊf deːm ˈlaʊfn̩dn̩|รู้ความเคลื่อนไหวล่าสุด
+w es kommt drauf an|kɔmt dʁaʊf an|แล้วแต่
+w keine Ahnung|ˈkaɪnə ˈaːnʊŋ|ไม่รู้เลย
+w halt|halt|ก็...แหละ (คำเสริม)
+w mal|maːl|หน่อย, สักที (คำเสริม)
+w doch|dɔx|ก็...นี่นา, ใช่สิ (คำเสริม)
+s Ich drücke dir ganz fest die Daumen!|ฉันเอาใจช่วยเธอเต็มที่เลย
+s Sag mir bitte Bescheid, wenn du ankommst.|ถึงแล้วบอกด้วยนะ
+s Ich habe die Nase voll vom Regen.|ฉันเบื่อฝนเต็มทนแล้ว
+s Komm doch mal vorbei!|แวะมาหากันบ้างสิ
+s Das ist halt so.|มันก็เป็นแบบนี้แหละ
+s Halt mich bitte auf dem Laufenden.|มีอะไรคืบหน้าบอกฉันด้วยนะ
+d Und, wie war die Prüfung?|เป็นไงบ้าง สอบ
+d Keine Ahnung, ich glaube, ich hatte Schwein.|ไม่รู้เหมือนกัน แต่คิดว่าฉันดวงดีนะ
+d Echt? Kamen deine Themen dran?|จริงดิ ออกเรื่องที่อ่านมาเหรอ
+d Ja, genau die drei, die ich gelernt hatte!|ใช่ ตรงสามเรื่องที่ฉันอ่านเป๊ะเลย
+d Ich hab dir ja auch die Daumen gedrückt.|ก็ฉันเอาใจช่วยเธออยู่นี่
+d Danke dir! Ich sag Bescheid, sobald ich was weiß.|ขอบใจนะ รู้ผลเมื่อไรจะบอก
+g คำเล็กๆ อย่าง doch, mal, halt, ja ไม่มีคำแปลตายตัว แต่เปลี่ยนน้ำเสียง: Komm mal her (มานี่หน่อย) Komm doch mit (ไปด้วยกันเถอะ) Das ist halt so (ก็มันเป็นแบบนี้แหละ)
+a ภาษาพูดตัดท้ายคำเยอะ: ich habe เป็น ich hab, etwas เป็น was, haben เป็น "ฮาบม์" คำเสริมอย่าง doch, mal พูดเบาและสั้น ไม่เน้น
+p เขียนแชตคุยกับเพื่อน 6 ประโยค ใส่ doch, mal หรือ halt อย่างน้อยสามครั้ง
+
+# C1|โต้แย้งอย่างมีชั้นเชิง|Argumentieren
+w der Standpunkt|ˈʃtantˌpʊŋkt|จุดยืน
+w einwenden|ˈaɪnˌvɛndn̩|แย้งว่า
+w einräumen|ˈaɪnˌʁɔʏmən|ยอมรับบางส่วน
+w widerlegen|viːdɐˈleːɡn̩|หักล้าง
+w überzeugend|yːbɐˈtsɔʏɡn̩t|น่าเชื่อถือ, โน้มน้าวได้
+w fragwürdig|ˈfʁaːkˌvʏʁdɪç|น่ากังขา
+w zwar|tsvaːɐ̯|จริงอยู่ที่ (คู่กับ aber)
+w hingegen|hɪnˈɡeːɡn̩|ในทางกลับกัน
+w der Zusammenhang|tsuˈzamənˌhaŋ|ความเชื่อมโยง, บริบท
+w voraussetzen|foˈʁaʊsˌzɛtsn̩|ตั้งอยู่บนเงื่อนไขว่า
+s Das klingt zwar logisch, überzeugt mich aber nicht.|ฟังดูมีเหตุผลก็จริง แต่ยังไม่ทำให้ฉันเชื่อ
+s Man könnte einwenden, dass die Kosten zu hoch sind.|อาจมีคนแย้งได้ว่าค่าใช้จ่ายสูงเกินไป
+s Ich räume ein, dass ich mich geirrt habe.|ฉันยอมรับว่าฉันเข้าใจผิด
+s Diese Behauptung lässt sich leicht widerlegen.|ข้ออ้างนี้หักล้างได้ง่ายๆ
+s Der Zusammenhang erscheint mir fragwürdig.|ความเชื่อมโยงนี้ฉันว่าน่ากังขา
+s Die einen sparen, die anderen hingegen investieren.|ฝ่ายหนึ่งประหยัด ส่วนอีกฝ่ายกลับลงทุน
+d Ihr Vorschlag setzt voraus, dass alle mitmachen.|ข้อเสนอของคุณตั้งอยู่บนเงื่อนไขว่าทุกคนต้องร่วมมือ
+d Das stimmt, aber die ersten Rückmeldungen sind durchaus positiv.|ใช่ครับ แต่เสียงตอบรับช่วงแรกก็ค่อนข้างดี
+d Mag sein. Dennoch fehlen mir belastbare Zahlen.|อาจจะใช่ แต่ฉันยังไม่เห็นตัวเลขที่พึ่งพาได้
+d Da haben Sie einen Punkt. Wir liefern sie bis Freitag nach.|ข้อนี้คุณพูดถูก เราจะส่งตามให้ภายในวันศุกร์
+d Wenn die Zahlen stimmen, bin ich gern bereit umzudenken.|ถ้าตัวเลขเป็นตามนั้น ฉันก็ยินดีจะทบทวนใหม่
+d Mehr kann ich mir nicht wünschen.|แค่นี้ก็เกินพอแล้วครับ
+g ยอมรับก่อนแล้วค่อยแย้ง: zwar ..., aber ... / Mag sein, dass ..., dennoch ... ใช้ Konjunktiv II ให้นุ่มลง: Man könnte einwenden ส่วน sich lassen + กริยา แปลว่า "ทำได้": Das lässt sich erklären.
+a eu และ äu ออกเสียง "ออย": überzeugend, einräumen เวลาแย้งแบบสุภาพให้เสียงขึ้นค้างท้ายส่วน zwar แล้วค่อยลงหลัง aber
+p เลือกประเด็นหนึ่ง เขียนฝ่ายสนับสนุน ฝ่ายค้าน และข้อสรุปของคุณ ใช้ zwar ... aber
+
+# C1|ภาษาทางการและในองค์กร|Formeller Stil
+w das Anliegen|ˈanˌliːɡn̩|เรื่องที่อยากขอ
+w die Rückmeldung|ˈʁʏkˌmɛldʊŋ|การตอบกลับ
+w bezüglich|bəˈtsyːklɪç|เกี่ยวกับ (ทางการ)
+w umgehend|ˈʊmˌɡeːənt|โดยทันที
+w gegebenenfalls|ɡəˈɡeːbənənˌfals|หากจำเป็น
+w zur Verfügung stehen|tsuːɐ̯ fɛɐ̯ˈfyːɡʊŋ|พร้อมให้บริการ
+w die Vereinbarung|fɛɐ̯ˈʔaɪnbaːʁʊŋ|ข้อตกลง
+w beifügen|ˈbaɪˌfyːɡn̩|แนบมาด้วย
+w verbindlich|fɛɐ̯ˈbɪntlɪç|มีผลผูกพัน
+w das Verständnis|fɛɐ̯ˈʃtɛntnɪs|ความเข้าใจ
+s Vielen Dank für Ihre schnelle Rückmeldung.|ขอบคุณที่ตอบกลับอย่างรวดเร็ว
+s Ich schreibe Ihnen bezüglich unserer Vereinbarung.|ผมเขียนมาเกี่ยวกับข้อตกลงของเรา
+s Die Unterlagen habe ich beigefügt.|ผมได้แนบเอกสารมาด้วยแล้ว
+s Für Fragen stehe ich Ihnen gern zur Verfügung.|หากมีคำถาม ยินดีให้ข้อมูลเสมอ
+s Wir bitten um Ihr Verständnis.|ขออภัยในความไม่สะดวกและขอบคุณที่เข้าใจ
+s Wir werden uns umgehend darum kümmern.|เราจะดำเนินการโดยทันที
+d Frau Weber, hätten Sie kurz Zeit für ein Anliegen?|คุณเวเบอร์ครับ พอมีเวลาสักครู่ไหมครับ มีเรื่องอยากปรึกษา
+d Selbstverständlich. Worum geht es?|ได้แน่นอนค่ะ เรื่องอะไรคะ
+d Wir müssten den Liefertermin um eine Woche verschieben.|เราจำเป็นต้องเลื่อนกำหนดส่งไปหนึ่งสัปดาห์ครับ
+d Das ist ungünstig. Ließe sich ein Teil vorab liefern?|ไม่ค่อยสะดวกเลยค่ะ พอจะส่งบางส่วนมาก่อนได้ไหม
+d Das kläre ich und melde mich bis morgen Mittag.|ผมจะเช็กแล้วแจ้งกลับก่อนเที่ยงพรุ่งนี้ครับ
+d Einverstanden. Bestätigen Sie es mir bitte schriftlich.|ตกลงค่ะ รบกวนยืนยันเป็นลายลักษณ์อักษรด้วยนะคะ
+g ภาษาทางการนุ่มลงด้วย Konjunktiv II: Hätten Sie..., Wir müssten..., Ließe sich... อีเมลขึ้นต้น Sehr geehrte Frau / Sehr geehrter Herr + นามสกุล ปิดท้าย Mit freundlichen Grüßen
+a คำขึ้นต้น ver- be- ge- ไม่เน้น: verEINbarung, verSTÄNDnis ก่อนสระที่ขึ้นต้นพยางค์ให้หยุดคอสั้นๆ ก่อน: ver|einbarung อย่าลากเสียงเชื่อม
+p เขียนอีเมลทางการขอเลื่อนนัด บอกเหตุผล เสนอวันใหม่ และขอบคุณ
+
+# C1|เล่าเรื่องให้มีชีวิต|Erzählen
+w plötzlich|ˈplœtslɪç|ทันใดนั้น
+w flüstern|ˈflʏstɐn|กระซิบ
+w die Stille|ˈʃtɪlə|ความเงียบ
+w zögern|ˈtsøːɡɐn|ลังเล
+w starren|ˈʃtaʁən|จ้องเขม็ง
+w das Geräusch|ɡəˈʁɔʏʃ|เสียง (ที่ไม่ใช่คำพูด)
+w der Schatten|ˈʃatn̩|เงา
+w erschrecken|ɛɐ̯ˈʃʁɛkn̩|ตกใจ
+w vorsichtig|ˈfoːɐ̯ˌzɪçtɪç|อย่างระมัดระวัง
+w kaum|kaʊm|แทบจะไม่, เพิ่งจะ
+s Plötzlich ging das Licht aus.|ทันใดนั้นไฟก็ดับ
+s Sie zögerte und öffnete vorsichtig die Tür.|เธอลังเล แล้วค่อยๆ เปิดประตู
+s In der Stille hörte er ein Geräusch.|ท่ามกลางความเงียบ เขาได้ยินเสียงบางอย่าง
+s Kaum war ich eingeschlafen, klingelte das Telefon.|เพิ่งจะหลับไป โทรศัพท์ก็ดัง
+s Ein Schatten bewegte sich hinter dem Fenster.|เงาร่างหนึ่งขยับอยู่หลังหน้าต่าง
+s Er starrte mich an, als hätte er einen Geist gesehen.|เขาจ้องฉันราวกับเห็นผี
+d Du glaubst nicht, was mir gestern passiert ist!|เธอไม่มีทางเชื่อว่าเมื่อวานฉันเจออะไรมา
+d Na, erzähl schon!|เล่ามาเร็ว
+d Ich komme nach Hause, und die Tür steht offen.|ฉันกลับถึงบ้าน แล้วประตูเปิดอยู่
+d Oh nein! Und dann?|ตายแล้ว แล้วยังไงต่อ
+d Ich schleiche rein, und da sitzt mein Bruder mit einer Torte!|ฉันย่องเข้าไป แล้วน้องชายนั่งอยู่กับเค้ก
+d Und du hattest deinen eigenen Geburtstag vergessen!|แปลว่าเธอลืมวันเกิดตัวเองล่ะสิ
+g เรื่องเขียนใช้อดีตแบบ Präteritum: ging, zögerte, hörte เล่าปากเปล่าสลับมาใช้ปัจจุบันเพื่อให้ตื่นเต้น: Ich komme nach Hause, und die Tür steht offen. ส่วน als hätte / als wäre แปลว่า "ราวกับว่า"
+a หยุดก่อนคำสำคัญสักครึ่งวินาที แล้วลดเสียงลง: Und da... sitzt mein Bruder! คำว่า plötzlich มี tsl ติดกัน ลองพูด "เพลิทซ์-ลิช" ช้าๆ ก่อน
+p เล่าเหตุการณ์ชวนลุ้นหนึ่งเรื่องใน 8 ประโยค ใช้ plötzlich และ kaum
+
+# C2|ประชดและนัยแฝง|Ironie
+w die Ironie|iʁoˈniː|การประชด
+w die Andeutung|ˈanˌdɔʏtʊŋ|การบอกใบ้
+w zwischen den Zeilen|ˈtsvɪʃn̩ deːn ˈtsaɪlən|ความหมายที่ซ่อนอยู่
+w untertreiben|ʊntɐˈtʁaɪbn̩|พูดให้ดูน้อยกว่าจริง
+w trocken|ˈtʁɔkn̩|แห้ง, (มุก) หน้าตาย
+w na toll|na tɔl|เยี่ยมไปเลย (ประชด)
+w nicht ohne|nɪçt ˈoːnə|ไม่ธรรมดา, ไม่ง่าย
+w der Seitenhieb|ˈzaɪtn̩ˌhiːp|คำแซะ
+w augenzwinkernd|ˈaʊɡn̩ˌtsvɪŋkɐnt|แบบขยิบตา, หยอกๆ
+w sich verkneifen|fɛɐ̯ˈknaɪfn̩|กลั้นไว้ไม่พูดหรือไม่ทำ
+s Na toll, jetzt regnet es auch noch.|เยี่ยมเลย คราวนี้ฝนก็ตกอีก
+s Man muss hier zwischen den Zeilen lesen.|เรื่องนี้ต้องอ่านความหมายที่ซ่อนอยู่
+s Die Prüfung war nicht ohne.|ข้อสอบไม่ธรรมดาเลยนะ
+s Das Essen war nicht schlecht, wirklich.|อาหารไม่เลวเลยนะ จริงๆ
+s Den Seitenhieb konnte er sich nicht verkneifen.|เขาอดแซะไม่ได้
+s Sie hat einen sehr trockenen Humor.|เธอมีมุกหน้าตายมาก
+d Die Bahn ist heute wieder überpünktlich, was?|วันนี้รถไฟตรงเวลาเหลือเกินเนอะ
+d Klar, nur vierzig Minuten. Fast schon Rekord.|นั่นสิ แค่สี่สิบนาทีเอง แทบเป็นสถิติ
+d Immerhin haben wir Zeit, uns kennenzulernen.|อย่างน้อยก็มีเวลาได้รู้จักกัน
+d Dafür müsste man der Bahn ja glatt dankbar sein.|แบบนี้คงต้องขอบคุณการรถไฟเลยล่ะ
+d Ich schreibe gleich eine Dankeskarte.|เดี๋ยวฉันเขียนการ์ดขอบคุณเลย
+d Schicken Sie sie lieber nicht mit dem Zug.|อย่าส่งไปทางรถไฟก็แล้วกันนะ
+g คนเยอรมันชมแบบกดไว้: nicht schlecht แปลว่าดีมาก, da kann man nicht meckern แปลว่าพอใจ (เหนือ) ส่วนทางใต้มีคำพูดว่า Net gschimpft isch globt gnug (ไม่บ่นก็คือชมพอแล้ว) คำเสริมอย่าง ja, wohl, glatt ช่วยส่งสัญญาณว่ากำลังพูดเล่น
+a ประชดด้วยเสียงเรียบและหน้านิ่ง แล้วลากคำที่กลับความหมาย: Na toooll. ถ้าพูดเสียงสูงร่าเริงคนฟังอาจคิดว่าชมจริง
+p เขียนบทสนทนาประชดเรื่องอากาศหรือรถติด 6 ประโยค แล้วอธิบายว่าประโยคไหนพูดกลับความหมาย
+
+# C2|คำเข้าคู่และลีลา|Wortverbindungen
+w eine Entscheidung treffen|ɛntˈʃaɪdʊŋ ˈtʁɛfn̩|ตัดสินใจ
+w in Kauf nehmen|ɪn kaʊf ˈneːmən|ยอมรับผลเสียที่ตามมา
+w Rücksicht nehmen|ˈʁʏkˌzɪçt ˈneːmən|เห็นใจ, คำนึงถึงผู้อื่น
+w zur Sprache bringen|tsuːɐ̯ ˈʃpʁaːxə ˈbʁɪŋən|หยิบเรื่องขึ้นมาพูด
+w Abschied nehmen|ˈapʃiːt ˈneːmən|บอกลา
+w der Feinschliff|ˈfaɪnʃlɪf|การขัดเกลาขั้นสุดท้าย
+w treffend|ˈtʁɛfn̩t|ตรงจุด, เหมาะเจาะ
+w geschliffen|ɡəˈʃlɪfn̩|(สำนวน) ที่ขัดเกลามาดี
+w schlicht|ʃlɪçt|เรียบง่าย
+w der Wortschatz|ˈvɔʁtˌʃats|คลังคำ
+s Wir müssen heute eine Entscheidung treffen.|วันนี้เราต้องตัดสินใจ
+s Diesen Nachteil nehme ich gern in Kauf.|ข้อเสียนี้ฉันยินดีรับ
+s Nehmen Sie bitte Rücksicht auf die Nachbarn.|กรุณาเห็นใจเพื่อนบ้านด้วย
+s Niemand wollte das Thema zur Sprache bringen.|ไม่มีใครอยากหยิบเรื่องนี้ขึ้นมาพูด
+s Ein schlichter Satz ist oft treffend genug.|ประโยคเรียบง่ายมักตรงจุดพอแล้ว
+s Dem Text fehlt nur noch der Feinschliff.|บทความนี้ขาดแค่การขัดเกลาขั้นสุดท้าย
+d Haben Sie meinen Entwurf schon gelesen?|อ่านร่างของผมแล้วหรือยังครับ
+d Ja, inhaltlich stark, aber stilistisch noch etwas schwerfällig.|อ่านแล้วค่ะ เนื้อหาแน่น แต่สำนวนยังอุ้ยอ้ายไปหน่อย
+d Woran machen Sie das fest?|ดูจากตรงไหนครับ
+d An den vielen Substantiven. Verben tragen den Satz.|ตรงที่ใช้คำนามเยอะค่ะ กริยาต่างหากที่พาประโยคไป
+d Also lieber entscheiden als eine Entscheidung treffen?|งั้นใช้ entscheiden ดีกว่า eine Entscheidung treffen สินะครับ
+d Oft ja. Es sei denn, der Anlass verlangt Gewicht.|บ่อยครั้งก็ใช่ค่ะ เว้นแต่โอกาสนั้นต้องการน้ำหนัก
+g คำนามกับกริยาบางคู่ต้องใช้คู่กันเสมอ: eine Entscheidung treffen (ไม่ใช่ machen), Kritik üben, eine Frage stellen แบบนี้ฟังเป็นทางการ ถ้าอยากให้กระฉับกระเฉงใช้กริยาเดี่ยว: entscheiden, kritisieren
+a วลีคู่แบบนี้เน้นที่คำนาม ไม่ใช่กริยา: eine EntSCHEIdung treffen, in KAUF nehmen กริยาท้ายประโยคพูดเบาลง
+p เขียนย่อหน้าหนึ่งแบบทางการ แล้วเขียนใหม่ให้เรียบง่ายและกระฉับกระเฉงขึ้น
+
+# C2|พูดเหมือนเจ้าของภาษา|Wie ein Muttersprachler
+w sozusagen|zoːtsuˈzaːɡn̩|เรียกได้ว่า
+w quasi|ˈkvaːzi|แทบจะ, ประมาณว่า
+w na ja|naˈja|ก็นะ, เอาเป็นว่า
+w genau|ɡəˈnaʊ|ใช่เลย, นั่นแหละ
+w krass|kʁas|สุดๆ, แรงมาก (วัยรุ่น)
+w übrigens|ˈyːbʁɪɡn̩s|ว่าแต่, อีกอย่างนะ
+w irgendwie|ˈɪʁɡn̩tˈviː|ยังไงไม่รู้, แปลกๆ
+w Feierabend|ˈfaɪɐˌʔaːbn̩t|เวลาเลิกงาน
+w gemütlich|ɡəˈmyːtlɪç|อบอุ่นสบายๆ
+w passt schon|past ʃoːn|ไม่เป็นไร, โอเคแล้ว
+s Na ja, irgendwie hat es dann doch geklappt.|ก็นะ สุดท้ายมันก็สำเร็จจนได้
+s Übrigens, wir haben noch gar nicht angestoßen.|ว่าแต่ เรายังไม่ได้ชนแก้วกันเลย
+s Er ist quasi mein Bruder.|เขาแทบจะเป็นพี่ชายฉันเลย
+s So, jetzt ist aber Feierabend!|เอาล่ะ เลิกงานได้แล้ว
+s Das ist ja echt krass.|นี่มันสุดยอดไปเลย
+s Bei euch ist es immer so gemütlich.|บ้านพวกเธออบอุ่นสบายเสมอเลย
+d So, Feierabend! Kommst du noch mit auf ein Bier?|เอาล่ะ เลิกงานแล้ว ไปดื่มเบียร์กันสักแก้วไหม
+d Boah, eigentlich gern, aber ich bin total platt.|โห ก็อยากไปนะ แต่เหนื่อยหมดแรงเลย
+d Ach komm, nur auf eins!|โธ่ ไปเถอะ แก้วเดียวเอง
+d Na gut, aber wirklich nur eins.|ก็ได้ แต่แก้วเดียวจริงๆ นะ
+d Das sagst du jedes Mal.|พูดแบบนี้ทุกที
+d Tja, und du glaubst es mir jedes Mal.|แหม แล้วเธอก็เชื่อทุกที
+g เจ้าของภาษาใช้คำคั่นเพื่อซื้อเวลาและเชื่อมเรื่อง: also, na ja, genau, sozusagen และขึ้นต้นด้วย So, ... เมื่อจะเปลี่ยนไปเรื่องใหม่ กริยาในภาษาพูดบางทีก็หายไป: Kommst du mit auf ein Bier?
+a ท้ายคำ -en มักกลืนหาย: haben "ฮาบม์" kommen "คอมม์" gehen wir เป็น "เกมา" ลองกลืนท้ายคำให้เบา แต่รักษาคำที่เน้นให้ชัด
+p เขียนบทคุยหลังเลิกงานกับเพื่อนร่วมงาน 8 ประโยค ให้เป็นธรรมชาติที่สุด ใช้คำคั่นอย่างน้อยสามคำ
